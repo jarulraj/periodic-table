@@ -59,7 +59,10 @@ test('README tiles, definitions, and explorer registry agree', () => {
         ['Wv', 'Result-Preserving Work Avoidance', 'Efficiency'],
         ['Qr', 'Quality Relaxation', 'Semantics'],
         ['Rv', 'Resource Virtualization', 'Structure'],
-        ['Rs', 'Resource Substitution', 'Efficiency']
+        ['Rs', 'Resource Substitution', 'Efficiency'],
+        ['Oa', 'Overhead Amortization', 'Efficiency'],
+        ['Fa', 'Fair Resource Allocation', 'Reliability'],
+        ['Df', 'Deferred Commitment', 'Planning']
     ]) {
         assert.equal(principles[symbol].name, name);
         assert.equal(principles[symbol].group, group);

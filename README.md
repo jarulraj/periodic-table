@@ -41,7 +41,7 @@ Each principle is tagged with a short symbol (e.g., [`Co`](#user-content-princip
 - [<img src="assets/swatches/distribution.svg" width="14" height="14" alt=""> Group 4: Distribution](#user-content-group-4-distribution): *Manage state, computation, and coordination when a system spans machines.*
 - [<img src="assets/swatches/planning.svg" width="14" height="14" alt=""> Group 5: Planning](#user-content-group-5-planning): *Turn goals and constraints into concrete choices among alternative designs or executions.*
 - [<img src="assets/swatches/operability.svg" width="14" height="14" alt=""> Group 6: Operability](#user-content-group-6-operability): *Keep systems understandable and adjustable as workloads, resources, and requirements change.*
-- [<img src="assets/swatches/reliability.svg" width="14" height="14" alt=""> Group 7: Reliability](#user-content-group-7-reliability): *Preserve acceptable behavior under failure, interference, concurrency, and weaker guarantees.*
+- [<img src="assets/swatches/reliability.svg" width="14" height="14" alt=""> Group 7: Reliability](#user-content-group-7-reliability): *Preserve acceptable behavior and progress under failure, interference, concurrency, resource contention, and weaker guarantees.*
 - [<img src="assets/swatches/security.svg" width="14" height="14" alt=""> Group 8: Security](#user-content-group-8-security): *Limit authority, isolate effects, and reduce what attackers can predict or infer.*
 
 <a id="principle-table"></a>
@@ -107,7 +107,7 @@ Each principle is tagged with a short symbol (e.g., [`Co`](#user-content-princip
       <td align="center"><a href="#user-content-principle-cz"><img src="assets/tiles/cz.svg" width="48" alt="Cz - Coordination Avoidance"></a></td>
       <td align="center"><a href="#user-content-principle-bb"><img src="assets/tiles/bb.svg" width="48" alt="Bb - Black-Box Tuning"></a></td>
       <td align="center"><a href="#user-content-principle-ho"><img src="assets/tiles/ho.svg" width="48" alt="Ho - Human Observability"></a></td>
-      <td align="center">&nbsp;</td>
+      <td align="center"><a href="#user-content-principle-fa"><img src="assets/tiles/fa.svg" width="48" alt="Fa - Fair Resource Allocation"></a></td>
       <td align="center"><a href="#user-content-principle-cf"><img src="assets/tiles/cf.svg" width="48" alt="Cf - Conservative Defaults"></a></td>
     </tr>
     <tr>
@@ -125,7 +125,7 @@ Each principle is tagged with a short symbol (e.g., [`Co`](#user-content-princip
       <td align="center"><a href="#user-content-principle-op"><img src="assets/tiles/op.svg" width="48" alt="Op - Optimistic Design"></a></td>
       <td align="center">&nbsp;</td>
       <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
+      <td align="center"><a href="#user-content-principle-df"><img src="assets/tiles/df.svg" width="48" alt="Df - Deferred Commitment"></a></td>
       <td align="center">&nbsp;</td>
       <td align="center">&nbsp;</td>
       <td align="center"><a href="#user-content-principle-un"><img src="assets/tiles/un.svg" width="48" alt="Un - Adversarial Unpredictability"></a></td>
@@ -143,6 +143,16 @@ Each principle is tagged with a short symbol (e.g., [`Co`](#user-content-princip
     <tr>
       <td align="center">&nbsp;</td>
       <td align="center"><a href="#user-content-principle-rs"><img src="assets/tiles/rs.svg" width="48" alt="Rs - Resource Substitution"></a></td>
+      <td align="center">&nbsp;</td>
+      <td align="center">&nbsp;</td>
+      <td align="center">&nbsp;</td>
+      <td align="center">&nbsp;</td>
+      <td align="center">&nbsp;</td>
+      <td align="center">&nbsp;</td>
+    </tr>
+    <tr>
+      <td align="center">&nbsp;</td>
+      <td align="center"><a href="#user-content-principle-oa"><img src="assets/tiles/oa.svg" width="48" alt="Oa - Overhead Amortization"></a></td>
       <td align="center">&nbsp;</td>
       <td align="center">&nbsp;</td>
       <td align="center">&nbsp;</td>
@@ -259,6 +269,15 @@ Reuse computed results, fetched data, or derived state to avoid repeating comput
 Skip computation that would not alter externally observable results. Examples include lazy evaluation and predicate short-circuiting.
 
 **Example:** Lazy evaluation defers work until a value is demanded, eliminating useless computation <a href="#user-content-ref-21">[21]</a>.
+
+<sub><a href="#user-content-principle-table">back to table</a></sub>
+
+<a id="principle-oa"></a>
+<img src="assets/swatches/efficiency.svg" width="14" height="14" alt=""> **Oa – Overhead Amortization**
+
+Organize multiple useful operations to share setup, invocation, or coordination costs, reducing overhead per operation while respecting required behavior, latency, and resource limits.
+
+**Example:** DeWitt et al. use group commit to commit several transactions with one log write, spreading persistence overhead across their commits <a href="#user-content-ref-54">[54]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -481,6 +500,15 @@ Provide non-binding hints that systems may exploit to improve performance, witho
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
+<a id="principle-df"></a>
+<img src="assets/swatches/planning.svg" width="14" height="14" alt=""> **Df – Deferred Commitment**
+
+Preserve alternatives and postpone costly-to-revise choices when later information can improve the decision, balancing that benefit against delay and the cost of keeping options open.
+
+**Example:** Graefe and Ward retain alternative query plans and select among them at execution time, when parameter values unavailable during compilation are known <a href="#user-content-ref-56">[56]</a>.
+
+<sub><a href="#user-content-principle-table">back to table</a></sub>
+
 <a id="group-6-operability"></a>
 
 ## <img src="assets/swatches/operability.svg" width="14" height="14" alt=""> Group 6: Operability
@@ -576,6 +604,15 @@ Group multiple operations so they appear indivisible, either all take effect or 
 Deliberately relax strong consistency or ordering constraints, but only within documented bounds, to improve performance, availability, or concurrency.
 
 **Example:** Bayou lets mobile clients update replicas while disconnected, guaranteeing eventual convergence when replicas reconnect, trading strict consistency for offline availability <a href="#user-content-ref-40">[40]</a>.
+
+<sub><a href="#user-content-principle-table">back to table</a></sub>
+
+<a id="principle-fa"></a>
+<img src="assets/swatches/reliability.svg" width="14" height="14" alt=""> **Fa – Fair Resource Allocation**
+
+Allocate shared resources according to explicit service entitlements, ensuring eligible participants make progress under stated operating assumptions.
+
+**Example:** Demers, Keshav, and Shenker use fair queueing to distribute link bandwidth among competing flows and protect their service from excessively aggressive senders <a href="#user-content-ref-55">[55]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -1002,6 +1039,24 @@ System design spans diverse domains and vocabularies, which can make shared disc
 [53] Jim Gray and Franco Putzolu. *[The 5 Minute Rule for Trading Memory for Disc Accesses and the 10 Byte Rule for Trading Memory for CPU Time](https://pages.cs.wisc.edu/~yxy/cs764-f20/papers/5-minute-rule.pdf)*. In SIGMOD, pp. 395–398, 1987.
 
 <sub>back to: <a href="#user-content-principle-rs">Rs</a></sub>
+
+<a id="ref-54"></a>
+
+[54] David J. DeWitt et al. *[Implementation Techniques for Main Memory Database Systems](https://www.eecs.northwestern.edu/~peters/references/ImplementTech84.pdf)*. In SIGMOD, pp. 1–8, 1984.
+
+<sub>back to: <a href="#user-content-principle-oa">Oa</a></sub>
+
+<a id="ref-55"></a>
+
+[55] Alan Demers, Srinivasan Keshav, and Scott Shenker. *[Analysis and Simulation of a Fair Queueing Algorithm](https://doi.org/10.1145/75246.75248)*. In SIGCOMM, pp. 1–12, 1989.
+
+<sub>back to: <a href="#user-content-principle-fa">Fa</a></sub>
+
+<a id="ref-56"></a>
+
+[56] Goetz Graefe and Karen Ward. *[Dynamic Query Evaluation Plans](https://sigmodrecord.org/publications/sigmodRecord/8906/pdfs/66926.66960.pdf)*. In SIGMOD, pp. 358–366, 1989.
+
+<sub>back to: <a href="#user-content-principle-df">Df</a></sub>
 
 ## HOW TO CITE
 
