@@ -117,7 +117,7 @@ Each principle is tagged with a short symbol (e.g., [`Co`](#user-content-princip
       <td align="center">&nbsp;</td>
       <td align="center"><a href="#user-content-principle-ah"><img src="assets/tiles/ah.svg" width="48" alt="Ah - Advisory Hinting"></a></td>
       <td align="center"><a href="#user-content-principle-ev"><img src="assets/tiles/ev.svg" width="48" alt="Ev - Evolvability"></a></td>
-      <td align="center">&nbsp;</td>
+      <td align="center"><a href="#user-content-principle-sm"><img src="assets/tiles/sm.svg" width="48" alt="Sm - Safety Margin"></a></td>
       <td align="center"><a href="#user-content-principle-sa"><img src="assets/tiles/sa.svg" width="48" alt="Sa - Safety by Construction"></a></td>
     </tr>
     <tr>
@@ -141,7 +141,7 @@ Each principle is tagged with a short symbol (e.g., [`Co`](#user-content-princip
       <td align="center"><a href="#user-content-principle-ls"><img src="assets/tiles/ls.svg" width="48" alt="Ls - Leakage Shaping"></a></td>
     </tr>
     <tr>
-      <td align="center">&nbsp;</td>
+      <td align="center"><a href="#user-content-principle-sr"><img src="assets/tiles/sr.svg" width="48" alt="Sr - Scope Restriction"></a></td>
       <td align="center"><a href="#user-content-principle-rs"><img src="assets/tiles/rs.svg" width="48" alt="Rs - Resource Substitution"></a></td>
       <td align="center">&nbsp;</td>
       <td align="center">&nbsp;</td>
@@ -237,6 +237,15 @@ Introduce controlled randomness to gain efficiency, scalability, or simplicity w
 Separate logical resources from their physical backing so that the backing can be shared or reassigned while preserving client-visible behaviour.
 
 **Example:** A virtual machine presents a machine interface to a guest while its monitor controls the physical resources. Popek and Goldberg formalize conditions for equivalent program behaviour, resource control, and efficient execution <a href="#user-content-ref-42">[42]</a>.
+
+<sub><a href="#user-content-principle-table">back to table</a></sub>
+
+<a id="principle-sr"></a>
+<img src="assets/swatches/structure.svg" width="14" height="14" alt=""> **Sr – Scope Restriction**
+
+Restrict the operations a system supports so its implementation can rely on properties shared by every supported case. Choose restrictions that still let users express the intended workloads <a href="#user-content-ref-57">[57]</a>.
+
+**Example:** MapReduce constrains how tasks exchange data. Mappers emit key-value pairs, and the runtime groups values by key for reducers. Because the application follows this data flow, the runtime can partition and schedule the work across machines <a href="#user-content-ref-12">[12]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -616,6 +625,15 @@ Allocate shared resources according to explicit service entitlements, ensuring e
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
+<a id="principle-sm"></a>
+<img src="assets/swatches/reliability.svg" width="14" height="14" alt=""> **Sm – Safety Margin**
+
+Leave enough room between normal operation and a limit to absorb plausible variation during the time it takes to detect and respond to a change <a href="#user-content-ref-57">[57]</a>.
+
+**Example:** Random Early Detection (RED) signals congestion as the average queue grows, before the buffer fills. Keeping the average queue short leaves space for packets that arrive in bursts while senders adjust their rates <a href="#user-content-ref-14">[14]</a>.
+
+<sub><a href="#user-content-principle-table">back to table</a></sub>
+
 <a id="group-8-security"></a>
 
 ## <img src="assets/swatches/security.svg" width="14" height="14" alt=""> Group 8: Security
@@ -790,9 +808,9 @@ System design spans diverse domains and vocabularies, which can make shared disc
 
 <a id="ref-12"></a>
 
-[12] Jeffrey Dean and Sanjay Ghemawat. *MapReduce: Simplified Data Processing on Large Clusters*. In OSDI, 2004.
+[12] Jeffrey Dean and Sanjay Ghemawat. *[MapReduce: Simplified Data Processing on Large Clusters](https://www.usenix.org/legacy/events/osdi04/tech/full_papers/dean/dean_html/)*. In OSDI, 2004.
 
-<sub>back to: <a href="#user-content-principle-sc">Sc</a></sub>
+<sub>back to: <a href="#user-content-principle-sc">Sc</a>, <a href="#user-content-principle-sr">Sr</a></sub>
 
 <a id="ref-13"></a>
 
@@ -802,9 +820,9 @@ System design spans diverse domains and vocabularies, which can make shared disc
 
 <a id="ref-14"></a>
 
-[14] Sally Floyd and Van Jacobson. *Random Early Detection Gateways for Congestion Avoidance*. In SIGCOMM, 1993.
+[14] Sally Floyd and Van Jacobson. *[Random Early Detection Gateways for Congestion Avoidance](https://www.icir.org/floyd/papers/early.pdf)*. IEEE/ACM Transactions on Networking, 1(4), pp. 397–413, 1993.
 
-<sub>back to: <a href="#user-content-principle-pd">Pd</a></sub>
+<sub>back to: <a href="#user-content-principle-pd">Pd</a>, <a href="#user-content-principle-sm">Sm</a></sub>
 
 <a id="ref-15"></a>
 
@@ -1057,6 +1075,12 @@ System design spans diverse domains and vocabularies, which can make shared disc
 [56] Goetz Graefe and Karen Ward. *[Dynamic Query Evaluation Plans](https://sigmodrecord.org/publications/sigmodRecord/8906/pdfs/66926.66960.pdf)*. In SIGMOD, pp. 358–366, 1989.
 
 <sub>back to: <a href="#user-content-principle-df">Df</a></sub>
+
+<a id="ref-57"></a>
+
+[57] Jerome H. Saltzer and M. Frans Kaashoek. *[Principles of Computer System Design: An Introduction](https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/1b2e625d8a338f59898c6357a9950414_part_ii_front_open_5_0.pdf#page=29)*. Part II, “Computer System Design Principles,” pp. xxix–xxx, 2009. See “Avoid excessive generality” and “Safety margin principle.”
+
+<sub>back to: <a href="#user-content-principle-sr">Sr</a>, <a href="#user-content-principle-sm">Sm</a></sub>
 
 ## HOW TO CITE
 

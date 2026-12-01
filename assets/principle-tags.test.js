@@ -62,6 +62,8 @@ test('README tiles, definitions, and explorer registry agree', () => {
         ['Rs', 'Resource Substitution', 'Efficiency'],
         ['Oa', 'Overhead Amortization', 'Efficiency'],
         ['Fa', 'Fair Resource Allocation', 'Reliability'],
+        ['Sr', 'Scope Restriction', 'Structure'],
+        ['Sm', 'Safety Margin', 'Reliability'],
         ['Df', 'Deferred Commitment', 'Planning']
     ]) {
         assert.equal(principles[symbol].name, name);
