@@ -15,6 +15,23 @@
   "session_source": "https://www.vldb.org/2023/?program-schedule",
   "session_normalization": "Whitespace, ampersand to 'and', trailing Roman/Arabic session number; reviewed spelling aliases only.",
   "model_source": "https://ollama.com/library/nomic-embed-text",
+  "initial_card_generation": {
+    "analyzer": "analyze_paper.py",
+    "template": "prompt.txt",
+    "temperature": 0.0,
+    "response_mime_type": "application/json",
+    "vldb2023": {
+      "source_revision": "eda1812ee7f54f1d918de47efc8ff7a43c37f338",
+      "configured_default": "gemini-2.5-pro",
+      "model_version": null,
+      "evidence": "Analyzer revision committed with the 234 summaries. Per-call model records are unavailable."
+    },
+    "vldb2003": {
+      "source_revision": "04a0783c8120b12a8f7b494ae1936bf4d5d85381",
+      "model_version": "gemini-2.5-pro",
+      "evidence": "All 75 generation records report this version and match the reconstructed per-paper prompt hashes."
+    }
+  },
   "software": {
     "python": "3.10.6",
     "numpy": "1.26.4",
@@ -38,7 +55,7 @@
     "abstract_keyword": "case-insensitive words beginning with learn"
   },
   "files": {
-    "README.md": "533cebbbe84abce65d97da31f30e32bf21636e800347c0d6ca7842e1431b4c0b",
+    "README.md": "3b55b0b3b44c302a95a5682f2a1c0d6b973b85b8ef3fdf87b7d0e4559dd7f9c8",
     "abstracts.json": "7c140b07aa0368a8d520c636096e3f0b5502de2fee4ebbeaafdbb6165263d684",
     "clusters.txt": "c8e437f0a98858d31bf90bcee8cdc1a39e30d91cd14b67cca559797b117255e8",
     "embedding_metadata.json": "a45abfce3c46742b1567ca9aa7e8e1464e7f7abe6dbc58870c7e76a0a835acd9",
@@ -46,6 +63,7 @@
     "memberships.csv": "9a90d2a04cb3df01f072dc3e9f60d91be476ed3cf059fc0783d66937d837df8b",
     "paper-cards.json": "66bf0bf04fdd2a61223f89c51ada6a3f7b23a3cb128e42cd909584f12a4ef18f",
     "principles.json": "a08824119b42faa96215b13300beabdcffb3c74d8d45ec918171d105ca4da2f3",
+    "prompt.txt": "3a5ad9bd08bc75536ed64fee2c54688132dfb782aa471689cb711869a9a5e1d5",
     "reproduce.py": "62c7a26ab9925c6d939d5eb9a733b00f6ea4cbdd0f39296cb99027c022064e67",
     "requirements.txt": "cf7d89298d1c24999bed35fc8267f5ea06c1ab2a4cfb58b50857cedee4251f92",
     "results.json": "a6070e9319205f5116a25cf753ecead264bb92594d6d6460cf32dd0b2897f9a7",

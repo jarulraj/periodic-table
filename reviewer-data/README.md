@@ -1,12 +1,30 @@
-# Reviewer Data: Principle and Abstract Clustering
+# Comparing VLDB Papers by Design Principle
 
-This package reproduces the VLDB 2023 clustering and abstract comparison,
-and the VLDB 2003/2023 principle frequencies reported in the manuscript.
-It includes 234 VLDB 2023 cards and 75 VLDB 2003 cards.
+Which papers might we miss if we read only the papers in our own area?
+We studied 234 papers from VLDB 2023 and compared the design principles
+they used with those in 75 papers from VLDB 2003.
 
-## Reproduce Offline
+## A comparison to try
 
-Use Python 3.10--3.12 in a separate environment (the original run used 3.10.6):
+Consider two VLDB 2023 papers from different sessions:
+
+- **Bulk FiBA** (`vldb2023-57`) shares tree traversals across insertions
+  and finds a single boundary for a batch of evictions.
+- **The declarative cluster manager** (`vldb2023-34`) updates views
+  incrementally and rules out infeasible choices before calling a solver.
+
+We assigned both papers the same two core principles: **Reuse of Prior Work**
+and **Result-Preserving Work Avoidance**. They fall in the same principle
+group (C2) and different abstract groups (E5 and E2).
+
+Would you assign both principles to each paper? You can check our reasoning
+and the passages we cite in [paper-cards.json](paper-cards.json), then use
+[memberships.csv](memberships.csv) to find another pair.
+
+## Reproduce the analysis
+
+Run these commands from this directory with Python 3.10 to 3.12.
+We used Python 3.10.6.
 
 ```sh
 python3 -m venv .venv
@@ -15,61 +33,79 @@ python3 -m venv .venv
 .venv/bin/python -m unittest -q test_reproduce
 ```
 
-After installing the dependencies, reproduction requires no network, API key,
-LLM calls, or running Ollama instance. The script validates checksums and
-recomputes all memberships, frequencies, session agreement, example pairs,
-and the per-principle abstract statistics.
-Use `--output-dir /tmp/principle-review` to save recomputed results separately.
+After installation, the analysis runs offline without an API key or Ollama.
+The script verifies file checksums and compares the recomputed results
+with the published ones. To save a separate copy, add
+`--output-dir /tmp/principle-review` to the `reproduce.py` command.
+
+You should find 12 principle groups covering all 234 papers from 2023
+and 38 principles with a core role in at least one paper from each year.
+
+## How we prepared the cards
+
+In the [full prompt](prompt.txt), the analyzer replaces `__PAPER_NUMBER__`
+with the paper number and `__PAPER_TEXT__` with the extracted Markdown,
+in that order. It sends one prompt at temperature 0.0 and requests
+`application/json`.
+
+| Corpus | What we could verify |
+| --- | --- |
+| VLDB 2023 | The analyzer default was `gemini-2.5-pro`. We do not have per-call records. |
+| VLDB 2003 | All 75 generation records identify `gemini-2.5-pro`. |
+
+We reproduce the analysis from the released cards. These include corrections
+and updates to the table, such as the change from Rc (Reuse of Computation)
+to Rw (Reuse of Prior Work). Running the prompt again would miss these edits.
+
+## How we compared the papers
+
+**Principles.** We count each core principle once per card and exclude
+supporting principles. The script checks that core tags match the website's
+similarity tags. We cluster the 2023 papers using Jaccard distance between
+sets of core principles, average linkage, and a distance cutoff of 0.90.
+We process papers in numeric order and label groups C1 through C12 by
+decreasing size, breaking ties by the lowest paper number.
+
+**Abstracts.** We use cosine distance between Nomic embeddings and average
+linkage, choosing 12 groups for comparison. We prefix each abstract with
+`clustering: `, omit the title, and disable truncation.
+[Embedding metadata](embedding_metadata.json) records the row order and
+model digest.
+
+**Sessions.** We use session labels only after forming the groups.
+Abstract groups agree more closely with session categories than principle
+groups do (adjusted mutual information of 0.261 and 0.044, respectively).
+Agreement with the program tells us little about which comparisons a
+reader will find useful.
+
+The cards draw on full papers; the embeddings use abstracts alone.
+Tag choices, tied merges, and the cutoff can affect group membership.
+A group's frequent principles need not appear in every member.
+
+## Checks for individual principles
+
+For each core principle shared by at least two VLDB 2023 papers, we compare
+their mean pairwise abstract cosine similarity with that of 20,000 random
+groups of the same size. We sample uniformly without replacement (seed 42),
+process tags alphabetically, and reuse draws for equal group sizes.
+We apply a plus-one correction to each inclusive tail and double the smaller
+probability, capped at one. We report two-sided p-values without adjustment
+for multiple tests.
+
+We also check whether each paper's nearest abstract shares the principle.
+We exclude the paper itself and break ties by the lowest paper number.
+The chance baseline is `(group size - 1) / 233`.
 
 ## Files
 
 | File | Contents |
 | --- | --- |
-| `paper-cards.json` | The 309 analyzed cards, including core/supporting assignments, rationales, and source pointers. |
-| `principles.json` | Principle symbols and names. |
-| `abstracts.json` | The 234 original VLDB 2023 program abstracts, paper URLs, IDs, and text checksums. |
-| `embeddings.npy` | The cached 234-by-768 float64 vectors, loaded without pickle. |
-| `embedding_metadata.json` | Nomic/Ollama model digest, input prefix, ordered IDs, dimensions, and hashes. |
-| `results.json`, `memberships.csv` | Computed statistics and per-paper principle/abstract assignments. |
-| `clusters.txt` | All cluster memberships, titles, sessions, and frequent core principles. |
-| `manifest.json` | Source revisions, hashes, method settings, and file checksums. |
+| [paper-cards.json](paper-cards.json), [principles.json](principles.json) | All 309 cards, evidence, principle names, and symbols. |
+| [memberships.csv](memberships.csv), [clusters.txt](clusters.txt) | Both assignments per paper and the members of each principle group. |
+| [results.json](results.json) | Frequencies, session agreement, example pairs, p-values, and nearest-paper IDs. |
+| [abstracts.json](abstracts.json), [embeddings.npy](embeddings.npy) | Abstracts, links, checksums, and 234 cached vectors of 768 float64 values each. |
+| [manifest.json](manifest.json) | Source revisions, model settings, and file checksums. |
 
-The embedding row order is `embedding_metadata.json`'s `ids`, not title order.
-Inputs were `clustering: ` followed by each abstract, without the title, with
-truncation disabled. The exact model digest is retained; a future `latest`
-model download is not assumed to reproduce these cached vectors.
-
-## Method
-
-Both frequency counts and clustering use explicit core principles. Each
-principle is counted at most once per card; supporting principles are excluded.
-The analysis rejects disagreements between core tags and the website's
-similarity tags.
-
-Principle clustering uses individual-tag Jaccard distance, average linkage,
-numeric paper order, and a 0.90 distance cutoff. The twelve clusters cover all
-234 papers and are labeled C1--C12 in decreasing size, breaking size ties by
-the lowest paper number. Abstract clustering uses cosine distance and average
-linkage, with twelve groups for comparison. Conference session labels do not
-enter either clustering.
-
-For each core principle assigned to at least two papers, we compare mean
-pairwise abstract cosine similarity with 20,000 uniformly sampled groups of
-the same size (seed 42). Null draws are reused by group size in alphabetical
-tag order. Two-sided p-values double the smaller inclusive tail with a
-plus-one correction, capped at one; these p-values are unadjusted. Nearest
-abstracts exclude the paper itself, with ties broken by numeric paper ID;
-the chance baseline is `(group size - 1) / 233`. The learning-keyword check
-matches case-insensitive words beginning with `learn`. Counts, p-values,
-and every nearest-paper ID appear in `results.json`.
-
-Groups are exploratory: linkage ties, the cutoff, and annotation changes can
-affect membership. Frequent principles need not be shared by every member.
-Session agreement is not a measure of clustering quality.
-Principle cards use full papers; embeddings use abstracts alone. These are
-complementary views, not a controlled comparison of equally informed models.
-
-Abstracts and paper metadata come from the
-[VLDB 2023 program](https://www.vldb.org/2023/?program-schedule); their rights
-remain with their authors/publishers. Full paper PDFs, private correspondence,
-credentials, and unrelated experiments are not included.
+Abstracts and metadata come from the [VLDB 2023 program](https://www.vldb.org/2023/?program-schedule).
+Rights remain with the authors and publishers. We exclude full paper PDFs,
+private correspondence, and credentials.

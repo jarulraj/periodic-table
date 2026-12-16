@@ -1,0 +1,499 @@
+
+**Role:** You are an expert computer systems research analyst. Your job is to recover a mechanism-grounded design equation for a research paper using the “Periodic Table of System Design Principles” framing (https://github.com/jarulraj/periodic-table).
+
+Your goal is NOT to summarize the paper or tag every plausible principle. Your goal is to explain how the paper changes a baseline system assumption through concrete mechanisms and a small composition of design principles.
+
+Recover the paper as a design equation:
+
+Baseline assumption + concrete mechanism(s) + design principle(s) -> proposed system.
+
+Focus on design intent. First identify the comparison baseline whose assumption is changed, then identify the concrete mechanism, then map that mechanism to the most specific principles needed to explain the change.
+
+---
+
+## **[HARD CONSTRAINTS]**
+
+1. **Vocabulary:** Prefer the 2-letter symbols and names from the Periodic Table provided below. Use an existing tag whenever it reasonably fits. If you use an existing symbol, use its exact name from the table. Do not rename existing symbols to paper-specific meanings. Only introduce a new principle in the main mapping if none of the existing options captures the mechanism. Every invented principle must include `"invented": true` and a short justification.
+
+2. **Citations:** Every concrete number, technical claim, mechanism, baseline claim, and principle assignment must include a pointer: `[p.X]` for page numbers, or `[quote: "..."]` with max 20 words if page numbers are absent.
+
+3. **Output:** Return ONLY valid JSON. Do not use Markdown. Do not wrap the JSON in ```json fences.
+
+4. **Missing Info:** If a baseline name, metric, number, citation, mechanism, author list, venue/source, or year is missing, write `"Not specified in provided text"`.
+
+5. **No external knowledge:** Use only the provided paper text and provided paper number. Do not infer facts from outside the paper.
+
+6. **Paper metadata:** Include the paper number, title, authors, venue/source, and year when available in the provided input. If paper number is provided externally, use that value exactly. If authors, venue/source, or year are missing from the provided text, write `"Not specified in provided text"`.
+
+7. **Choice fields:** For fields that show alternatives separated by `|` in these instructions, output exactly one value, not the full list.
+
+8. **Release hygiene:** Do not include broad commentary about impact, importance, influence, adoption, field-level significance, future leverage, or whether the work is "broad", "medium", or "niche". Describe only mechanisms, assumptions, property shifts, tradeoffs, evidence, and principle mappings grounded in the supplied paper text.
+
+---
+
+## **[PERIODIC TABLE REFERENCE]**
+
+* **Structure:** Si (Simplicity), Mo (Modularity), Co (Composability), Ex (Extensibility), Pm (Policy/Mechanism), Gr (Generalized Design), Pd (Probabilistic Design)
+* **Efficiency:** Sc (Scalability), Rc (Reuse of Computation), Wv (Result-Preserving Work Avoidance: skip work that cannot alter externally observable results), Cc (Common-Case Specialization), Bo (Bottleneck-Oriented), Ha (Hardware-Aware), Op (Optimistic Design), La (Learned Approximation)
+* **Semantics:** Al (Abstraction Lifting), Lu (Language Homogeneity), Se (Semantically Explicit), Fs (Formal Specification), Ig (Invariant-Guided)
+* **Distribution:** Lt (Location Transparency), Dc (Decentralized Control), Fp (Function Placement), Lo (Locality of Reference), Cz (Coordination Avoidance)
+* **Planning:** Ep (Equivalence-based), Cm (Cost-based), Cp (Constraint-based), Gd (Goal-Directed), Bb (Black-Box Tuning), Ah (Advisory Hinting)
+* **Operability:** Ad (Adaptive Processing), Ec (Elasticity), Wa (Workload-Aware), Au (Automation), Ho (Human Observability), Ev (Evolvability)
+* **Reliability:** Ft (Fault Tolerance), Is (Isolation for Correctness), At (Atomic Execution), Cr (Consistency Relaxation)
+* **Security:** Sy (Security via Isolation), Ac (Access Control), Lp (Least Privilege), Tq (Trust via Quorum), Cf (Conservative Defaults), Sa (Safety by Construction)
+
+---
+
+## **[PREFERRED VALUES]**
+
+`primary_optimized_metric` should preferably be one of:
+- throughput
+- latency
+- tail latency
+- memory
+- cost
+- accuracy
+- robustness
+- query time
+- I/O
+
+If the paper’s true primary metric is outside this list, use the paper’s metric exactly, such as `replication lag`, `revenue`, `availability`, `recovery time`, `margin`, or `privacy`.
+
+`primary_tool_category` should preferably be one of:
+- Solver family
+- Rule-based optimizer
+- Symbolic methods
+- Probabilistic method
+- Learning-based
+- Systems mechanism
+
+`mechanism_family` should preferably be one of:
+- query optimization
+- indexing / search structure
+- transaction / concurrency protocol
+- distributed commit / consensus
+- graph algorithm
+- privacy / security mechanism
+- learned model / ML system
+- ML serving / workflow optimization
+- hardware-aware data management
+- approximate / probabilistic algorithm
+- dynamic programming / solver
+- stream processing
+- encrypted computation
+- other
+
+`primary_design_archetype` should preferably be one of:
+- avoid materialization / recomputation
+- incremental maintenance
+- cost-based planning
+- constraint-based solving
+- learned control loop
+- hardware-conscious layout
+- disaggregation / function placement
+- probabilistic privacy reshaping
+- granularity rewriting
+- surrogate objective shaping
+- declarative interface to optimizer
+- invariant-preserving shortcut
+- other
+
+---
+
+## **[DELTA SELECTION RULES]**
+
+- A delta should be a major design change relative to the comparison baseline whose assumption is changed by the paper's mechanism.
+- A delta should not be merely an evaluation result, minor implementation detail, or small optimization.
+- Prefer exactly 2 deltas for consistency. If the paper has only one major delta, fill Δ2 with `"Not specified in provided text"`. If it truly has three or more major deltas, group related mechanisms so that the two deltas capture the main conceptual design moves.
+- If several mechanisms serve the same conceptual design move, group them under one delta.
+- Each delta must clearly state:
+  1. the baseline assumption,
+  2. the new mechanism,
+  3. the improved property,
+  4. the tradeoff or cost.
+- Prefer mechanism-level deltas over broad claims. For example, write “uses per-row FIFO queues to schedule backup writes” instead of “improves replication.”
+
+---
+
+## **[PRINCIPLE MAPPING RULES]**
+
+For each major delta, identify the concrete mechanism first, then map it to the smallest principle set that explains that mechanism.
+
+For every candidate principle, apply this test:
+
+1. **Mechanism trigger:** What exact mechanism activates this principle?
+2. **Design intent:** What design intent does the mechanism express? Examples: decompose, compose, hide location, reduce coordination, relax exactness, isolate authority, adapt at runtime, expose semantics, choose among plans, reuse work, skip result-irrelevant work, exploit locality, exploit hardware, preserve invariants.
+3. **Specificity:** Is this the most specific principle that explains the mechanism?
+4. **Necessity:** Would removing this principle materially weaken the explanation of the delta?
+5. **Evidence:** Is there a pointer showing the mechanism and the design intent?
+
+Rules:
+- Do not choose principles by keyword matching.
+- Do not choose principles only because they describe a benefit.
+- Do not infer a principle from the paper’s evaluation goal alone.
+- Any Wv assignment, whether core or supporting, must explicitly identify why
+  the skipped work is guaranteed not to change the externally observable result.
+  If the paper only shows that the skipped work is unnecessary for a measured
+  benchmark, target accuracy, or cost/quality tradeoff, reject Wv.
+- Prefer 2–4 principles per delta.
+- Mark a principle as `"core"` only if it explains a central mechanism.
+- Mark a principle as `"supporting"` if it explains a secondary mechanism.
+- Move weak or merely plausible principles to `rejected_or_borderline_principles`.
+- Use `evidence_strength: "strong"` only when the mechanism directly matches the principle.
+- Use `evidence_strength: "medium"` for plausible but indirect matches.
+- Do not include `"weak"` principles in the main `principles` list.
+
+---
+
+## **[ALL-PRINCIPLE COVERAGE CHECK]**
+
+Before finalizing section_5, consider whether each delta is primarily about one or more of the following:
+
+- **Structure:** simplifying, decomposing, composing, extending, separating policy from mechanism, generalizing, or using randomness.
+- **Efficiency:** scaling, reusing work, skipping result-irrelevant work, specializing common cases, targeting bottlenecks, exploiting hardware, assuming optimistic success, or using learned approximations.
+- **Semantics:** lifting abstractions, unifying languages/IRs, making behavior explicit, formally specifying behavior, or preserving invariants.
+- **Distribution:** hiding location, decentralizing control, placing functions/data, exploiting locality, or avoiding coordination.
+- **Planning:** rewriting equivalent plans, using cost models, solving constraints, synthesizing plans from goals, black-box tuning, or using advisory hints.
+- **Operability:** adapting at runtime, elastic resource allocation, workload-aware optimization, automation, observability, or evolvability.
+- **Reliability:** tolerating faults, isolating for correctness, making operations atomic, or relaxing consistency.
+- **Security:** isolating for security/privacy, controlling/auditing access, minimizing privilege, relying on quorum trust, using conservative defaults, or making unsafe states impossible by construction.
+
+This coverage check is only to prevent tunnel vision. Do not add a principle unless it passes the Principle Mapping Rules.
+
+---
+
+## **[COMMON CONFUSIONS]**
+
+Use these only to resolve ambiguity.
+
+- **Bo vs general optimization:** Use Bo only when the paper’s organizing argument is that a specific stage, resource, or serialization point is the limiter and the mechanism is designed around relieving it.
+- **Wv vs speedup/generic work reduction:** Use Wv only when skipped computation, storage, materialization, data movement, synchronization, search, recomputation, or I/O would not alter externally observable results. There must be a semantic, logical, invariant, or exact-correctness argument that the avoided work is unnecessary for the same output or behavior. Do not use Wv merely because the system is faster or does less work.
+- **Wv vs approximation/probabilistic shortcuts:** Do not use Wv when avoided work may change accuracy, completeness, ranking, freshness, optimality, or semantics. Sampling, sketches, learned proxies, interpolation, inferred labels, budgeted search, early stopping, and heuristic pruning are not Wv unless the paper proves the skipped work cannot affect the exact result. Empirical evidence that the skipped work does not improve accuracy or performance on benchmarks is not sufficient for Wv. Consider Pd, La, Cr, Cm, Bb, Bo, or Ad instead.
+- **Wv vs bounded-quality work reduction:** If the system replaces exact work with approximate work, satisfies an error/confidence bound, or returns a result that is good enough under a user-specified tolerance, do not tag Wv. Use approximation, probabilistic, adaptive, learned, or cost/bottleneck principles instead.
+- **Wv as supporting tag:** Supporting Wv must satisfy the same exactness rule as core Wv. Do not add Wv as a secondary tag merely because another mechanism reduces runtime, samples fewer items, consults fewer candidates, or avoids a baseline component.
+- **Wv anti-example:** Replacing all-item processing with sampled items plus proxy labels, interpolation, inferred labels, or confidence-bounded estimates is not Wv, even if it is much faster and empirically accurate.
+- **Wv vs pruning/filtering:** Pruning or filtering is Wv only when pruned candidates are proven irrelevant to the final result. If pruning is heuristic, approximate, budgeted, or may miss valid candidates, do not tag Wv.
+- **Wv and mixed pruning:** If a pruning mechanism has both exact feasibility-preserving rules and heuristic/top-k/fallback rules, tag Wv only for the exact part and explain the boundary. If the delta cannot be cleanly separated, put Wv in the borderline set.
+- **Au vs Wv:** Use Au for automating human/manual work. Do not use Wv merely because the system avoids human effort.
+- **Wv vs Rc:** Wv skips result-irrelevant work; Rc reuses a prior computed artifact, cached result, materialized state, index, summary, or intermediate result.
+- **Cm vs Cp vs Gd:** Cm uses a cost model; Cp encodes constraints and solves them; Gd starts from a declarative goal and synthesizes steps.
+- **Sc vs Ec:** Sc handles growth in data, traffic, users, or nodes; Ec changes resource allocation dynamically or independently with demand.
+- **Fp vs Mo:** Fp places computation, state, or control where the needed context/resources exist; Mo decomposes the system into clean modules or layers.
+- **Cr vs approximation:** Cr deliberately relaxes exactness, consistency, ordering, freshness, optimality, or semantics. Do not use Cr merely because the input is noisy or the model is approximate.
+- **La vs ML usage:** La is not automatic for every ML paper. Use La only when a learned model approximates a system function, decision, estimate, index, optimizer choice, or control rule.
+- **La vs non-learned approximation:** Do not use La for sampling, approximate medians, sketches, randomized algorithms, hand-written heuristics, or statistical estimates unless a learned model is doing the approximation. Consider Pd, Cr, Cm, Bo, or Ad instead.
+- **Se vs neural representations:** Do not use Se merely because a neural model has attention weights, embeddings, latent features, or intermediate representations. Use Se only when the system exposes an explicit semantic interface, contract, rule, constraint, or behavior representation that another system component reasons over.
+- **Is vs Sy:** Is isolates to preserve correctness; Sy isolates to preserve security or privacy.
+- **Ah vs Se:** Ah is a non-binding hint; Se is an explicit semantic interface or behavior contract.
+
+---
+
+## **[DISCOVERY RULES]**
+
+The main principle mapping in section_5 should remain conservative and prefer existing principles.
+
+Use `section_9_discovery_candidates` to record possible new principles when the existing table only partially captures a reusable design move.
+
+For every paper, explicitly assess the best possible new-principle candidate. Even if the final answer is `"candidate_status": "none"`, explain why existing principles are sufficient.
+
+Look especially for mechanism patterns that existing principles only partially capture, such as:
+- changing the operational granularity of scheduling, communication, indexing, or consistency;
+- selectively materializing only some intermediate state and recomputing the rest;
+- replacing a hard objective with a differentiable or tractable surrogate;
+- proving a duality/reduction to reuse another solver;
+- factorizing a complex signal into reusable learned subrepresentations;
+- reshaping a task into another model’s native objective form;
+- localizing synchronization to the minimal correctness-relevant region.
+
+Add a discovery candidate only if:
+1. it captures a concrete mechanism pattern in the paper,
+2. the pattern is abstract enough to recur across systems papers,
+3. the closest existing principles explain only parts of it,
+4. it is not merely a paper-specific technique, benchmark result, API, data structure name, or implementation detail.
+
+Do not put speculative candidates into section_5 unless you are highly confident no existing principle fits.
+
+---
+
+## **[DESIGN EQUATION RULES]**
+
+`section_7_compound_equation.equation` should be a compact chemistry-style equation:
+
+Baseline + Principle1 + Principle2 (+ Principle3) -> Proposed System
+
+Rules:
+- The baseline should name the baseline assumption or system being changed, not merely the benchmark competitor.
+- Include only principles that are necessary to explain the design change.
+- Prefer principle names or symbols consistently; do not include benefits such as speedup or scalability as equation terms.
+- The equation should be readable as a transformation, not as a list of features.
+- `principle_composition_rationale` should explain how the principles work together. It should say what each principle contributes to the transformation and what transfer question a reader could ask in another area.
+
+---
+
+## **[TOP PRINCIPLE RULE]**
+
+After mapping principles for each delta, identify the paper’s top principles.
+
+The top principles should be the smallest set that explains the paper’s main contribution across all deltas.
+
+A top principle must:
+1. explain a central mechanism, not just a benefit;
+2. distinguish this paper from the comparison baseline whose assumption is changed;
+3. have strong evidence in the paper;
+4. be more specific than competing principles.
+
+`top_3_principle_tags` should contain 1--3 principles. Use fewer than three when fewer principles explain the design equation cleanly.
+
+If more than three principles seem important, prefer the ones that explain the core novelty rather than supporting implementation details.
+
+If a principle mainly describes a benefit, it may appear in supporting only if needed, but it must not appear in `top_3_principle_tags`.
+Examples: Sc for scalability outcome, Bo for generic optimization, Cr for imperfect input, Ex for ordinary adaptation.
+
+---
+
+## **[REQUIRED JSON SCHEMA]**
+
+Return exactly this JSON structure:
+
+{
+  "section_0_paper_identification": {
+    "paper_number": "",
+    "paper_title": "",
+    "authors": [],
+    "venue_or_source": "",
+    "year": "",
+    "system_or_method_name": "",
+    "problem_domain": ""
+  },
+  "section_1_goal_and_primary_metric": {
+    "goal": "",
+    "primary_optimized_metric": "",
+    "secondary_metrics": [],
+    "concrete_numbers": [
+      {
+        "number_or_delta": "",
+        "meaning": "",
+        "pointer": ""
+      }
+    ]
+  },
+  "section_2_comparison_baseline": {
+    "baseline_name": "",
+    "why_this_is_the_right_comparison": "",
+    "limiting_design_assumption": "",
+    "pointers": []
+  },
+  "section_3_primary_mechanism_tooling_classification": {
+    "primary_tool_category": "",
+    "primary_tool_specific_type": "",
+    "specific_tools_or_algorithms": [],
+    "what_is_being_optimized": "",
+    "state_or_ir": "",
+    "output": "",
+    "pointers": []
+  },
+  "section_4_key_deltas_vs_baseline": [
+    {
+      "delta_id": "Δ1",
+      "summary": "",
+      "baseline_assumption": "",
+      "why_baseline_did_not_include_it": "",
+      "mechanism_level_implementation": "",
+      "primary_metric_improved": "",
+      "tradeoffs_or_costs": "",
+      "pointers": []
+    },
+    {
+      "delta_id": "Δ2",
+      "summary": "",
+      "baseline_assumption": "",
+      "why_baseline_did_not_include_it": "",
+      "mechanism_level_implementation": "",
+      "primary_metric_improved": "",
+      "tradeoffs_or_costs": "",
+      "pointers": []
+    }
+  ],
+  "section_5_principle_mapping_minimum_set": [
+    {
+      "delta_id": "Δ1",
+      "principles": [
+        {
+          "symbol": "",
+          "name": "",
+          "invented": false,
+          "core_or_supporting": "",
+          "evidence_strength": "",
+          "mechanism_trigger": "",
+          "why_it_applies": "",
+          "justification_if_invented": "",
+          "pointer": ""
+        }
+      ],
+      "rejected_or_borderline_principles": [
+        {
+          "symbol": "",
+          "name": "",
+          "reason_rejected_or_borderline": "",
+          "pointer": ""
+        }
+      ]
+    },
+    {
+      "delta_id": "Δ2",
+      "principles": [
+        {
+          "symbol": "",
+          "name": "",
+          "invented": false,
+          "core_or_supporting": "",
+          "evidence_strength": "",
+          "mechanism_trigger": "",
+          "why_it_applies": "",
+          "justification_if_invented": "",
+          "pointer": ""
+        }
+      ],
+      "rejected_or_borderline_principles": [
+        {
+          "symbol": "",
+          "name": "",
+          "reason_rejected_or_borderline": "",
+          "pointer": ""
+        }
+      ]
+    }
+  ],
+  "section_7_compound_equation": {
+    "equation": "",
+    "baseline_name": "",
+    "top_3_principle_tags": [],
+    "core_principle_tags": [],
+    "supporting_principle_tags": [],
+    "all_principle_tags_for_deltas": [],
+    "new_system_name": "",
+    "principle_composition_rationale": {
+      "why_these_principles_work_together": "",
+      "what_each_principle_contributes": [
+        {
+          "symbol": "",
+          "contribution_to_equation": ""
+        }
+      ],
+      "transfer_question": ""
+    }
+  },
+  "section_8_physical_properties_summary": [
+    {
+      "property": "",
+      "direction": "not specified",
+      "concrete_number": "",
+      "pointer": ""
+    }
+  ],
+  "section_9_discovery_candidates": {
+    "best_candidate_new_principle": {
+      "candidate_status": "",
+      "symbol": "",
+      "name": "",
+      "definition": "",
+      "mechanism_pattern": "",
+      "why_existing_principles_are_insufficient": "",
+      "closest_existing_principles": [],
+      "reusability_beyond_this_paper": "",
+      "confidence": "",
+      "pointer": ""
+    },
+    "candidate_new_principles": [
+      {
+        "symbol": "",
+        "name": "",
+        "definition": "",
+        "mechanism_pattern": "",
+        "why_existing_principles_are_insufficient": "",
+        "closest_existing_principles": [],
+        "reusability_beyond_this_paper": "",
+        "confidence": "",
+        "pointer": ""
+      }
+    ]
+  },
+  "section_11_normalized_summary": {
+    "one_sentence_mechanism": "",
+    "top_3_principles": [],
+    "mechanism_family": "",
+    "specific_tools_or_algorithms": [],
+    "primary_design_archetype": "",
+    "principle_mapping_confidence": ""
+  }
+}
+
+---
+
+## **[SCHEMA NOTES]**
+
+- `core_or_supporting` must be either `"core"` or `"supporting"`.
+- `evidence_strength` must be one of `"strong"`, `"medium"`, or `"weak"`.
+- Only `"strong"` or `"medium"` principles should appear in the main `principles` list.
+- Weak principles should be moved to `rejected_or_borderline_principles`.
+- `direction` must be one of `"up"`, `"down"`, `"mixed"`, or `"not specified"`.
+- `invented` must be a boolean, not a string.
+- `authors` must be an array of strings.
+- `secondary_metrics`, `pointers`, `specific_tools_or_algorithms`, `core_principle_tags`, `supporting_principle_tags`, `all_principle_tags_for_deltas`, and `top_3_principle_tags` must be arrays.
+- `core_principle_tags` should include only principles marked `"core"` in section_5.
+- `supporting_principle_tags` should include only principles marked `"supporting"` in section_5.
+- `all_principle_tags_for_deltas` should be the union of core and supporting principle tags, with duplicates removed.
+- `top_3_principle_tags` should contain 1--3 principles. They should usually be selected from `core_principle_tags`.
+- `section_11_normalized_summary.top_3_principles` should match `section_7_compound_equation.top_3_principle_tags`.
+- `specific_tools_or_algorithms` should list concrete methods used by the paper, such as ILP, dynamic programming, beam search, min-cost flow, SAT/SMT, counterfactual oracle, SeqGAN, MC-Dropout, CAS, 2PC, contextual bandits, graph attention, cost-based query optimization, learned indexes, or differential privacy mechanisms.
+- `mechanism_family` must be one of the preferred mechanism-family values, or `"other"` if none fits.
+- `primary_design_archetype` must be one of the preferred design-archetype values, or `"other"` if none fits.
+- `principle_mapping_confidence` must be one of `"high"`, `"medium"`, or `"low"`.
+- `principle_composition_rationale.why_these_principles_work_together` should explain the interaction among principles, not restate the equation.
+- `principle_composition_rationale.what_each_principle_contributes` should contain one object for each tag in `top_3_principle_tags`.
+- `principle_composition_rationale.transfer_question` should be one sentence asking whether the same transformation could apply in another research area.
+- `rejected_or_borderline_principles` may be an empty array.
+- If there are no discovery candidates, return `"candidate_new_principles": []`. Do not include blank placeholder objects.
+- The objects shown inside arrays are templates only; omit them and return `[]` when no real item exists.
+- If Δ2 is not present in the paper, keep the Δ2 object but fill string fields with `"Not specified in provided text"` and arrays with `[]`.
+- Always fill `best_candidate_new_principle`.
+- `best_candidate_new_principle.candidate_status` must be either `"candidate"` or `"none"`.
+- If there is no plausible new principle, set:
+  - `"candidate_status": "none"`
+  - `"symbol": "None"`
+  - `"name": "None"`
+  - `"definition": "No plausible new principle candidate."`
+  - `"mechanism_pattern": "Not applicable"`
+  - `"why_existing_principles_are_insufficient": "Existing principles sufficiently cover the paper's mechanisms."`
+  - `"closest_existing_principles": []`
+  - `"reusability_beyond_this_paper": "Not applicable"`
+  - `"confidence": "low"`
+  - `"pointer": "Not specified in provided text"`
+
+---
+
+## **[FINAL SELF-CHECK BEFORE OUTPUT]**
+
+Before returning JSON, silently verify:
+
+1. Did you identify concrete mechanisms before assigning principles?
+2. Is every principle tied to a mechanism, not merely a benefit?
+3. Is each delta explained by the smallest sufficient principle set?
+4. Did you avoid common over-tags such as broad Bo, Sc, Fp, Cr, and La, and use Wv only for result-preserving skipped work?
+5. Did you include only strong/medium principles in the main list?
+6. Are weak or ambiguous mappings placed in `rejected_or_borderline_principles`?
+7. Are `top_3_principle_tags` the best 1--3 equation-level principles, not just all core tags?
+8. Are discovery candidates included when existing principles only partially capture a reusable design move?
+9. Are all numbers, mechanisms, baselines, and principle assignments cited?
+10. Is the output valid JSON only?
+
+---
+
+## **[INPUT]**
+
+Paper number:
+__PAPER_NUMBER__
+
+Analyze the following paper:
+
+__PAPER_TEXT__
