@@ -824,7 +824,7 @@
         <header class="page-header">
             <h1>Systems Paper Card Explorer</h1>
             <p class="intro">Explore systems papers by their high-level design principles (as opposed to research areas). You can search by principle symbol, paper title, or author name to find and read the corresponding paper cards.</p>
-            <p class="catalog-summary">Full catalog: <span id="stat_cards">0</span> paper cards &middot; <span id="stat_conferences">0</span> collections</p>
+            <p class="catalog-summary">Full catalog: <span id="stat_cards">0</span> paper cards &middot; <span id="stat_conferences">0</span> collections &middot; <a href="clusters.html">Explore VLDB 2023 clusters</a></p>
         </header>
 
         <section class="explorer-grid">
@@ -1621,6 +1621,7 @@
                 '<h2 id="detail_title" class="detail-title">' + escapeHtml(paper.title) + '</h2>' +
                 '<div class="detail-meta"><span class="conference-badge">' + escapeHtml(paperCollection(paper)) + '</span>' +
                 detailBadgeForPaper(paper, card) +
+                (paper.source_id === 'vldb2023' ? '<a href="clusters.html?paper=' + encodeURIComponent(paper.paper_id) + '">View in cluster</a>' : '') +
                 '</div>' +
                 (card ? sessionBadges(card.conference_session_categories, paperCollection(card)) : '') +
                 '</div></div>';

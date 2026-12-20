@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clusters | Systems Paper Card Explorer</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="clusters.css">
+    <script defer src="similarity.js"></script>
+    <script defer src="clusters.js"></script>
+</head>
+<body>
+    <main>
+        <header>
+            <div class="heading">
+                <h1 id="conference">Paper Clusters</h1>
+                <nav id="modes" aria-label="Group papers by"></nav>
+            </div>
+            <div class="settings">
+                <div>
+                    <p id="status" role="status">Loading cluster assignments&hellip;</p>
+                    <nav aria-label="Paper explorer">
+                        <a id="explorer" href="./">Systems Paper Card Explorer</a>
+                        <a href="https://github.com/jarulraj/periodic-table/tree/main/reviewer-data#how-we-compared-the-papers">Methods</a>
+                        <a id="memberships" href="../../reviewer-data/memberships.csv" download>Published memberships (CSV)</a>
+                    </nav>
+                </div>
+                <div id="granularity" hidden>
+                    <div class="heading">
+                        <label for="clusters">Number of clusters</label>
+                        <button id="published" type="button"></button>
+                    </div>
+                    <input type="range" id="clusters" min="0">
+                    <div id="stops"></div>
+                </div>
+            </div>
+        </header>
+        <div class="workspace" hidden>
+            <aside>
+                <div class="section-label"><span id="basis"></span><span>Papers</span></div>
+                <nav id="groups" aria-label="Clusters"></nav>
+                <select id="jump" aria-label="Choose cluster"></select>
+            </aside>
+            <section aria-labelledby="title">
+                <div id="summary"></div>
+                <div id="reference"></div>
+                <div id="scope" class="row" role="group" aria-label="Comparison scope" hidden>
+                    <span>Compare with</span>
+                    <div class="segments">
+                        <button id="within" type="button">This cluster</button>
+                        <button id="across" type="button"></button>
+                    </div>
+                </div>
+                <div id="principles"></div>
+                <div class="filters">
+                    <input type="search" id="search" placeholder="Search papers in this cluster" aria-label="Search papers in this cluster">
+                    <select id="session" aria-label="Session category"></select>
+                </div>
+                <div class="section-label">
+                    <span id="count" role="status"></span>
+                    <a id="reset" href="?">Clear filters</a>
+                    <span id="order"></span>
+                </div>
+                <div id="members"></div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
