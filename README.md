@@ -753,8 +753,8 @@ The choice of join algorithm depends in part on how many students satisfy the pr
 
 **Executing the Plan**
 
-- <a href="#user-content-principle-ad"><img src="assets/symbols/ad.svg" width="36" height="22" alt="Ad" align="absmiddle"> <strong>Adaptive Processing</strong></a>: Suppose the optimizer chooses an index nested-loop join. If many more students qualify than estimated, the executor can switch to a hash join before probing the index.
-- <a href="#user-content-principle-ha"><img src="assets/symbols/ha.svg" width="36" height="22" alt="Ha" align="absmiddle"> <strong>Hardware-Aware Design</strong></a>: For a hash join, the executor can partition both inputs on `student_id` to keep the hash table for each partition small enough to fit in the processor cache.
+- <a href="#user-content-principle-ad"><img src="assets/symbols/ad.svg" width="36" height="22" alt="Ad" align="absmiddle"> <strong>Adaptive Processing</strong></a>: Suppose the optimizer chooses an index nested-loop join. If many more students qualify than estimated, the query execution engine can switch to a hash join before probing the index.
+- <a href="#user-content-principle-ha"><img src="assets/symbols/ha.svg" width="36" height="22" alt="Ha" align="absmiddle"> <strong>Hardware-Aware Design</strong></a>: For a hash join, the query execution engine can partition both inputs on `student_id` to keep the hash table for each partition small enough to fit in the processor cache.
 
 ## 5. LIMITATIONS
 
