@@ -94,6 +94,8 @@
             font-variant-numeric: tabular-nums;
             font-weight: 650;
         }
+        .catalog-summary a,
+        .detail-meta a { color: #000; }
         .panel {
             background: var(--panel);
             border: 1px solid var(--line);
@@ -824,7 +826,7 @@
         <header class="page-header">
             <h1>Systems Paper Card Explorer</h1>
             <p class="intro">Explore systems papers by their high-level design principles (as opposed to research areas). You can search by principle symbol, paper title, or author name to find and read the corresponding paper cards.</p>
-            <p class="catalog-summary">Full catalog: <span id="stat_cards">0</span> paper cards &middot; <span id="stat_conferences">0</span> collections &middot; <a href="clusters.html">Explore VLDB 2023 clusters</a></p>
+            <p class="catalog-summary"><span id="stat_cards">0</span> paper cards &middot; <span id="stat_conferences">0</span> collections &middot; <a href="clusters.html">Explore VLDB 2023 clusters</a></p>
         </header>
 
         <section class="explorer-grid">
@@ -1677,7 +1679,6 @@
                 '<div class="detail-meta"><span class="conference-badge">' + escapeHtml(paperCollection(paper)) + '</span>' +
                 detailBadgeForPaper(paper, card) +
                 (paper.source_id === 'vldb2023' ? '<a href="' + escapeHtml(clusterUrl(paper.paper_id)) + '">View in cluster</a>' : '') +
-                (manuscript ? '<a href="./?paper=' + encodeURIComponent(paper.paper_id) + '">View current card</a>' : '') +
                 '</div>' +
                 (card ? sessionBadges(card.conference_session_categories, paperCollection(card)) : '') +
                 '</div></div>';
@@ -2052,10 +2053,6 @@
 
         function init() {
             if (manuscript) {
-                document.title = 'VLDB 2023 Manuscript Snapshot | Systems Paper Card Explorer';
-                document.querySelector('.drawer-toolbar span').textContent = 'Manuscript snapshot';
-                document.querySelector('.page-header .intro').innerHTML =
-                    'VLDB 2023 manuscript snapshot &middot; <a href="./">Current catalog</a>';
                 document.querySelector('.catalog-summary').innerHTML =
                     '<span id="stat_cards">0</span> paper cards &middot; <a href="clusters.html">Explore VLDB 2023 clusters</a>';
             }
