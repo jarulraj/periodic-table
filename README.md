@@ -725,23 +725,23 @@ Design observable behaviour so it reveals less about sensitive state.
 
 ## 4. CASE STUDY
 
-Consider a query that lists course enrollments for students at Georgia Tech. The query joins `Students` and `Enrollments` on `student_id` and filters on `Students.university = 'Georgia Tech'`. The optimizer must decide when to apply this predicate and how to implement the join.
+Consider a query that lists course enrollments for students in Georgia Tech’s School of Computer Science (SCS). The query joins `Students` and `Enrollments` on `student_id` and filters on `Students.school = 'SCS'`. The optimizer must decide when to apply this predicate and how to implement the join.
 
 **Specifying the Query**
 
 - <a href="#user-content-principle-al"><img src="assets/symbols/al.svg" width="36" height="22" alt="Al" align="absmiddle"> <strong>Abstraction Lifting</strong></a>: The logical join pairs each student with the corresponding enrollment records without prescribing a join algorithm.
-- <a href="#user-content-principle-se"><img src="assets/symbols/se.svg" width="36" height="22" alt="Se" align="absmiddle"> <strong>Semantically Explicit Interfaces</strong></a>: SQL defines how the predicate treats missing values. If `university` is `NULL`, the comparison evaluates to `UNKNOWN` and the query excludes the tuple.
+- <a href="#user-content-principle-se"><img src="assets/symbols/se.svg" width="36" height="22" alt="Se" align="absmiddle"> <strong>Semantically Explicit Interfaces</strong></a>: SQL defines how the predicate treats missing values. If `school` is `NULL`, the comparison evaluates to `UNKNOWN` and the query excludes the tuple.
 
 **Rewriting the Query**
 
 - <a href="#user-content-principle-ep"><img src="assets/symbols/ep.svg" width="36" height="22" alt="Ep" align="absmiddle"> <strong>Equivalence-based Planning</strong></a>: Since the predicate refers only to `Students`, we can apply it before or after the inner join and obtain the same result.
-- <a href="#user-content-principle-wv"><img src="assets/symbols/wv.svg" width="36" height="22" alt="Wv" align="absmiddle"> <strong>Result-Preserving Work Avoidance</strong></a>: Applying the predicate first avoids joining students at other universities with their enrollment records.
+- <a href="#user-content-principle-wv"><img src="assets/symbols/wv.svg" width="36" height="22" alt="Wv" align="absmiddle"> <strong>Result-Preserving Work Avoidance</strong></a>: Applying the predicate first avoids joining students in other schools with their enrollment records.
 
 **Estimating Selectivity**
 
 The choice of join algorithm depends in part on how many students satisfy the predicate.
 
-- <a href="#user-content-principle-pd"><img src="assets/symbols/pd.svg" width="36" height="22" alt="Pd" align="absmiddle"> <strong>Probabilistic Design</strong></a>: From a random sample of `Students`, the optimizer can estimate the fraction of students at Georgia Tech and compute a confidence interval.
+- <a href="#user-content-principle-pd"><img src="assets/symbols/pd.svg" width="36" height="22" alt="Pd" align="absmiddle"> <strong>Probabilistic Design</strong></a>: From a random sample of `Students`, the optimizer can estimate the fraction of students in SCS and compute a confidence interval.
 - <a href="#user-content-principle-la"><img src="assets/symbols/la.svg" width="36" height="22" alt="La" align="absmiddle"> <strong>Learned Approximation</strong></a>: Alternatively, the optimizer can estimate this fraction using a model trained on past queries and their observed selectivities.
 
 **Choosing a Join Algorithm**
