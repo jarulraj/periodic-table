@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="36" viewBox="0 0 60 45" role="img" aria-labelledby="title desc">
-  <title id="title">Co - Composability</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="22" viewBox="0 0 214 22" role="img" aria-labelledby="title desc">
+  <title id="title">1. Co - Composability</title>
   <desc id="desc">Periodic-table tile for Composability</desc>
-  <rect x="1" y="1" width="58" height="43" rx="4" fill="#D9E2F3" stroke="#3D4652" stroke-width="1.1"/>
-  <rect x="4" y="4" width="52" height="37" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity="0.6"/>
-  <text x="30" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#18202A">Co</text>
+  <style>@media (prefers-color-scheme: dark) { .label { fill: #f0f3f6; } .number { fill: #b9c1cc; } }</style>
+  <text x="15" y="15" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#525252" class="number">1</text>
+  <rect x="20.6" y="0.6" width="34.8" height="20.8" rx="3" fill="#EAEFF4" stroke="#3B5B7D" stroke-width="1.2"/>
+  <text x="38" y="16.3" text-anchor="middle" font-family="Linux Libertine O, Libertinus Serif, Times New Roman, Liberation Serif, serif" font-size="17.4" font-weight="700" fill="#000000">Co</text>
+  <text x="62" y="16" class="label" fill="#151515" font-family="Linux Libertine O, Libertinus Serif, Times New Roman, Liberation Serif, serif" font-size="15">Composability</text>
 </svg>

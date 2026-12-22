@@ -49,116 +49,117 @@ Each principle is tagged with a short symbol (e.g., [`Co`](#user-content-princip
 <table>
   <thead>
     <tr>
-      <th align="center"><a href="#user-content-group-1-structure">Group 1<br>Structure</a></th>
-      <th align="center"><a href="#user-content-group-2-efficiency">Group 2<br>Efficiency</a></th>
-      <th align="center"><a href="#user-content-group-3-semantics">Group 3<br>Semantics</a></th>
-      <th align="center"><a href="#user-content-group-4-distribution">Group 4<br>Distribution</a></th>
-      <th align="center"><a href="#user-content-group-5-planning">Group 5<br>Planning</a></th>
-      <th align="center"><a href="#user-content-group-6-operability">Group 6<br>Operability</a></th>
-      <th align="center"><a href="#user-content-group-7-reliability">Group 7<br>Reliability</a></th>
-      <th align="center"><a href="#user-content-group-8-security">Group 8<br>Security</a></th>
+      <th align="left"><a href="#user-content-group-1-structure"><img src="assets/headings/structure.svg" alt="Structure" align="middle"></a></th>
+      <th align="left"><a href="#user-content-group-2-efficiency"><img src="assets/headings/efficiency.svg" alt="Efficiency" align="middle"></a></th>
+      <th align="left"><a href="#user-content-group-5-planning"><img src="assets/headings/planning.svg" alt="Planning" align="middle"></a></th>
+      <th align="left"><a href="#user-content-group-8-security"><img src="assets/headings/security.svg" alt="Security" align="middle"></a></th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td align="center"><a href="#user-content-principle-si"><img src="assets/tiles/si.svg" width="48" alt="Si - Simplicity"></a></td>
-      <td align="center"><a href="#user-content-principle-sc"><img src="assets/tiles/sc.svg" width="48" alt="Sc - Scalability"></a></td>
-      <td align="center"><a href="#user-content-principle-al"><img src="assets/tiles/al.svg" width="48" alt="Al - Abstraction Lifting"></a></td>
-      <td align="center"><a href="#user-content-principle-lt"><img src="assets/tiles/lt.svg" width="48" alt="Lt - Location Transparency"></a></td>
-      <td align="center"><a href="#user-content-principle-ep"><img src="assets/tiles/ep.svg" width="48" alt="Ep - Equivalence-based Planning"></a></td>
-      <td align="center"><a href="#user-content-principle-ad"><img src="assets/tiles/ad.svg" width="48" alt="Ad - Adaptive Processing"></a></td>
-      <td align="center"><a href="#user-content-principle-ft"><img src="assets/tiles/ft.svg" width="48" alt="Ft - Fault Tolerance"></a></td>
-      <td align="center"><a href="#user-content-principle-sy"><img src="assets/tiles/sy.svg" width="48" alt="Sy - Security via Isolation"></a></td>
+      <td><a href="#user-content-principle-co"><img src="assets/tiles/co.svg" width="194" alt="1. Co - Composability" title="1. Co - Composability" align="middle"></a></td>
+      <td><a href="#user-content-principle-bo"><img src="assets/tiles/bo.svg" width="201" alt="10. Bo - Bottleneck-Oriented Optimisation" title="10. Bo - Bottleneck-Oriented Optimisation" align="middle"></a></td>
+      <td><a href="#user-content-principle-ah"><img src="assets/tiles/ah.svg" width="196" alt="20. Ah - Advisory Hinting" title="20. Ah - Advisory Hinting" align="middle"></a></td>
+      <td><a href="#user-content-principle-ac"><img src="assets/tiles/ac.svg" width="201" alt="27. Ac - Access Control and Auditing" title="27. Ac - Access Control and Auditing" align="middle"></a></td>
     </tr>
     <tr>
-      <td align="center"><a href="#user-content-principle-mo"><img src="assets/tiles/mo.svg" width="48" alt="Mo - Modularity"></a></td>
-      <td align="center"><a href="#user-content-principle-rw"><img src="assets/tiles/rw.svg" width="48" alt="Rw - Reuse of Prior Work"></a></td>
-      <td align="center"><a href="#user-content-principle-lu"><img src="assets/tiles/lu.svg" width="48" alt="Lu - Language Homogeneity"></a></td>
-      <td align="center"><a href="#user-content-principle-dc"><img src="assets/tiles/dc.svg" width="48" alt="Dc - Decentralised Control"></a></td>
-      <td align="center"><a href="#user-content-principle-cm"><img src="assets/tiles/cm.svg" width="48" alt="Cm - Cost-based Planning"></a></td>
-      <td align="center"><a href="#user-content-principle-ec"><img src="assets/tiles/ec.svg" width="48" alt="Ec - Elasticity"></a></td>
-      <td align="center"><a href="#user-content-principle-is"><img src="assets/tiles/is.svg" width="48" alt="Is - Isolation for Correctness"></a></td>
-      <td align="center"><a href="#user-content-principle-ac"><img src="assets/tiles/ac.svg" width="48" alt="Ac - Access Control and Auditing"></a></td>
+      <td><a href="#user-content-principle-ex"><img src="assets/tiles/ex.svg" width="194" alt="2. Ex - Extensibility" title="2. Ex - Extensibility" align="middle"></a></td>
+      <td><a href="#user-content-principle-cc"><img src="assets/tiles/cc.svg" width="201" alt="11. Cc - Common-Case Specialization" title="11. Cc - Common-Case Specialization" align="middle"></a></td>
+      <td><a href="#user-content-principle-bb"><img src="assets/tiles/bb.svg" width="196" alt="21. Bb - Black-Box Tuning" title="21. Bb - Black-Box Tuning" align="middle"></a></td>
+      <td><a href="#user-content-principle-cf"><img src="assets/tiles/cf.svg" width="201" alt="28. Cf - Conservative Defaults" title="28. Cf - Conservative Defaults" align="middle"></a></td>
     </tr>
     <tr>
-      <td align="center"><a href="#user-content-principle-co"><img src="assets/tiles/co.svg" width="48" alt="Co - Composability"></a></td>
-      <td align="center"><a href="#user-content-principle-wv"><img src="assets/tiles/wv.svg" width="48" alt="Wv - Result-Preserving Work Avoidance"></a></td>
-      <td align="center"><a href="#user-content-principle-se"><img src="assets/tiles/se.svg" width="48" alt="Se - Semantically Explicit Interfaces"></a></td>
-      <td align="center"><a href="#user-content-principle-fp"><img src="assets/tiles/fp.svg" width="48" alt="Fp - Function Placement"></a></td>
-      <td align="center"><a href="#user-content-principle-cp"><img src="assets/tiles/cp.svg" width="48" alt="Cp - Constraint-based Planning"></a></td>
-      <td align="center"><a href="#user-content-principle-wa"><img src="assets/tiles/wa.svg" width="48" alt="Wa - Workload-Aware Optimisation"></a></td>
-      <td align="center"><a href="#user-content-principle-at"><img src="assets/tiles/at.svg" width="48" alt="At - Atomic Execution"></a></td>
-      <td align="center"><a href="#user-content-principle-lp"><img src="assets/tiles/lp.svg" width="48" alt="Lp - Least Privilege"></a></td>
+      <td><a href="#user-content-principle-gr"><img src="assets/tiles/gr.svg" width="194" alt="3. Gr - Generalized Design" title="3. Gr - Generalized Design" align="middle"></a></td>
+      <td><a href="#user-content-principle-ha"><img src="assets/tiles/ha.svg" width="201" alt="12. Ha - Hardware-Aware Design" title="12. Ha - Hardware-Aware Design" align="middle"></a></td>
+      <td><a href="#user-content-principle-cm"><img src="assets/tiles/cm.svg" width="196" alt="22. Cm - Cost-based Planning" title="22. Cm - Cost-based Planning" align="middle"></a></td>
+      <td><a href="#user-content-principle-lp"><img src="assets/tiles/lp.svg" width="201" alt="29. Lp - Least Privilege" title="29. Lp - Least Privilege" align="middle"></a></td>
     </tr>
     <tr>
-      <td align="center"><a href="#user-content-principle-ex"><img src="assets/tiles/ex.svg" width="48" alt="Ex - Extensibility"></a></td>
-      <td align="center"><a href="#user-content-principle-cc"><img src="assets/tiles/cc.svg" width="48" alt="Cc - Common-Case Specialization"></a></td>
-      <td align="center"><a href="#user-content-principle-fs"><img src="assets/tiles/fs.svg" width="48" alt="Fs - Formal Specification"></a></td>
-      <td align="center"><a href="#user-content-principle-lo"><img src="assets/tiles/lo.svg" width="48" alt="Lo - Locality of Reference"></a></td>
-      <td align="center"><a href="#user-content-principle-gd"><img src="assets/tiles/gd.svg" width="48" alt="Gd - Goal-Directed Planning"></a></td>
-      <td align="center"><a href="#user-content-principle-au"><img src="assets/tiles/au.svg" width="48" alt="Au - Automation and Autonomy"></a></td>
-      <td align="center"><a href="#user-content-principle-cr"><img src="assets/tiles/cr.svg" width="48" alt="Cr - Consistency Relaxation"></a></td>
-      <td align="center"><a href="#user-content-principle-tq"><img src="assets/tiles/tq.svg" width="48" alt="Tq - Trust via Quorum"></a></td>
+      <td><a href="#user-content-principle-mo"><img src="assets/tiles/mo.svg" width="194" alt="4. Mo - Modularity" title="4. Mo - Modularity" align="middle"></a></td>
+      <td><a href="#user-content-principle-la"><img src="assets/tiles/la.svg" width="201" alt="13. La - Learned Approximation" title="13. La - Learned Approximation" align="middle"></a></td>
+      <td><a href="#user-content-principle-cp"><img src="assets/tiles/cp.svg" width="196" alt="23. Cp - Constraint-based Planning" title="23. Cp - Constraint-based Planning" align="middle"></a></td>
+      <td><a href="#user-content-principle-ls"><img src="assets/tiles/ls.svg" width="201" alt="30. Ls - Leakage Shaping" title="30. Ls - Leakage Shaping" align="middle"></a></td>
     </tr>
     <tr>
-      <td align="center"><a href="#user-content-principle-pm"><img src="assets/tiles/pm.svg" width="48" alt="Pm - Policy/Mechanism Separation"></a></td>
-      <td align="center"><a href="#user-content-principle-bo"><img src="assets/tiles/bo.svg" width="48" alt="Bo - Bottleneck-Oriented Optimisation"></a></td>
-      <td align="center"><a href="#user-content-principle-ig"><img src="assets/tiles/ig.svg" width="48" alt="Ig - Invariant-Guided Transformation"></a></td>
-      <td align="center"><a href="#user-content-principle-cz"><img src="assets/tiles/cz.svg" width="48" alt="Cz - Coordination Avoidance"></a></td>
-      <td align="center"><a href="#user-content-principle-bb"><img src="assets/tiles/bb.svg" width="48" alt="Bb - Black-Box Tuning"></a></td>
-      <td align="center"><a href="#user-content-principle-ho"><img src="assets/tiles/ho.svg" width="48" alt="Ho - Human Observability"></a></td>
-      <td align="center"><a href="#user-content-principle-fa"><img src="assets/tiles/fa.svg" width="48" alt="Fa - Fair Resource Allocation"></a></td>
-      <td align="center"><a href="#user-content-principle-cf"><img src="assets/tiles/cf.svg" width="48" alt="Cf - Conservative Defaults"></a></td>
+      <td><a href="#user-content-principle-pd"><img src="assets/tiles/pd.svg" width="194" alt="5. Pd - Probabilistic Design" title="5. Pd - Probabilistic Design" align="middle"></a></td>
+      <td><a href="#user-content-principle-oa"><img src="assets/tiles/oa.svg" width="201" alt="14. Oa - Overhead Amortization" title="14. Oa - Overhead Amortization" align="middle"></a></td>
+      <td><a href="#user-content-principle-df"><img src="assets/tiles/df.svg" width="196" alt="24. Df - Deferred Commitment" title="24. Df - Deferred Commitment" align="middle"></a></td>
+      <td><a href="#user-content-principle-sa"><img src="assets/tiles/sa.svg" width="201" alt="31. Sa - Safety by Construction" title="31. Sa - Safety by Construction" align="middle"></a></td>
     </tr>
     <tr>
-      <td align="center"><a href="#user-content-principle-gr"><img src="assets/tiles/gr.svg" width="48" alt="Gr - Generalized Design"></a></td>
-      <td align="center"><a href="#user-content-principle-ha"><img src="assets/tiles/ha.svg" width="48" alt="Ha - Hardware-Aware Design"></a></td>
-      <td align="center"><a href="#user-content-principle-qr"><img src="assets/tiles/qr.svg" width="48" alt="Qr - Quality Relaxation"></a></td>
-      <td align="center">&nbsp;</td>
-      <td align="center"><a href="#user-content-principle-ah"><img src="assets/tiles/ah.svg" width="48" alt="Ah - Advisory Hinting"></a></td>
-      <td align="center"><a href="#user-content-principle-ev"><img src="assets/tiles/ev.svg" width="48" alt="Ev - Evolvability"></a></td>
-      <td align="center"><a href="#user-content-principle-sm"><img src="assets/tiles/sm.svg" width="48" alt="Sm - Safety Margin"></a></td>
-      <td align="center"><a href="#user-content-principle-sa"><img src="assets/tiles/sa.svg" width="48" alt="Sa - Safety by Construction"></a></td>
+      <td><a href="#user-content-principle-pm"><img src="assets/tiles/pm.svg" width="194" alt="6. Pm - Policy/Mechanism Separation" title="6. Pm - Policy/Mechanism Separation" align="middle"></a></td>
+      <td><a href="#user-content-principle-op"><img src="assets/tiles/op.svg" width="201" alt="15. Op - Optimistic Design" title="15. Op - Optimistic Design" align="middle"></a></td>
+      <td><a href="#user-content-principle-ep"><img src="assets/tiles/ep.svg" width="196" alt="25. Ep - Equivalence-based Planning" title="25. Ep - Equivalence-based Planning" align="middle"></a></td>
+      <td><a href="#user-content-principle-sy"><img src="assets/tiles/sy.svg" width="201" alt="32. Sy - Security via Isolation" title="32. Sy - Security via Isolation" align="middle"></a></td>
     </tr>
     <tr>
-      <td align="center"><a href="#user-content-principle-pd"><img src="assets/tiles/pd.svg" width="48" alt="Pd - Probabilistic Design"></a></td>
-      <td align="center"><a href="#user-content-principle-op"><img src="assets/tiles/op.svg" width="48" alt="Op - Optimistic Design"></a></td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center"><a href="#user-content-principle-df"><img src="assets/tiles/df.svg" width="48" alt="Df - Deferred Commitment"></a></td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center"><a href="#user-content-principle-un"><img src="assets/tiles/un.svg" width="48" alt="Un - Adversarial Unpredictability"></a></td>
+      <td><a href="#user-content-principle-rv"><img src="assets/tiles/rv.svg" width="194" alt="7. Rv - Resource Virtualization" title="7. Rv - Resource Virtualization" align="middle"></a></td>
+      <td><a href="#user-content-principle-rs"><img src="assets/tiles/rs.svg" width="201" alt="16. Rs - Resource Substitution" title="16. Rs - Resource Substitution" align="middle"></a></td>
+      <td><a href="#user-content-principle-gd"><img src="assets/tiles/gd.svg" width="196" alt="26. Gd - Goal-Directed Planning" title="26. Gd - Goal-Directed Planning" align="middle"></a></td>
+      <td><a href="#user-content-principle-tq"><img src="assets/tiles/tq.svg" width="201" alt="33. Tq - Trust via Quorum" title="33. Tq - Trust via Quorum" align="middle"></a></td>
     </tr>
     <tr>
-      <td align="center"><a href="#user-content-principle-rv"><img src="assets/tiles/rv.svg" width="48" alt="Rv - Resource Virtualization"></a></td>
-      <td align="center"><a href="#user-content-principle-la"><img src="assets/tiles/la.svg" width="48" alt="La - Learned Approximation"></a></td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center"><a href="#user-content-principle-ls"><img src="assets/tiles/ls.svg" width="48" alt="Ls - Leakage Shaping"></a></td>
+      <td><a href="#user-content-principle-si"><img src="assets/tiles/si.svg" width="194" alt="8. Si - Simplicity" title="8. Si - Simplicity" align="middle"></a></td>
+      <td><a href="#user-content-principle-rw"><img src="assets/tiles/rw.svg" width="201" alt="17. Rw - Reuse of Prior Work" title="17. Rw - Reuse of Prior Work" align="middle"></a></td>
+      <td></td>
+      <td><a href="#user-content-principle-un"><img src="assets/tiles/un.svg" width="201" alt="34. Un - Adversarial Unpredictability" title="34. Un - Adversarial Unpredictability" align="middle"></a></td>
     </tr>
     <tr>
-      <td align="center"><a href="#user-content-principle-sr"><img src="assets/tiles/sr.svg" width="48" alt="Sr - Scope Restriction"></a></td>
-      <td align="center"><a href="#user-content-principle-rs"><img src="assets/tiles/rs.svg" width="48" alt="Rs - Resource Substitution"></a></td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
+      <td><a href="#user-content-principle-sr"><img src="assets/tiles/sr.svg" width="194" alt="9. Sr - Scope Restriction" title="9. Sr - Scope Restriction" align="middle"></a></td>
+      <td><a href="#user-content-principle-sc"><img src="assets/tiles/sc.svg" width="201" alt="18. Sc - Scalability" title="18. Sc - Scalability" align="middle"></a></td>
+      <td></td>
+      <td></td>
     </tr>
     <tr>
-      <td align="center">&nbsp;</td>
-      <td align="center"><a href="#user-content-principle-oa"><img src="assets/tiles/oa.svg" width="48" alt="Oa - Overhead Amortization"></a></td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
-      <td align="center">&nbsp;</td>
+      <td></td>
+      <td><a href="#user-content-principle-wv"><img src="assets/tiles/wv.svg" width="201" alt="19. Wv - Result-Preserving Work Avoidance" title="19. Wv - Result-Preserving Work Avoidance" align="middle"></a></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <th align="left"><a href="#user-content-group-6-operability"><img src="assets/headings/operability.svg" alt="Operability" align="middle"></a></th>
+      <th align="left"><a href="#user-content-group-3-semantics"><img src="assets/headings/semantics.svg" alt="Semantics" align="middle"></a></th>
+      <th align="left"><a href="#user-content-group-7-reliability"><img src="assets/headings/reliability.svg" alt="Reliability" align="middle"></a></th>
+      <th align="left"><a href="#user-content-group-4-distribution"><img src="assets/headings/distribution.svg" alt="Distribution" align="middle"></a></th>
+    </tr>
+    <tr>
+      <td><a href="#user-content-principle-ad"><img src="assets/tiles/ad.svg" width="194" alt="35. Ad - Adaptive Processing" title="35. Ad - Adaptive Processing" align="middle"></a></td>
+      <td><a href="#user-content-principle-al"><img src="assets/tiles/al.svg" width="201" alt="41. Al - Abstraction Lifting" title="41. Al - Abstraction Lifting" align="middle"></a></td>
+      <td><a href="#user-content-principle-at"><img src="assets/tiles/at.svg" width="196" alt="47. At - Atomic Execution" title="47. At - Atomic Execution" align="middle"></a></td>
+      <td><a href="#user-content-principle-cz"><img src="assets/tiles/cz.svg" width="201" alt="53. Cz - Coordination Avoidance" title="53. Cz - Coordination Avoidance" align="middle"></a></td>
+    </tr>
+    <tr>
+      <td><a href="#user-content-principle-au"><img src="assets/tiles/au.svg" width="194" alt="36. Au - Automation and Autonomy" title="36. Au - Automation and Autonomy" align="middle"></a></td>
+      <td><a href="#user-content-principle-fs"><img src="assets/tiles/fs.svg" width="201" alt="42. Fs - Formal Specification" title="42. Fs - Formal Specification" align="middle"></a></td>
+      <td><a href="#user-content-principle-cr"><img src="assets/tiles/cr.svg" width="196" alt="48. Cr - Consistency Relaxation" title="48. Cr - Consistency Relaxation" align="middle"></a></td>
+      <td><a href="#user-content-principle-dc"><img src="assets/tiles/dc.svg" width="201" alt="54. Dc - Decentralised Control" title="54. Dc - Decentralised Control" align="middle"></a></td>
+    </tr>
+    <tr>
+      <td><a href="#user-content-principle-ec"><img src="assets/tiles/ec.svg" width="194" alt="37. Ec - Elasticity" title="37. Ec - Elasticity" align="middle"></a></td>
+      <td><a href="#user-content-principle-ig"><img src="assets/tiles/ig.svg" width="201" alt="43. Ig - Invariant-Guided Transformation" title="43. Ig - Invariant-Guided Transformation" align="middle"></a></td>
+      <td><a href="#user-content-principle-fa"><img src="assets/tiles/fa.svg" width="196" alt="49. Fa - Fair Resource Allocation" title="49. Fa - Fair Resource Allocation" align="middle"></a></td>
+      <td><a href="#user-content-principle-fp"><img src="assets/tiles/fp.svg" width="201" alt="55. Fp - Function Placement" title="55. Fp - Function Placement" align="middle"></a></td>
+    </tr>
+    <tr>
+      <td><a href="#user-content-principle-ev"><img src="assets/tiles/ev.svg" width="194" alt="38. Ev - Evolvability" title="38. Ev - Evolvability" align="middle"></a></td>
+      <td><a href="#user-content-principle-lu"><img src="assets/tiles/lu.svg" width="201" alt="44. Lu - Language Homogeneity" title="44. Lu - Language Homogeneity" align="middle"></a></td>
+      <td><a href="#user-content-principle-ft"><img src="assets/tiles/ft.svg" width="196" alt="50. Ft - Fault Tolerance" title="50. Ft - Fault Tolerance" align="middle"></a></td>
+      <td><a href="#user-content-principle-lo"><img src="assets/tiles/lo.svg" width="201" alt="56. Lo - Locality of Reference" title="56. Lo - Locality of Reference" align="middle"></a></td>
+    </tr>
+    <tr>
+      <td><a href="#user-content-principle-ho"><img src="assets/tiles/ho.svg" width="194" alt="39. Ho - Human Observability" title="39. Ho - Human Observability" align="middle"></a></td>
+      <td><a href="#user-content-principle-qr"><img src="assets/tiles/qr.svg" width="201" alt="45. Qr - Quality Relaxation" title="45. Qr - Quality Relaxation" align="middle"></a></td>
+      <td><a href="#user-content-principle-is"><img src="assets/tiles/is.svg" width="196" alt="51. Is - Isolation for Correctness" title="51. Is - Isolation for Correctness" align="middle"></a></td>
+      <td><a href="#user-content-principle-lt"><img src="assets/tiles/lt.svg" width="201" alt="57. Lt - Location Transparency" title="57. Lt - Location Transparency" align="middle"></a></td>
+    </tr>
+    <tr>
+      <td><a href="#user-content-principle-wa"><img src="assets/tiles/wa.svg" width="194" alt="40. Wa - Workload-Aware Optimisation" title="40. Wa - Workload-Aware Optimisation" align="middle"></a></td>
+      <td><a href="#user-content-principle-se"><img src="assets/tiles/se.svg" width="201" alt="46. Se - Semantically Explicit Interfaces" title="46. Se - Semantically Explicit Interfaces" align="middle"></a></td>
+      <td><a href="#user-content-principle-sm"><img src="assets/tiles/sm.svg" width="196" alt="52. Sm - Safety Margin" title="52. Sm - Safety Margin" align="middle"></a></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td colspan="4" align="center"><strong>Table&nbsp;1.</strong>&nbsp;The&nbsp;57&nbsp;design&nbsp;principles&nbsp;are&nbsp;grouped&nbsp;by&nbsp;design&nbsp;intent&nbsp;and&nbsp;listed&nbsp;alphabetically&nbsp;by&nbsp;symbol&nbsp;within&nbsp;each&nbsp;family.</td>
     </tr>
   </tbody>
 </table>
