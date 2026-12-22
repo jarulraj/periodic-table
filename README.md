@@ -725,28 +725,36 @@ Design observable behaviour so it reveals less about sensitive state.
 
 ## 4. CASE STUDY
 
-Consider a query that lists orders placed by customers in Georgia. The query joins `Customers` and `Orders` on `customer_id` and filters on `Customers.state = 'GA'`.
+Consider a query that lists course enrollments for students at Georgia Tech. The query joins `Students` and `Enrollments` on `student_id` and filters on `Students.university = 'Georgia Tech'`. The optimizer must decide when to apply this predicate and how to implement the join.
 
-**What does the query specify?**
+**Specifying the Query**
 
-- <a href="#user-content-principle-al"><img src="assets/symbols/al.svg" width="36" height="22" alt="Al" align="absmiddle"> <strong>Abstraction Lifting</strong></a>: The query specifies which orders to return without prescribing how to find them.
-- <a href="#user-content-principle-se"><img src="assets/symbols/se.svg" width="36" height="22" alt="Se" align="absmiddle"> <strong>Semantically Explicit Interfaces</strong></a>: SQL defines which rows qualify. For example, a customer whose state is `NULL` does not satisfy the filter.
+- <a href="#user-content-principle-al"><img src="assets/symbols/al.svg" width="36" height="22" alt="Al" align="absmiddle"> <strong>Abstraction Lifting</strong></a>: The logical join pairs each student with the corresponding enrollment records without prescribing a join algorithm.
+- <a href="#user-content-principle-se"><img src="assets/symbols/se.svg" width="36" height="22" alt="Se" align="absmiddle"> <strong>Semantically Explicit Interfaces</strong></a>: SQL defines how the predicate treats missing values. If `university` is `NULL`, the comparison evaluates to `UNKNOWN` and the query excludes the tuple.
 
-**How does the optimizer choose a plan?**
+**Rewriting the Query**
 
-- <a href="#user-content-principle-ep"><img src="assets/symbols/ep.svg" width="36" height="22" alt="Ep" align="absmiddle"> <strong>Equivalence-based Planning</strong></a>: For this inner join, the optimizer can move the filter before the join without changing the result.
-- <a href="#user-content-principle-wv"><img src="assets/symbols/wv.svg" width="36" height="22" alt="Wv" align="absmiddle"> <strong>Result-Preserving Work Avoidance</strong></a>: With the filter in place, only qualifying customers need to participate in the join.
-- <a href="#user-content-principle-rw"><img src="assets/symbols/rw.svg" width="36" height="22" alt="Rw" align="absmiddle"> <strong>Reuse of Prior Work</strong></a>: The system can look up orders by customer using an index built earlier on `Orders.customer_id`.
-- <a href="#user-content-principle-cm"><img src="assets/symbols/cm.svg" width="36" height="22" alt="Cm" align="absmiddle"> <strong>Cost-based Planning</strong></a>: The optimizer compares the estimated cost of probing the index for each qualifying customer with that of scanning `Orders` and using a hash join.
-- <a href="#user-content-principle-pm"><img src="assets/symbols/pm.svg" width="36" height="22" alt="Pm" align="absmiddle"> <strong>Policy/Mechanism Separation</strong></a>: The optimizer chooses the join algorithm. Changing the selection policy leaves the executor’s join implementations unchanged.
+- <a href="#user-content-principle-ep"><img src="assets/symbols/ep.svg" width="36" height="22" alt="Ep" align="absmiddle"> <strong>Equivalence-based Planning</strong></a>: Since the predicate refers only to `Students`, we can apply it before or after the inner join and obtain the same result.
+- <a href="#user-content-principle-wv"><img src="assets/symbols/wv.svg" width="36" height="22" alt="Wv" align="absmiddle"> <strong>Result-Preserving Work Avoidance</strong></a>: Applying the predicate first avoids joining students at other universities with their enrollment records.
 
-**How can the system refine or adapt the plan?**
+**Estimating Selectivity**
 
-- <a href="#user-content-principle-ah"><img src="assets/symbols/ah.svg" width="36" height="22" alt="Ah" align="absmiddle"> <strong>Advisory Hinting</strong></a>: A user can suggest an index lookup while leaving the optimizer free to choose a different plan.
-- <a href="#user-content-principle-pd"><img src="assets/symbols/pd.svg" width="36" height="22" alt="Pd" align="absmiddle"> <strong>Probabilistic Design</strong></a>: The optimizer can estimate the fraction of customers in Georgia from a random sample and compute a confidence interval.
-- <a href="#user-content-principle-la"><img src="assets/symbols/la.svg" width="36" height="22" alt="La" align="absmiddle"> <strong>Learned Approximation</strong></a>: A model trained on prior queries can predict how many rows the join will produce.
-- <a href="#user-content-principle-ad"><img src="assets/symbols/ad.svg" width="36" height="22" alt="Ad" align="absmiddle"> <strong>Adaptive Processing</strong></a>: If many more customers qualify than expected, the system can switch to a hash join before probing the index.
-- <a href="#user-content-principle-ha"><img src="assets/symbols/ha.svg" width="36" height="22" alt="Ha" align="absmiddle"> <strong>Hardware-Aware Design</strong></a>: A partitioned hash join can use smaller hash tables that fit in the processor cache.
+The choice of join algorithm depends in part on how many students satisfy the predicate.
+
+- <a href="#user-content-principle-pd"><img src="assets/symbols/pd.svg" width="36" height="22" alt="Pd" align="absmiddle"> <strong>Probabilistic Design</strong></a>: From a random sample of `Students`, the optimizer can estimate the fraction of students at Georgia Tech and compute a confidence interval.
+- <a href="#user-content-principle-la"><img src="assets/symbols/la.svg" width="36" height="22" alt="La" align="absmiddle"> <strong>Learned Approximation</strong></a>: Alternatively, the optimizer can estimate this fraction using a model trained on past queries and their observed selectivities.
+
+**Choosing a Join Algorithm**
+
+- <a href="#user-content-principle-rw"><img src="assets/symbols/rw.svg" width="36" height="22" alt="Rw" align="absmiddle"> <strong>Reuse of Prior Work</strong></a>: An index nested-loop join uses an existing index on `Enrollments.student_id` to locate each qualifying student’s enrollment records.
+- <a href="#user-content-principle-cm"><img src="assets/symbols/cm.svg" width="36" height="22" alt="Cm" align="absmiddle"> <strong>Cost-based Planning</strong></a>: The optimizer chooses the plan with the lower estimated cost. If few students qualify, probing the index for each student may cost less than scanning `Enrollments` for a hash join.
+- <a href="#user-content-principle-pm"><img src="assets/symbols/pm.svg" width="36" height="22" alt="Pm" align="absmiddle"> <strong>Policy/Mechanism Separation</strong></a>: We can replace a rule that favors index lookups with a cost-based policy without modifying either join operator.
+- <a href="#user-content-principle-ah"><img src="assets/symbols/ah.svg" width="36" height="22" alt="Ah" align="absmiddle"> <strong>Advisory Hinting</strong></a>: A user can suggest an index nested-loop join while leaving the optimizer free to choose a hash join.
+
+**Executing the Plan**
+
+- <a href="#user-content-principle-ad"><img src="assets/symbols/ad.svg" width="36" height="22" alt="Ad" align="absmiddle"> <strong>Adaptive Processing</strong></a>: Suppose the optimizer chooses an index nested-loop join. If many more students qualify than estimated, the executor can switch to a hash join before probing the index.
+- <a href="#user-content-principle-ha"><img src="assets/symbols/ha.svg" width="36" height="22" alt="Ha" align="absmiddle"> <strong>Hardware-Aware Design</strong></a>: For a hash join, the executor can partition both inputs on `student_id` to keep the hash table for each partition small enough to fit in the processor cache.
 
 ## 5. LIMITATIONS
 
