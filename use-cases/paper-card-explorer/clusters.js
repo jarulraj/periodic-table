@@ -14,6 +14,12 @@ const clusterNames = {
 };
 
 const vldb = {id: 'vldb2023', label: 'VLDB 2023', titles: clusterNames, stops: [4, 8, 12, 16, 24]};
+function cardUrl(paper, group, count) {
+    const params = new URLSearchParams({paper: paper.id, snapshot: vldb.id, group});
+    if (count) params.set('k', count);
+    return './?' + params;
+}
+
 function counts(values) {
     const tally = new Map();
     for (const key of values) tally.set(key, (tally.get(key) || 0) + 1);
@@ -119,6 +125,7 @@ function nearestPreset(k, defaultCount, stops = vldb.stops) {
 }
 
 function startExplorer(results, cards, names, trees) {
+    $('explorer').href = './?snapshot=' + vldb.id;
     const {stops, label} = vldb;
     $('conference').textContent = label + ' Clusters';
     $('across').textContent = 'All ' + label;
@@ -282,7 +289,7 @@ function showClusters(index, target, scope) {
         head.append(node('span', p.session || 'Session unavailable', 'session'));
         if (across && !current) head.append(link('Cluster ' + p[mode], url(p[mode]), 'cluster-link'));
         if (source && !current) head.append(node('strong', 'Jaccard ' + score.toFixed(2), 'score'));
-        const paper = link(p.title, './?paper=' + encodeURIComponent(p.id), 'paper');
+        const paper = link(p.title, cardUrl(p, p[mode], published ? null : modeGroups.length), 'paper');
         article.append(paper, head, node('p', p.mechanism, 'mechanism'));
         const line = node('div', '', 'row');
         for (const tag of p.tags) {
@@ -333,7 +340,7 @@ function showClusters(index, target, scope) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {buildIndex, selectCluster, matchingPapers, cutTree, nearestPreset};
+    module.exports = {buildIndex, selectCluster, matchingPapers, cutTree, nearestPreset, cardUrl};
 } else {
     async function load(file) {
         const response = await fetch(file);

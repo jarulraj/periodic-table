@@ -1,6 +1,6 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {buildIndex, selectCluster, matchingPapers, cutTree, nearestPreset} = require('./clusters');
+const {buildIndex, selectCluster, matchingPapers, cutTree, nearestPreset, cardUrl} = require('./clusters');
 const trees = require('./cluster-trees.json');
 const similarity = require('./similarity');
 const results = require('../../reviewer-data/results.json');
@@ -9,6 +9,15 @@ const names = require('../../reviewer-data/principles.json');
 
 const index = buildIndex(results, cards, names);
 const select = query => selectCluster(index, new URLSearchParams(query));
+
+test('VLDB card links keep the snapshot and the cluster view, including non-default cuts', () => {
+    const view = buildIndex(results, cards, names, trees, 16);
+    const athena = view.papers.get('vldb2023-208');
+    assert.equal(athena.C, 'C16');
+    assert.equal(cardUrl(athena, athena.C, 16), './?paper=vldb2023-208&snapshot=vldb2023&group=C16&k=16');
+    assert.equal(cardUrl(athena, athena.E, 16), './?paper=vldb2023-208&snapshot=vldb2023&group=E2&k=16');
+    assert.equal(cardUrl(index.papers.get('vldb2023-57'), 'C2'), './?paper=vldb2023-57&snapshot=vldb2023&group=C2');
+});
 
 test('old links snap to the five slider settings without adding a stop', () => {
     const preset = k => nearestPreset(k, results.groups.length);

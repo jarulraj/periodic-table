@@ -940,6 +940,24 @@
         let differentSessionsOnly = true;
         let searchAcrossConferences = true;
         const DEFAULT_COLLECTION = 'VLDB 2023';
+        const initialParams = new URLSearchParams(window.location.search);
+        const manuscript = initialParams.get('snapshot') === 'vldb2023';
+
+        function snapshotParams(params) {
+            if (manuscript) {
+                for (const key of ['snapshot', 'group', 'k']) {
+                    if (initialParams.has(key)) params.set(key, initialParams.get(key));
+                }
+            }
+            return params;
+        }
+
+        function clusterUrl(paperId) {
+            const params = snapshotParams(new URLSearchParams({paper: paperId}));
+            params.delete('snapshot');
+            return 'clusters.html?' + params;
+        }
+
         // Source-checked arrow annotations for the LeanStore MVCC example.
         const LEANSTORE_MVCC_PAPER_ID = 'vldb2023-46';
 
@@ -1237,14 +1255,49 @@
             return principleTagsForPaper(paper, card).sort();
         }
 
-        function loadPaperCards() {
+        async function loadManuscriptCards() {
+            const [cards, names] = await Promise.all(['paper-cards.json', 'principles.json'].map(async function(file) {
+                const response = await fetch('../../reviewer-data/' + file);
+                if (!response.ok) throw new Error('Unable to load the manuscript snapshot');
+                return response.json();
+            }));
+            // Use the study's labels and core assignments, independent of subsequent reviews.
+            for (const tag of Object.keys(PRINCIPLES)) {
+                if (names[tag]) PRINCIPLES[tag].name = names[tag];
+                else delete PRINCIPLES[tag];
+            }
+            const papers = [];
+            const cards_by_id = {};
+            for (const card of cards) {
+                if (card.source_id !== 'vldb2023') continue;
+                cards_by_id[card.paper_id] = card;
+                papers.push({
+                    paper_id:card.paper_id, source_id:card.source_id, title:card.paper_title,
+                    paper_number:card.paper_number, paper_label:card.paper_label,
+                    collection:card.collection, publication_year:card.publication_year,
+                    conference_session_categories:card.conference_session_categories,
+                    tags:Object.keys(card.usagesByTag)
+                });
+            }
+            if (!papers.length) throw new Error('No VLDB 2023 cards in the manuscript snapshot');
+            return {papers, cards_by_id, paper_count:papers.length};
+        }
+
+        function loadCurrentCards() {
             return fetch('../../examples/vldb23-osdi23-crossref/paper-cards.json', {cache: 'no-cache'})
                 .then(function(response) {
                     if (!response.ok) throw new Error('Unable to load paper cards');
                     return response.json();
                 })
                 .then(function(data) {
-                    PAPER_CARD_META = PaperEquationReviews.apply(PrincipleTags.normalizeData(data || {}));
+                    return PaperEquationReviews.apply(PrincipleTags.normalizeData(data || {}));
+                });
+        }
+
+        function loadPaperCards() {
+            return (manuscript ? loadManuscriptCards() : loadCurrentCards())
+                .then(function(data) {
+                    PAPER_CARD_META = data;
                     PAPER_CARDS_BY_ID = PAPER_CARD_META.cards_by_id || {};
                     PAPERS = Array.isArray(PAPER_CARD_META.papers) ?
                         PAPER_CARD_META.papers.filter(function(paper) {
@@ -1382,10 +1435,12 @@
         }
 
         function paperEquation(card) {
+            if (manuscript) return recordedPaperEquation(card);
             return annotatedPaperEquation(card) || recordedPaperEquation(card);
         }
 
         function paperPhysicalProperties(card) {
+            if (manuscript) return card.physical_properties || [];
             return (card.physical_properties || []).map(function(property) {
                 if (card.paper_id === 'vldb2023-179' && property.property === 'GPU memory usage' && property.direction === 'not specified') {
                     // GARUDA section 5 (p.2506) halves hash-image storage with a compact
@@ -1411,14 +1466,14 @@
             let properties = equation.properties || paperPhysicalProperties(card).map(function(property) {
                 // Tigger reports the same metrics for forwarding and mirroring.
                 // Summarize each direction once here; retain both measurements in the evidence.
-                if (card.paper_id === 'vldb2023-64' && /^(CPU utilization|Latency) \(mirroring\)$/.test(property.property)) {
+                if (!manuscript && card.paper_id === 'vldb2023-64' && /^(CPU utilization|Latency) \(mirroring\)$/.test(property.property)) {
                     return propertyChangeLabel(Object.assign({}, property, {
                         property:property.property.replace(' (mirroring)', '')
                     }));
                 }
                 return propertyChangeLabel(property);
             });
-            if (card.paper_id === 'vldb2023-64') properties = Array.from(new Set(properties));
+            if (!manuscript && card.paper_id === 'vldb2023-64') properties = Array.from(new Set(properties));
             return {
                 mechanism:equation.mechanism || card.mechanism_family || 'Mechanism not recorded',
                 properties:properties.length ? properties : ['Property changes not recorded']
@@ -1426,7 +1481,7 @@
         }
 
         function renderEquationEvidence(card) {
-            const reviewed = REVIEWED_PAPER_EQUATIONS[card.paper_id];
+            const reviewed = !manuscript && REVIEWED_PAPER_EQUATIONS[card.paper_id];
             if (reviewed) {
                 return '<section class="equation-evidence" aria-label="Evidence and conditions"><h3>Evidence and conditions</h3><ul>' +
                     reviewed.evidence.map(function(item) {
@@ -1435,7 +1490,7 @@
                             escapeHtml(item.reference) + '</a>.</li>';
                     }).join('') + '</ul></section>';
             }
-            if (card.paper_id === LEANSTORE_MVCC_PAPER_ID) {
+            if (!manuscript && card.paper_id === LEANSTORE_MVCC_PAPER_ID) {
                 return '<section class="equation-evidence" aria-label="Evidence and conditions"><h3>Evidence and conditions</h3><ul>' +
                     '<li><strong>Long-running queries:</strong> TPC-C throughput stays stable with one TPC-C thread and one scan thread. <a href="https://www.vldb.org/pvldb/vol16/p1426-alhomssi.pdf#page=9" target="_blank" rel="noopener">Figure 9</a>.</li>' +
                     '<li><strong>Read scalability:</strong> out-of-memory random lookups reach 20 GiB/s at 400 worker threads. <a href="https://www.vldb.org/pvldb/vol16/p1426-alhomssi.pdf#page=11" target="_blank" rel="noopener">Figure 12</a>.</li>' +
@@ -1452,7 +1507,7 @@
                 return '<li><strong>' + escapeHtml(propertyChangeLabel(property)) + ':</strong> ' + escapeHtml(evidence) +
                     (property.pointer ? ' <span>' + escapeHtml(property.pointer) + '</span>' : '') + '</li>';
             }).join('');
-            if (card.paper_id === 'vldb2023-179') {
+            if (!manuscript && card.paper_id === 'vldb2023-179') {
                 html += '<li><strong>Hash-stack setting:</strong> SH_limit = 8 images (1 GB), an implementation setting. [p.2506, §5]</li>';
             }
             html += (card.key_deltas || []).filter(function(delta) { return delta.tradeoffs_or_costs; }).map(function(delta) {
@@ -1520,7 +1575,7 @@
         }
 
         function similarPaperUrl(paperId) {
-            const params = new URLSearchParams({paper: paperId});
+            const params = snapshotParams(new URLSearchParams({paper: paperId}));
             if (!differentSessionsOnly) params.set('different', '0');
             if (!searchAcrossConferences) params.set('across', '0');
             return window.location.pathname + '?' + params.toString();
@@ -1528,7 +1583,7 @@
 
         function renderSimilarPapers(card) {
             const hasCategory = (card.conference_session_categories || []).length > 0;
-            const isConference = card.collection_type === 'conference';
+            const isConference = !manuscript && card.collection_type === 'conference';
             let html = '<section class="detail-section similar-section">' +
                 '<button type="button" class="clear-button similar-toggle" id="similar_toggle" aria-expanded="' + showSimilar + '" aria-controls="similar_content">Similar papers by design principles</button>';
             if (!showSimilar) return html + '<div id="similar_content" hidden></div></section>';
@@ -1621,7 +1676,8 @@
                 '<h2 id="detail_title" class="detail-title">' + escapeHtml(paper.title) + '</h2>' +
                 '<div class="detail-meta"><span class="conference-badge">' + escapeHtml(paperCollection(paper)) + '</span>' +
                 detailBadgeForPaper(paper, card) +
-                (paper.source_id === 'vldb2023' ? '<a href="clusters.html?paper=' + encodeURIComponent(paper.paper_id) + '">View in cluster</a>' : '') +
+                (paper.source_id === 'vldb2023' ? '<a href="' + escapeHtml(clusterUrl(paper.paper_id)) + '">View in cluster</a>' : '') +
+                (manuscript ? '<a href="./?paper=' + encodeURIComponent(paper.paper_id) + '">View current card</a>' : '') +
                 '</div>' +
                 (card ? sessionBadges(card.conference_session_categories, paperCollection(card)) : '') +
                 '</div></div>';
@@ -1640,6 +1696,10 @@
             }
 
             const equation = paperEquation(card);
+            if (manuscript) {
+                body += '<section class="detail-section"><h3>Core principles used for clustering</h3>' +
+                    '<div class="paper-tags">' + principleLabels(card.core_principle_tags) + '</div></section>';
+            }
             body += renderPaperEquation(card, equation, false);
             body += renderSimilarPapers(card);
             body += renderSameSessionPapers(card);
@@ -1794,7 +1854,7 @@
         function renderStats(matches) {
             document.getElementById('stat_matches').textContent = matches.length;
             document.getElementById('stat_cards').textContent = PAPERS.length;
-            document.getElementById('stat_conferences').textContent = availableConferences().length;
+            if (!manuscript) document.getElementById('stat_conferences').textContent = availableConferences().length;
             document.getElementById('stat_tags').textContent = selectedTags.size;
         }
 
@@ -1888,7 +1948,7 @@
 
         function updateUrl() {
             if (!window.history || !window.history.replaceState) return;
-            const params = new URLSearchParams();
+            const params = snapshotParams(new URLSearchParams());
             if (paperSearchQueryRaw()) params.set('q', paperSearchQueryRaw());
             if (selectedTags.size > 0) params.set('tags', Array.from(selectedTags).join(','));
             if (matchMode() !== 'any') params.set('mode', matchMode());
@@ -1991,6 +2051,14 @@
         }
 
         function init() {
+            if (manuscript) {
+                document.title = 'VLDB 2023 Manuscript Snapshot | Systems Paper Card Explorer';
+                document.querySelector('.drawer-toolbar span').textContent = 'Manuscript snapshot';
+                document.querySelector('.page-header .intro').innerHTML =
+                    'VLDB 2023 manuscript snapshot &middot; <a href="./">Current catalog</a>';
+                document.querySelector('.catalog-summary').innerHTML =
+                    '<span id="stat_cards">0</span> paper cards &middot; <a href="clusters.html">Explore VLDB 2023 clusters</a>';
+            }
             const feedbackMessage = document.getElementById('feedback_message');
             const feedbackEmail = document.getElementById('feedback_email');
             function updateFeedbackEmail() {
