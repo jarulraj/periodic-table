@@ -57,6 +57,22 @@ We reproduce the analysis from the released cards. These include corrections
 and updates to the table, such as the change from Rc (Reuse of Computation)
 to Rw (Reuse of Prior Work). Running the prompt again would miss these edits.
 
+To inspect the prompt for one paper, supply its Markdown text and paper
+number to [analyze_paper.py](analyze_paper.py). This command runs offline:
+
+```sh
+.venv/bin/python analyze_paper.py paper.md --paper-number 57
+```
+
+To generate a new, unreviewed card, set `GEMINI_API_KEY` in your environment.
+The `--output` option sends the paper to Gemini and may incur a charge.
+The script defaults to `gemini-2.5-pro` and will not overwrite an existing file.
+
+```sh
+.venv/bin/python -m pip install google-genai==2.1.0
+.venv/bin/python analyze_paper.py paper.md --paper-number 57 --output card-57.json
+```
+
 ## How we compared the papers
 
 **Principles.** We count each core principle once per card and exclude
