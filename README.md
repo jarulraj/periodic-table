@@ -725,17 +725,28 @@ Design observable behaviour so it reveals less about sensitive state.
 
 ## 4. CASE STUDY
 
-To illustrate how multiple design principles intersect in practice, consider the mapping from logical to physical operator plans in a relational database system.
+Consider a query that lists orders placed by customers in Georgia. The query joins `Customers` and `Orders` on `customer_id` and filters on `Customers.state = 'GA'`.
 
-- <a href="#user-content-principle-pm"><img src="assets/tiles/pm.svg" width="36" alt="Pm - Policy/Mechanism Separation"></a> The database system translates declarative intent into executable steps (**[Policy/Mechanism Separation](#user-content-principle-pm)**).
-- <a href="#user-content-principle-al"><img src="assets/tiles/al.svg" width="36" alt="Al - Abstraction Lifting"></a> <a href="#user-content-principle-se"><img src="assets/tiles/se.svg" width="36" alt="Se - Semantically Explicit Interfaces"></a> SQL expresses the "what" (**[Abstraction Lifting](#user-content-principle-al)**) with precise semantics (**[Semantically Explicit Interfaces](#user-content-principle-se)**).
-- <a href="#user-content-principle-ep"><img src="assets/tiles/ep.svg" width="36" alt="Ep - Equivalence-based Planning"></a> The optimizer first rewrites the query using algebraic equivalences (**[Equivalence-based Planning](#user-content-principle-ep)**).
-- <a href="#user-content-principle-cm"><img src="assets/tiles/cm.svg" width="36" alt="Cm - Cost-based Planning"></a> It then chooses concrete physical operators using a cost model (**[Cost-based Planning](#user-content-principle-cm)**).
-- <a href="#user-content-principle-ha"><img src="assets/tiles/ha.svg" width="36" alt="Ha - Hardware-Aware Design"></a> Physical operators are often optimized for underlying hardware features (**[Hardware-Aware Design](#user-content-principle-ha)**).
-- <a href="#user-content-principle-wv"><img src="assets/tiles/wv.svg" width="36" alt="Wv - Result-Preserving Work Avoidance"></a> <a href="#user-content-principle-rw"><img src="assets/tiles/rw.svg" width="36" alt="Rw - Reuse of Prior Work"></a> Predicate-pushdown illustrates **[Result-Preserving Work Avoidance](#user-content-principle-wv)**, while indexes enable **[Reuse of Prior Work](#user-content-principle-rw)**.
-- <a href="#user-content-principle-ah"><img src="assets/tiles/ah.svg" width="36" alt="Ah - Advisory Hinting"></a> <a href="#user-content-principle-ad"><img src="assets/tiles/ad.svg" width="36" alt="Ad - Adaptive Processing"></a> <a href="#user-content-principle-la"><img src="assets/tiles/la.svg" width="36" alt="La - Learned Approximation"></a> <a href="#user-content-principle-pd"><img src="assets/tiles/pd.svg" width="36" alt="Pd - Probabilistic Design"></a> **[Advisory Hinting](#user-content-principle-ah)** can guide the optimizer, and newer database systems add runtime re-optimization (**[Adaptive Processing](#user-content-principle-ad)**), learned models (**[Learned Approximation](#user-content-principle-la)**), and sampling (**[Probabilistic Design](#user-content-principle-pd)**).
+**What does the query specify?**
 
-Thus, logical-to-physical operator mapping in database systems exemplifies how several design principles come together to efficiently process declarative SQL queries.
+- <a href="#user-content-principle-al"><img src="assets/symbols/al.svg" width="36" height="22" alt="Al" align="absmiddle"> <strong>Abstraction Lifting</strong></a>: The query specifies which orders to return without prescribing how to find them.
+- <a href="#user-content-principle-se"><img src="assets/symbols/se.svg" width="36" height="22" alt="Se" align="absmiddle"> <strong>Semantically Explicit Interfaces</strong></a>: SQL defines which rows qualify. For example, a customer whose state is `NULL` does not satisfy the filter.
+
+**How does the optimizer choose a plan?**
+
+- <a href="#user-content-principle-ep"><img src="assets/symbols/ep.svg" width="36" height="22" alt="Ep" align="absmiddle"> <strong>Equivalence-based Planning</strong></a>: For this inner join, the optimizer can move the filter before the join without changing the result.
+- <a href="#user-content-principle-wv"><img src="assets/symbols/wv.svg" width="36" height="22" alt="Wv" align="absmiddle"> <strong>Result-Preserving Work Avoidance</strong></a>: With the filter in place, only qualifying customers need to participate in the join.
+- <a href="#user-content-principle-rw"><img src="assets/symbols/rw.svg" width="36" height="22" alt="Rw" align="absmiddle"> <strong>Reuse of Prior Work</strong></a>: The system can look up orders by customer using an index built earlier on `Orders.customer_id`.
+- <a href="#user-content-principle-cm"><img src="assets/symbols/cm.svg" width="36" height="22" alt="Cm" align="absmiddle"> <strong>Cost-based Planning</strong></a>: The optimizer compares the estimated cost of probing the index for each qualifying customer with that of scanning `Orders` and using a hash join.
+- <a href="#user-content-principle-pm"><img src="assets/symbols/pm.svg" width="36" height="22" alt="Pm" align="absmiddle"> <strong>Policy/Mechanism Separation</strong></a>: The optimizer chooses the join algorithm. Changing the selection policy leaves the executor’s join implementations unchanged.
+
+**How can the system refine or adapt the plan?**
+
+- <a href="#user-content-principle-ah"><img src="assets/symbols/ah.svg" width="36" height="22" alt="Ah" align="absmiddle"> <strong>Advisory Hinting</strong></a>: A user can suggest an index lookup while leaving the optimizer free to choose a different plan.
+- <a href="#user-content-principle-pd"><img src="assets/symbols/pd.svg" width="36" height="22" alt="Pd" align="absmiddle"> <strong>Probabilistic Design</strong></a>: The optimizer can estimate the fraction of customers in Georgia from a random sample and compute a confidence interval.
+- <a href="#user-content-principle-la"><img src="assets/symbols/la.svg" width="36" height="22" alt="La" align="absmiddle"> <strong>Learned Approximation</strong></a>: A model trained on prior queries can predict how many rows the join will produce.
+- <a href="#user-content-principle-ad"><img src="assets/symbols/ad.svg" width="36" height="22" alt="Ad" align="absmiddle"> <strong>Adaptive Processing</strong></a>: If many more customers qualify than expected, the system can switch to a hash join before probing the index.
+- <a href="#user-content-principle-ha"><img src="assets/symbols/ha.svg" width="36" height="22" alt="Ha" align="absmiddle"> <strong>Hardware-Aware Design</strong></a>: A partitioned hash join can use smaller hash tables that fit in the processor cache.
 
 ## 5. LIMITATIONS
 
