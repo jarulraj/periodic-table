@@ -748,7 +748,7 @@ The choice of join algorithm depends in part on how many students satisfy the pr
 
 - <a href="#user-content-principle-rw"><img src="assets/symbols/rw.svg" width="36" height="22" alt="Rw" align="absmiddle"> <strong>Reuse of Prior Work</strong></a>: An index nested-loop join uses an existing index on `Enrollments.student_id` to locate each qualifying student’s enrollment records.
 - <a href="#user-content-principle-cm"><img src="assets/symbols/cm.svg" width="36" height="22" alt="Cm" align="absmiddle"> <strong>Cost-based Planning</strong></a>: The optimizer chooses the plan with the lower estimated cost. If few students qualify, probing the index for each student may cost less than scanning `Enrollments` for a hash join.
-- <a href="#user-content-principle-pm"><img src="assets/symbols/pm.svg" width="36" height="22" alt="Pm" align="absmiddle"> <strong>Policy/Mechanism Separation</strong></a>: We can replace a rule that favors index lookups with a cost-based policy without modifying either join operator.
+- <a href="#user-content-principle-pm"><img src="assets/symbols/pm.svg" width="36" height="22" alt="Pm" align="absmiddle"> <strong>Policy/Mechanism Separation</strong></a>: The query execution engine implements both index nested-loop and hash joins. We can change how the query optimizer chooses between them without modifying the execution engine.
 - <a href="#user-content-principle-ah"><img src="assets/symbols/ah.svg" width="36" height="22" alt="Ah" align="absmiddle"> <strong>Advisory Hinting</strong></a>: A user can suggest an index nested-loop join while leaving the optimizer free to choose a hash join.
 
 **Executing the Plan**
