@@ -30,13 +30,17 @@ We used Python 3.10.6.
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python reproduce.py
+.venv/bin/python cluster_null.py
+.venv/bin/python cluster_stability.py
+.venv/bin/python holm.py
 .venv/bin/python -m unittest -q test_reproduce
 ```
 
 After installation, the analysis runs offline without an API key or Ollama.
-The script verifies file checksums and compares the recomputed results
-with the published ones. To save a separate copy, add
+Each script verifies file checksums. `reproduce.py` compares the recomputed
+results with the published ones. To save a separate copy, add
 `--output-dir /tmp/principle-review` to the `reproduce.py` command.
+The three statistical checks print their results to standard output.
 
 You should find 12 principle groups covering all 234 papers from 2023
 and 38 principles with a core role in at least one paper from each year.
@@ -98,15 +102,46 @@ The cards draw on full papers; the embeddings use abstracts alone.
 Tag choices, tied merges, and the cutoff can affect group membership.
 A group's frequent principles need not appear in every member.
 
-## Checks for individual principles
+## Checks on the clusters (Section 3.2)
+
+**How often would papers share principles by chance?** [cluster_null.py](cluster_null.py)
+shuffles core tags 1,000 times. Each run starts from the published cards
+and makes 40 rounds of trades between randomly paired papers (seed 20261215).
+Each paper keeps its tag count and each tag keeps its frequency. We apply
+Holm's correction jointly to the two one-sided tests below.
+
+| Measure | Observed | Mean after shuffling | Adjusted p |
+| --- | ---: | ---: | ---: |
+| Cross-session pairs with Jaccard similarity at least 0.75 | 33 | 15.7 | 0.004 |
+| Mean silhouette at 12 clusters | 0.070 | 0.060 | 0.155 |
+
+Close matches recur more often than the tag frequencies suggest. We find
+weaker evidence for distinct cluster boundaries. Separately, we keep all
+34 close pairs fixed and shuffle the session labels 20,000 times (seed
+20261216). On average, 33.2 pairs cross sessions, close to the observed 33.
+
+**Do the same principles characterize a cluster when its membership changes?**
+[cluster_stability.py](cluster_stability.py) keeps the tags fixed and clusters
+the papers in 100 random orders (seed 20261215) at the same 0.90 cutoff.
+It matches each original cluster to the group with the highest Jaccard
+similarity between their paper sets. C1, C2, and C3 retained the same two
+leading principles in 92, 95, and 93 runs. We include all ties for second
+place and compare sets, ignoring rank. The CSV reports exact membership
+matches separately for all twelve clusters.
+
+## Checks for individual principles (Section 3.3)
 
 For each core principle shared by at least two VLDB 2023 papers, we compare
 their mean pairwise abstract cosine similarity with that of 20,000 random
 groups of the same size. We sample uniformly without replacement (seed 42),
 process tags alphabetically, and reuse draws for equal group sizes.
 We apply a plus-one correction to each inclusive tail and double the smaller
-probability, capped at one. We report two-sided p-values without adjustment
-for multiple tests.
+probability, capped at one. [holm.py](holm.py) adjusts the raw two-sided
+p-values in [results.json](results.json) across the 41 eligible principles,
+separately from the two cluster tests. The CSV reports both values.
+Four principles show higher abstract similarity at adjusted p < 0.05:
+Advisory Hinting, Hardware-Aware Design, Learned Approximation, and
+Coordination Avoidance.
 
 We also check whether each paper's nearest abstract shares the principle.
 We exclude the paper itself and break ties by the lowest paper number.

@@ -1,11 +1,15 @@
 import hashlib
+import random
 import tempfile
 import unittest
 from pathlib import Path
 
 import numpy as np
 
+import cluster_null
+import cluster_stability
 import reproduce as r
+from holm import holm
 
 
 class ReproductionTests(unittest.TestCase):
@@ -54,10 +58,14 @@ class ReproductionTests(unittest.TestCase):
     def test_abstract_claims_in_manuscript(self):
         analysis = self.result["abstract_principle_analysis"]
         self.assertEqual(analysis["method"]["trials"], 20000)
-        for tag in ("Sy", "Ha", "Cz", "La"):
+        adjusted = holm({k: row["two_sided_p"] for k, row in analysis["principles"].items()})
+        self.assertEqual(len(adjusted), 41)
+        self.assertEqual({k: round(p, 4) for k, p in adjusted.items() if p < .05},
+                         {"Ah": .0041, "Ha": .0041, "La": .0041, "Cz": .0114})
+        self.assertAlmostEqual(adjusted["Sy"], .0518, places=4)
+        for tag in ("Ah", "Ha", "Cz", "La"):
             result = analysis["principles"][tag]
             self.assertGreater(result["mean_cosine"], result["random_mean_cosine"])
-            self.assertLess(result["two_sided_p"], 0.05)
         for tag in ("Ep", "Wv", "Bo"):
             self.assertGreater(analysis["principles"][tag]["two_sided_p"], 0.05)
         for tag, size, shared, percentage, chance in (("La", 39, 17, 44, 16), ("Wv", 50, 11, 22, 21)):
@@ -188,6 +196,53 @@ class ReproductionTests(unittest.TestCase):
             for j, second in enumerate(cards):
                 b = set(second["core"])
                 self.assertAlmostEqual(actual[i, j], 1 - len(a & b) / len(a | b))
+
+
+class StatisticalChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cards = r.project_inputs(r.ROOT)[2023]
+        cls.groups = r.load(r.ROOT, "results.json")["groups"]
+
+    def test_holm_ties_monotonicity_and_bounds(self):
+        self.assertEqual(holm({"a": .03, "b": .03, "c": .031, "d": .8, "e": .8}),
+                         {"a": .15, "b": .15, "c": .15, "d": 1, "e": 1})
+        for value in (-.1, 1.1, float("nan")):
+            with self.assertRaises(ValueError):
+                holm({"invalid": value})
+
+    def test_trade_preserves_both_margins_and_source(self):
+        rows = [set(c["core"]) for c in self.cards]
+        draw = rows.copy()
+        cluster_null.trade(draw, 1, random.Random(42))
+        self.assertNotEqual(draw, rows)
+        self.assertEqual(rows, [set(c["core"]) for c in self.cards])
+        self.assertEqual(list(map(len, draw)), list(map(len, rows)))
+        self.assertEqual(r.counts([{"core": row} for row in draw], "core"),
+                         r.counts(self.cards, "core"))
+
+    def test_tag_and_session_nulls(self):
+        result = cluster_null.analyze(self.cards, self.groups)
+        pairs = result["tag_shuffle"]["cross_session_pairs"]
+        self.assertEqual((pairs["observed"], pairs["mean"]), (33, 15.701))
+        self.assertAlmostEqual(pairs["holm_p"], 4 / 1001)
+        separation = result["tag_shuffle"]["silhouette"]
+        self.assertEqual([round(separation[k], 3) for k in ("observed", "mean", "holm_p")],
+                         [.070, .060, .155])
+        sessions = result["session_shuffle"]
+        self.assertEqual((sessions["total_close"], sessions["observed_cross"], sessions["mean"]),
+                         (34, 33, 33.242))
+
+    def test_stability_keeps_second_place_ties(self):
+        cards = [{"core": ["Ad", "La"]}, {"core": ["Ad", "Rw"]}]
+        self.assertEqual(cluster_stability.leading_tags(cards, {0, 1}), {"Ad", "La", "Rw"})
+        self.assertEqual(cluster_stability.leading_tags(cards, {0}), {"Ad", "La"})
+
+    def test_stability_matches_members_not_group_numbers(self):
+        rows = cluster_stability.analyze(self.cards, self.groups)
+        self.assertEqual(len(rows), 12)
+        self.assertEqual([(r["cluster"], r["same_leading_tags"], r["same_members"])
+                          for r in rows[:3]], [("C1", 92, 0), ("C2", 95, 0), ("C3", 93, 1)])
 
 
 if __name__ == "__main__":

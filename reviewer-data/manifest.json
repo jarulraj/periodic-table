@@ -50,17 +50,23 @@
     "session_metric": "adjusted mutual information, arithmetic normalization",
     "website_similarity_field": "Must equal the explicit core tag set; reject disagreements before analysis.",
     "frequency": "unique core tags per card",
-    "abstract_principle_tests": "20,000 uniform same-size subsets; seed 42; two-sided inclusive-tail p-values with plus-one correction; unadjusted",
+    "abstract_principle_tests": "20,000 uniform same-size subsets; seed 42; two-sided inclusive-tail p-values with plus-one correction; raw in results.json, Holm-adjusted across 41 principles by holm.py",
     "abstract_nearest_neighbors": "exclude self; numeric-ID tie break; chance (core frequency - 1) / 233",
-    "abstract_keyword": "case-insensitive words beginning with learn"
+    "abstract_keyword": "case-insensitive words beginning with learn",
+    "cluster_null": "cluster_null.py: 1,000 independent fixed-margin shuffles, 40 trade rounds, seed 20261215; Holm correction across two one-sided tests (12-cluster silhouette and cross-session pairs with Jaccard >= 0.75)",
+    "session_null": "cluster_null.py: 20,000 session-label permutations on fixed close pairs, seed 20261216",
+    "cluster_stability": "cluster_stability.py: 100 paper orders, seed 20261215, cutoff 0.90; match groups by membership Jaccard; compare sets of the two most frequent core principles including ties"
   },
   "files": {
-    "README.md": "641deac2cdd68ccade7e5db28f75f6b15e215e288828daf8c17021a45e67b3a3",
+    "README.md": "a90c70f2afffc24c52cd987e4007e3fd700c0313a0486f4fe4a5a75503b4f6ff",
     "abstracts.json": "7c140b07aa0368a8d520c636096e3f0b5502de2fee4ebbeaafdbb6165263d684",
     "analyze_paper.py": "ff4c3d9349d77d7fb7f9f32dfb2583da1707910f637cd8cbe806ff26512f87cd",
+    "cluster_null.py": "a2060954b6b10c671adb95eb31102f75986a08396eff6da0c08e54ae83e991be",
+    "cluster_stability.py": "db2b34be44d97923070d0001270f685102ba318930275a7259d223288b57fd92",
     "clusters.txt": "c8e437f0a98858d31bf90bcee8cdc1a39e30d91cd14b67cca559797b117255e8",
     "embedding_metadata.json": "a45abfce3c46742b1567ca9aa7e8e1464e7f7abe6dbc58870c7e76a0a835acd9",
     "embeddings.npy": "349ff420c38be5cdbfa63e34efdb7a8932a45d3c7a3b921b21500fae83590f81",
+    "holm.py": "164c744de9a762300c1bdb2b45b0a8331f94e2be397101076420e51983026c97",
     "memberships.csv": "9a90d2a04cb3df01f072dc3e9f60d91be476ed3cf059fc0783d66937d837df8b",
     "paper-cards.json": "66bf0bf04fdd2a61223f89c51ada6a3f7b23a3cb128e42cd909584f12a4ef18f",
     "principles.json": "a08824119b42faa96215b13300beabdcffb3c74d8d45ec918171d105ca4da2f3",
@@ -68,7 +74,7 @@
     "reproduce.py": "62c7a26ab9925c6d939d5eb9a733b00f6ea4cbdd0f39296cb99027c022064e67",
     "requirements.txt": "cf7d89298d1c24999bed35fc8267f5ea06c1ab2a4cfb58b50857cedee4251f92",
     "results.json": "a6070e9319205f5116a25cf753ecead264bb92594d6d6460cf32dd0b2897f9a7",
-    "test_reproduce.py": "ddaf18ec72325e2090c36a40295b28b88eacca8fc654d3657b73ae7830945528"
+    "test_reproduce.py": "f3c119c74e8b1dba13ba935a13a864169337d77de3ca50e1cfef172b9b65a6e4"
   },
   "card_snapshot": "Cards used by the manuscript, including approved corrections; checksums identify the exact inputs independently of the repository base revision.",
   "repository_base_revision": "6085c08c801fa4d53519d9bb5d50b0691175848a"
