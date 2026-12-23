@@ -195,6 +195,8 @@ Choose the simplest system design that meets current needs; resist complexity, s
 
 Partition the system into cohesive units with minimal interfaces, so that each unit can be reasoned about, replaced, or evolved independently. This principle focuses on decomposition: choosing boundaries to favor clear separation of concerns so that each responsibility sits in one module.
 
+*Analogy: A mechanic can replace a taxi’s battery (module) without modifying the rest of its electrical system, provided the new battery has compatible terminals and voltage (interface).*
+
 **Example:** The OSI model decomposes communication into standardised layers with well-defined boundaries that permit independent development and substitution <a href="#user-content-ref-50">[50]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
@@ -203,6 +205,8 @@ Partition the system into cohesive units with minimal interfaces, so that each u
 <img src="assets/symbols/co.svg" width="36" height="22" alt="Co" align="absmiddle"> **Composability**
 
 Design components that can be safely and flexibly recombined; rely on explicit contracts and type-constrained interfaces so that every legal composition remains correct, letting components be assembled like interchangeable bricks. Unlike modularity, this principle focuses on re-composition: making sure the components can be combined safely and flexibly.
+
+*Analogy: LEGO bricks (components) share a standard connector (interface), allowing you to combine the same bricks in different ways to build a house, a bridge, or a car.*
 
 **Example:** Unix programs (e.g., grep, sort, uniq) read from stdin and write to stdout, letting the user compose complex text processing pipelines <a href="#user-content-ref-43">[43]</a>.
 
@@ -221,6 +225,8 @@ Design systems to allow safe user-defined extensions, such as plug-ins, without 
 <img src="assets/symbols/pm.svg" width="36" height="22" alt="Pm" align="absmiddle"> **Policy/Mechanism Separation**
 
 Separate what should be done (policy) from how it is carried out (mechanism) by exposing a common interface through which multiple policies can plug into the same mechanism.
+
+*Analogy: A taxi’s navigation system can choose the fastest route, the shortest route, or a toll-free route (policies) using the same routing engine (mechanism).*
 
 **Example:** Hydra has a kernel of generic mechanisms (scheduling, paging, protection) and moved resource-allocation policies to user-level modules <a href="#user-content-ref-34">[34]</a>.
 
@@ -248,6 +254,8 @@ Introduce controlled randomness to gain efficiency, scalability, or simplicity w
 <img src="assets/symbols/rv.svg" width="36" height="22" alt="Rv" align="absmiddle"> **Resource Virtualization**
 
 Separate logical resources from their physical backing so that the backing can be shared or reassigned while preserving client-visible behaviour.
+
+*Analogy: With valet parking, you are guaranteed a parking space (logical slot) without being assigned a particular parking spot (physical slot). The valet can move your car between spots without changing your claim ticket.*
 
 **Example:** A virtual machine presents a machine interface to a guest while its monitor controls the physical resources. Popek and Goldberg formalize conditions for equivalent program behaviour, resource control, and efficient execution <a href="#user-content-ref-42">[42]</a>.
 
@@ -281,6 +289,8 @@ Design the system to handle growth in data, traffic, or nodes with near-linear c
 
 Reuse computed results, fetched data, or derived state to avoid repeating computation or data access.
 
+*Analogy: A librarian organizes books into aisles by subject (prior work). Readers reuse this organization each time they look for a book instead of sorting through the entire collection.*
+
 **Example:** Sprite retains file data in client and server caches, avoiding repeated disk reads and network transfers <a href="#user-content-ref-51">[51]</a>. An index similarly reuses maintained search structure across lookups <a href="#user-content-ref-2">[2]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
@@ -290,6 +300,8 @@ Reuse computed results, fetched data, or derived state to avoid repeating comput
 
 Skip computation that would not alter externally observable results. Examples include lazy evaluation and predicate short-circuiting.
 
+*Analogy: In a library organized by subject, a reader looking for a physics textbook can safely skip the history and literature aisles (avoided work).*
+
 **Example:** Lazy evaluation defers work until a value is demanded, eliminating useless computation <a href="#user-content-ref-21">[21]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
@@ -298,6 +310,8 @@ Skip computation that would not alter externally observable results. Examples in
 <img src="assets/symbols/oa.svg" width="36" height="22" alt="Oa" align="absmiddle"> **Overhead Amortization**
 
 Organize multiple useful operations to share setup, invocation, or coordination costs, reducing overhead per operation while respecting required behavior, latency, and resource limits.
+
+*Analogy: A reader returns five books in a single trip to the library, spreading the travel time (fixed overhead) across all five returns.*
 
 **Example:** DeWitt et al. use group commit to commit several transactions with one log write, spreading persistence overhead across their commits <a href="#user-content-ref-54">[54]</a>.
 
@@ -325,6 +339,8 @@ Profile end-to-end performance, locate the tightest resource constraint, and foc
 <img src="assets/symbols/rs.svg" width="36" height="22" alt="Rs" align="absmiddle"> **Resource Substitution**
 
 Change the representation or execution strategy to spend more of an available resource and relieve a tighter resource constraint, while preserving required behaviour.
+
+*Analogy: Movers disassemble furniture before loading it into a truck and reassemble it at the destination, trading additional labor (available resource) for less cargo space (tighter resource constraint).*
 
 **Example:** Gray and Putzolu use access frequency and resource costs to determine when extra memory is worth the disk accesses or CPU work it saves <a href="#user-content-ref-53">[53]</a>.
 
@@ -365,6 +381,8 @@ Replace hand-crafted algorithms with models trained on data, trading bounded ina
 <img src="assets/symbols/al.svg" width="36" height="22" alt="Al" align="absmiddle"> **Abstraction Lifting**
 
 Wrap low-level operations behind a higher-level interface or domain-specific language that expresses intent rather than steps. This enables internal optimization and also allows a single definition to target diverse back-ends.
+
+*Analogy: When you take a taxi, you specify your destination (what you want to accomplish) and leave the choice of route and individual turns (how to accomplish it) to the driver.*
 
 **Example:** SQL queries declare the result to retrieve; the DBMS chooses access paths, join orders, and physical operators automatically <a href="#user-content-ref-46">[46]</a>.
 
@@ -424,6 +442,8 @@ Allow a specified reduction in output accuracy, fidelity, or completeness to red
 
 Hide the physical whereabouts of resources so clients interact via uniform names or handles.
 
+*Analogy: You can call someone using the same mobile number (logical identifier) regardless of which city they are in (physical location). The network locates their phone and routes your call.*
+
 **Example:** Programs can call remote procedures as if they were local, masking host location <a href="#user-content-ref-5">[5]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
@@ -450,6 +470,8 @@ Place functionality where the necessary context and resources exist to achieve c
 <img src="assets/symbols/lo.svg" width="36" height="22" alt="Lo" align="absmiddle"> **Locality of Reference**
 
 Place related data and operations close together in time and space to preserve access patterns and minimize separation between computation and state.
+
+*Analogy: A chef keeps frequently used ingredients within arm’s reach instead of returning them to the pantry after each use (temporal locality). Ingredients often used together are placed next to one another (spatial locality).*
 
 **Example:** The working-set model formalises temporal locality to keep hot pages in memory <a href="#user-content-ref-13">[13]</a>.
 
@@ -540,6 +562,8 @@ Preserve alternatives and postpone costly-to-revise choices when later informati
 
 Monitor runtime conditions and automatically adjust parameters or strategy.
 
+*Analogy: A car’s cruise control monitors its speed (feedback) and adjusts the throttle as the road slopes uphill or downhill (adaptive decision).*
+
 **Example:** Eddies continuously reorder query operators at runtime based on feedback, adapting without stopping execution <a href="#user-content-ref-1">[1]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
@@ -598,6 +622,8 @@ Allow internal changes with minimal downtime or rewriting while preserving exter
 
 Design the system to continue operating, perhaps in degraded form, despite component failures.
 
+*Analogy: A hospital’s backup generator takes over when the main power supply fails, keeping essential equipment running.*
+
 **Example:** Gray’s analysis of why computers stop shows that replication and automatic restart let services keep running through hardware and software faults <a href="#user-content-ref-17">[17]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
@@ -643,6 +669,8 @@ Allocate shared resources according to explicit service entitlements, ensuring e
 
 Leave enough room between normal operation and a limit to absorb plausible variation during the time it takes to detect and respond to a change <a href="#user-content-ref-57">[57]</a>.
 
+*Analogy: A driver leaves extra distance behind the car ahead (safety margin) to allow time to react and brake if it stops suddenly.*
+
 **Example:** Random Early Detection (RED) signals congestion as the average queue grows, before the buffer fills. Keeping the average queue short leaves space for packets that arrive in bursts while senders adjust their rates <a href="#user-content-ref-14">[14]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
@@ -674,6 +702,8 @@ Define permissions and log every access for accountability.
 
 Grant only minimal authority needed for a task, shrinking the blast radius.
 
+*Analogy: A hotel gives each guest a key card that opens their assigned room but not other guests’ rooms or staff offices.*
+
 **Example:** The post-mortem on the 1988 Internet Worm shows how excess privilege let the worm spread and spurred widespread adoption of least-privilege daemons <a href="#user-content-ref-37">[37]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
@@ -700,6 +730,8 @@ Ship with restrictive, safe settings; let experts opt-in to riskier, faster mode
 <img src="assets/symbols/sa.svg" width="36" height="22" alt="Sa" align="absmiddle"> **Safety by Construction**
 
 Structure code or data so entire classes of errors become impossible rather than merely detected.
+
+*Analogy: A window envelope displays the recipient’s address printed on the letter itself, making it impossible for the address on the envelope to differ from the one on the letter.*
 
 **Example:** Rust’s ownership and borrow checker prevent data races and dangling pointers at compile time <a href="#user-content-ref-36">[36]</a>.
 
@@ -768,7 +800,7 @@ Ultimately, this table is a means to help students see recurring design principl
 
 ## 6. CONCLUSION
 
-System design spans diverse domains and vocabularies, which can make shared discussion harder. We inherit mechanisms, study tradeoffs, and build intuitions, yet concise terms for the underlying ideas are not always available. The “periodic table” of design principles offered here aims to provide a modest common language, naming recurring ideas so they are easier to teach, compare, and build upon.
+Systems papers are often organized by research area. However, many of the design principles underlying these papers recur across areas, sometimes through very different mechanisms. We have curated a preliminary periodic table of such principles from over 100 influential systems papers. We hope that the table helps students recognize these connections and encourages researchers to explore how design principles from one area might inform the design of systems in another.
 
 ## REFERENCES
 

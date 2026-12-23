@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def definitions():
     readme = (ROOT / 'README.md').read_text()
+    # Keep teaching analogies out of card-generation prompts.
+    readme = re.sub(r'^\*Analogy: .*\*\n\n', '', readme, flags=re.MULTILINE)
     entries = re.findall(
         r'<a id="principle-([a-z]+)"></a>\n'
         r'(<img [^\n]+> \*\*.*?)'
