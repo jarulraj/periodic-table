@@ -14,8 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def definitions():
     readme = (ROOT / 'README.md').read_text()
-    # Keep teaching analogies out of card-generation prompts.
-    readme = re.sub(r'^\*Analogy: .*\*\n\n', '', readme, flags=re.MULTILINE)
+    # Keep card-generation inputs stable across README-only teaching and label changes.
+    readme = re.sub(r'^\*\*Real-World Analogy:\*\* .*\n\n', '', readme, flags=re.MULTILINE)
+    readme = readme.replace('**Illustrative Paper:**', '**Example:**')
     entries = re.findall(
         r'<a id="principle-([a-z]+)"></a>\n'
         r'(<img [^\n]+> \*\*.*?)'

@@ -186,7 +186,7 @@ Each principle is tagged with a short symbol (e.g., [`Co`](#user-content-princip
 
 Choose the simplest system design that meets current needs; resist complexity, such as additional layers, services, or generality added "just in case", until evidence shows benefit. 
 
-**Example:** Avoid premature architectural optimisation of the system <a href="#user-content-ref-25">[25]</a>.
+**Illustrative Paper:** Avoid premature architectural optimisation of the system <a href="#user-content-ref-25">[25]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -195,9 +195,9 @@ Choose the simplest system design that meets current needs; resist complexity, s
 
 Partition the system into cohesive units with minimal interfaces, so that each unit can be reasoned about, replaced, or evolved independently. This principle focuses on decomposition: choosing boundaries to favor clear separation of concerns so that each responsibility sits in one module.
 
-*Analogy: A mechanic can replace a taxi’s battery (module) without modifying the rest of its electrical system, provided the new battery has compatible terminals and voltage (interface).*
+**Illustrative Paper:** The OSI model decomposes communication into standardised layers with well-defined boundaries that permit independent development and substitution <a href="#user-content-ref-50">[50]</a>.
 
-**Example:** The OSI model decomposes communication into standardised layers with well-defined boundaries that permit independent development and substitution <a href="#user-content-ref-50">[50]</a>.
+**Real-World Analogy:** A mechanic can replace a taxi’s battery (module) without modifying the rest of its electrical system, provided the new battery has compatible terminals and voltage (interface).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -206,9 +206,9 @@ Partition the system into cohesive units with minimal interfaces, so that each u
 
 Design components that can be safely and flexibly recombined; rely on explicit contracts and type-constrained interfaces so that every legal composition remains correct, letting components be assembled like interchangeable bricks. Unlike modularity, this principle focuses on re-composition: making sure the components can be combined safely and flexibly.
 
-*Analogy: LEGO bricks (components) share a standard connector (interface), allowing you to combine the same bricks in different ways to build a house, a bridge, or a car.*
+**Illustrative Paper:** Unix programs (e.g., grep, sort, uniq) read from stdin and write to stdout, letting the user compose complex text processing pipelines <a href="#user-content-ref-43">[43]</a>.
 
-**Example:** Unix programs (e.g., grep, sort, uniq) read from stdin and write to stdout, letting the user compose complex text processing pipelines <a href="#user-content-ref-43">[43]</a>.
+**Real-World Analogy:** LEGO bricks (components) share a standard connector (interface), allowing you to combine the same bricks in different ways to build a house, a bridge, or a car.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -217,7 +217,7 @@ Design components that can be safely and flexibly recombined; rely on explicit c
 
 Design systems to allow safe user-defined extensions, such as plug-ins, without requiring changes to the system core. When extensions come from untrusted parties, isolate them through sandboxing to preserve safety.
 
-**Example:** Unix also illustrates extensibility: new programs can be added by the user without kernel changes <a href="#user-content-ref-43">[43]</a>.
+**Illustrative Paper:** Unix also illustrates extensibility: new programs can be added by the user without kernel changes <a href="#user-content-ref-43">[43]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -226,9 +226,9 @@ Design systems to allow safe user-defined extensions, such as plug-ins, without 
 
 Separate what should be done (policy) from how it is carried out (mechanism) by exposing a common interface through which multiple policies can plug into the same mechanism.
 
-*Analogy: A taxi’s navigation system can choose the fastest route, the shortest route, or a toll-free route (policies) using the same routing engine (mechanism).*
+**Illustrative Paper:** Hydra has a kernel of generic mechanisms (scheduling, paging, protection) and moved resource-allocation policies to user-level modules <a href="#user-content-ref-34">[34]</a>.
 
-**Example:** Hydra has a kernel of generic mechanisms (scheduling, paging, protection) and moved resource-allocation policies to user-level modules <a href="#user-content-ref-34">[34]</a>.
+**Real-World Analogy:** A taxi’s navigation system can choose the fastest route, the shortest route, or a toll-free route (policies) using the same routing engine (mechanism).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -237,7 +237,7 @@ Separate what should be done (policy) from how it is carried out (mechanism) by 
 
 Design a single core with explicit variation points like types, knobs, or plug-ins, so that it can serve many use cases without duplication, but specialise when doing so yields meaningful gains in performance, accuracy, or clarity.
 
-**Example:** The C++ Standard Template Library is a collection of containers, iterators, and algorithms parameterized by templates <a href="#user-content-ref-47">[47]</a>. Postgres allows users to add types and operators to the core database system <a href="#user-content-ref-48">[48]</a>.
+**Illustrative Paper:** The C++ Standard Template Library is a collection of containers, iterators, and algorithms parameterized by templates <a href="#user-content-ref-47">[47]</a>. Postgres allows users to add types and operators to the core database system <a href="#user-content-ref-48">[48]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -246,7 +246,7 @@ Design a single core with explicit variation points like types, knobs, or plug-i
 
 Introduce controlled randomness to gain efficiency, scalability, or simplicity while accepting a small, quantified risk of error or loss.
 
-**Example:** Routers treat queue length as a probability signal: as the queue grows, they drop incoming packets with increasing probability, proactively signalling congestion <a href="#user-content-ref-14">[14]</a>.
+**Illustrative Paper:** Routers treat queue length as a probability signal: as the queue grows, they drop incoming packets with increasing probability, proactively signalling congestion <a href="#user-content-ref-14">[14]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -255,9 +255,9 @@ Introduce controlled randomness to gain efficiency, scalability, or simplicity w
 
 Separate logical resources from their physical backing so that the backing can be shared or reassigned while preserving client-visible behaviour.
 
-*Analogy: With valet parking, you are guaranteed a parking space (logical slot) without being assigned a particular parking spot (physical slot). The valet can move your car between spots without changing your claim ticket.*
+**Illustrative Paper:** A virtual machine presents a machine interface to a guest while its monitor controls the physical resources. Popek and Goldberg formalize conditions for equivalent program behaviour, resource control, and efficient execution <a href="#user-content-ref-42">[42]</a>.
 
-**Example:** A virtual machine presents a machine interface to a guest while its monitor controls the physical resources. Popek and Goldberg formalize conditions for equivalent program behaviour, resource control, and efficient execution <a href="#user-content-ref-42">[42]</a>.
+**Real-World Analogy:** With valet parking, you are guaranteed a parking space (logical slot) without being assigned a particular parking spot (physical slot). The valet can move your car between spots without changing your claim ticket.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -266,7 +266,7 @@ Separate logical resources from their physical backing so that the backing can b
 
 Restrict the operations a system supports so its implementation can rely on properties shared by every supported case. Choose restrictions that still let users express the intended workloads <a href="#user-content-ref-57">[57]</a>.
 
-**Example:** MapReduce constrains how tasks exchange data. Mappers emit key-value pairs, and the runtime groups values by key for reducers. Because the application follows this data flow, the runtime can partition and schedule the work across machines <a href="#user-content-ref-12">[12]</a>.
+**Illustrative Paper:** MapReduce constrains how tasks exchange data. Mappers emit key-value pairs, and the runtime groups values by key for reducers. Because the application follows this data flow, the runtime can partition and schedule the work across machines <a href="#user-content-ref-12">[12]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -279,7 +279,7 @@ Restrict the operations a system supports so its implementation can rely on prop
 
 Design the system to handle growth in data, traffic, or nodes with near-linear cost or latency.
 
-**Example:** MapReduce scales across nodes by dividing work into parallel tasks and aggregating results with minimal coordination <a href="#user-content-ref-12">[12]</a>.
+**Illustrative Paper:** MapReduce scales across nodes by dividing work into parallel tasks and aggregating results with minimal coordination <a href="#user-content-ref-12">[12]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -289,9 +289,9 @@ Design the system to handle growth in data, traffic, or nodes with near-linear c
 
 Reuse computed results, fetched data, or derived state to avoid repeating computation or data access.
 
-*Analogy: A librarian organizes books into aisles by subject (prior work). Readers reuse this organization each time they look for a book instead of sorting through the entire collection.*
+**Illustrative Paper:** Sprite retains file data in client and server caches, avoiding repeated disk reads and network transfers <a href="#user-content-ref-51">[51]</a>. An index similarly reuses maintained search structure across lookups <a href="#user-content-ref-2">[2]</a>.
 
-**Example:** Sprite retains file data in client and server caches, avoiding repeated disk reads and network transfers <a href="#user-content-ref-51">[51]</a>. An index similarly reuses maintained search structure across lookups <a href="#user-content-ref-2">[2]</a>.
+**Real-World Analogy:** A librarian organizes books into aisles by subject (prior work). Readers reuse this organization each time they look for a book instead of sorting through the entire collection.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -300,9 +300,9 @@ Reuse computed results, fetched data, or derived state to avoid repeating comput
 
 Skip computation that would not alter externally observable results. Examples include lazy evaluation and predicate short-circuiting.
 
-*Analogy: In a library organized by subject, a reader looking for a physics textbook can safely skip the history and literature aisles (avoided work).*
+**Illustrative Paper:** Lazy evaluation defers work until a value is demanded, eliminating useless computation <a href="#user-content-ref-21">[21]</a>.
 
-**Example:** Lazy evaluation defers work until a value is demanded, eliminating useless computation <a href="#user-content-ref-21">[21]</a>.
+**Real-World Analogy:** In a library organized by subject, a reader looking for a physics textbook can safely skip the history and literature aisles (avoided work).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -311,9 +311,9 @@ Skip computation that would not alter externally observable results. Examples in
 
 Organize multiple useful operations to share setup, invocation, or coordination costs, reducing overhead per operation while respecting required behavior, latency, and resource limits.
 
-*Analogy: A reader returns five books in a single trip to the library, spreading the travel time (fixed overhead) across all five returns.*
+**Illustrative Paper:** DeWitt et al. use group commit to commit several transactions with one log write, spreading persistence overhead across their commits <a href="#user-content-ref-54">[54]</a>.
 
-**Example:** DeWitt et al. use group commit to commit several transactions with one log write, spreading persistence overhead across their commits <a href="#user-content-ref-54">[54]</a>.
+**Real-World Analogy:** A reader returns five books in a single trip to the library, spreading the travel time (fixed overhead) across all five returns.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -322,7 +322,7 @@ Organize multiple useful operations to share setup, invocation, or coordination 
 
 Detect the execution paths or data items that dominate run-time ("hot spots") and create a streamlined fast path just for them, while a slower, general path still handles every case correctly.
 
-**Example:** Caching the target method for the receiver class on the first call, so that subsequent calls on that common receiver hit the fast path; uncommon classes fall back to the full method-lookup routine <a href="#user-content-ref-6">[6]</a>.
+**Illustrative Paper:** Caching the target method for the receiver class on the first call, so that subsequent calls on that common receiver hit the fast path; uncommon classes fall back to the full method-lookup routine <a href="#user-content-ref-6">[6]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -331,7 +331,7 @@ Detect the execution paths or data items that dominate run-time ("hot spots") an
 
 Profile end-to-end performance, locate the tightest resource constraint, and focus improvement effort there until another stage becomes the limiter.
 
-**Example:** Rare 99th-percentile stragglers bottleneck latency, and replicated requests help cut tail response times <a href="#user-content-ref-11">[11]</a>.
+**Illustrative Paper:** Rare 99th-percentile stragglers bottleneck latency, and replicated requests help cut tail response times <a href="#user-content-ref-11">[11]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -340,9 +340,9 @@ Profile end-to-end performance, locate the tightest resource constraint, and foc
 
 Change the representation or execution strategy to spend more of an available resource and relieve a tighter resource constraint, while preserving required behaviour.
 
-*Analogy: Movers disassemble furniture before loading it into a truck and reassemble it at the destination, trading additional labor (available resource) for less cargo space (tighter resource constraint).*
+**Illustrative Paper:** Gray and Putzolu use access frequency and resource costs to determine when extra memory is worth the disk accesses or CPU work it saves <a href="#user-content-ref-53">[53]</a>.
 
-**Example:** Gray and Putzolu use access frequency and resource costs to determine when extra memory is worth the disk accesses or CPU work it saves <a href="#user-content-ref-53">[53]</a>.
+**Real-World Analogy:** Movers disassemble furniture before loading it into a truck and reassemble it at the destination, trading additional labor (available resource) for less cargo space (tighter resource constraint).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -351,7 +351,7 @@ Change the representation or execution strategy to spend more of an available re
 
 Shape algorithms and data structures to the latency, bandwidth, parallelism, and persistence properties of underlying hardware (e.g., cache hierarchy, NUMA, SSDs, GPUs).
 
-**Example:** BLAS defines cache- and vector-tuned kernels so linear-algebra code exploits hardware efficiently <a href="#user-content-ref-33">[33]</a>.
+**Illustrative Paper:** BLAS defines cache- and vector-tuned kernels so linear-algebra code exploits hardware efficiently <a href="#user-content-ref-33">[33]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -360,7 +360,7 @@ Shape algorithms and data structures to the latency, bandwidth, parallelism, and
 
 Proceed as if the common case will succeed, skipping coordination, and rely on a (possibly expensive) recovery path only when that assumption proves wrong.
 
-**Example:** Optimistic Concurrency Control runs transactions lock-free, then validates at commit and rolls back only when a conflict is detected <a href="#user-content-ref-26">[26]</a>.
+**Illustrative Paper:** Optimistic Concurrency Control runs transactions lock-free, then validates at commit and rolls back only when a conflict is detected <a href="#user-content-ref-26">[26]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -369,7 +369,7 @@ Proceed as if the common case will succeed, skipping coordination, and rely on a
 
 Replace hand-crafted algorithms with models trained on data, trading bounded inaccuracy for efficiency or flexibility.
 
-**Example:** The perceptron branch predictor learns weights online to forecast branch outcomes, outperforming fixed two-bit counters without enlarging the table <a href="#user-content-ref-24">[24]</a>.
+**Illustrative Paper:** The perceptron branch predictor learns weights online to forecast branch outcomes, outperforming fixed two-bit counters without enlarging the table <a href="#user-content-ref-24">[24]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -382,9 +382,9 @@ Replace hand-crafted algorithms with models trained on data, trading bounded ina
 
 Wrap low-level operations behind a higher-level interface or domain-specific language that expresses intent rather than steps. This enables internal optimization and also allows a single definition to target diverse back-ends.
 
-*Analogy: When you take a taxi, you specify your destination (what you want to accomplish) and leave the choice of route and individual turns (how to accomplish it) to the driver.*
+**Illustrative Paper:** SQL queries declare the result to retrieve; the DBMS chooses access paths, join orders, and physical operators automatically <a href="#user-content-ref-46">[46]</a>.
 
-**Example:** SQL queries declare the result to retrieve; the DBMS chooses access paths, join orders, and physical operators automatically <a href="#user-content-ref-46">[46]</a>.
+**Real-World Analogy:** When you take a taxi, you specify your destination (what you want to accomplish) and leave the choice of route and individual turns (how to accomplish it) to the driver.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -393,7 +393,7 @@ Wrap low-level operations behind a higher-level interface or domain-specific lan
 
 Adopt a single, well-specified intermediate representation (or language) across core components and extensions so semantics align, tools compose, and cross-layer optimisations and reuse happen with minimal effort.
 
-**Example:** LLVM exposes a typed, SSA-based IR that many front ends target and many back ends share, enabling cross-language optimisation and reuse of the same middle-end passes <a href="#user-content-ref-32">[32]</a>.
+**Illustrative Paper:** LLVM exposes a typed, SSA-based IR that many front ends target and many back ends share, enabling cross-language optimisation and reuse of the same middle-end passes <a href="#user-content-ref-32">[32]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -402,7 +402,7 @@ Adopt a single, well-specified intermediate representation (or language) across 
 
 Specify an interface precisely (covering effect visibility, ordering, durability, etc.) so that users can reason about a call’s true externally observable state without guessing about hidden buffering or replication.
 
-**Example:** SQL isolation levels specify precise anomaly semantics and make visibility guarantees explicit <a href="#user-content-ref-3">[3]</a>.
+**Illustrative Paper:** SQL isolation levels specify precise anomaly semantics and make visibility guarantees explicit <a href="#user-content-ref-3">[3]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -411,7 +411,7 @@ Specify an interface precisely (covering effect visibility, ordering, durability
 
 Describe system behaviour using mathematical models or logic to support rigorous reasoning, verification, or synthesis. Mechanisms for realizing this principle include temporal logic, state machines, and other formalisms that make system properties analyzable.
 
-**Example:** TLA+ shows how to specify and check systems using logic and set theory to catch design errors before coding <a href="#user-content-ref-29">[29]</a>.
+**Illustrative Paper:** TLA+ shows how to specify and check systems using logic and set theory to catch design errors before coding <a href="#user-content-ref-29">[29]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -420,7 +420,7 @@ Describe system behaviour using mathematical models or logic to support rigorous
 
 Use formally stated invariants to drive safe refactoring, optimisation, or reconfiguration.
 
-**Example:** In compilers, SSA treats "one definition per name" as an IR invariant; passes rewrite code while preserving semantics and then re-establish SSA <a href="#user-content-ref-9">[9]</a>. In query optimisers, relational-algebra equivalences (e.g., selection/projection pushdown) preserve result semantics <a href="#user-content-ref-46">[46]</a>.
+**Illustrative Paper:** In compilers, SSA treats "one definition per name" as an IR invariant; passes rewrite code while preserving semantics and then re-establish SSA <a href="#user-content-ref-9">[9]</a>. In query optimisers, relational-algebra equivalences (e.g., selection/projection pushdown) preserve result semantics <a href="#user-content-ref-46">[46]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -429,7 +429,7 @@ Use formally stated invariants to drive safe refactoring, optimisation, or recon
 
 Allow a specified reduction in output accuracy, fidelity, or completeness to reduce resource use, while preserving other required guarantees.
 
-**Example:** Funkhouser and Séquin select geometric detail and rendering methods for visible objects to fit a target frame time, accepting lower visual fidelity when full-detail rendering would be too expensive <a href="#user-content-ref-52">[52]</a>.
+**Illustrative Paper:** Funkhouser and Séquin select geometric detail and rendering methods for visible objects to fit a target frame time, accepting lower visual fidelity when full-detail rendering would be too expensive <a href="#user-content-ref-52">[52]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -442,9 +442,9 @@ Allow a specified reduction in output accuracy, fidelity, or completeness to red
 
 Hide the physical whereabouts of resources so clients interact via uniform names or handles.
 
-*Analogy: You can call someone using the same mobile number (logical identifier) regardless of which city they are in (physical location). The network locates their phone and routes your call.*
+**Illustrative Paper:** Programs can call remote procedures as if they were local, masking host location <a href="#user-content-ref-5">[5]</a>.
 
-**Example:** Programs can call remote procedures as if they were local, masking host location <a href="#user-content-ref-5">[5]</a>.
+**Real-World Analogy:** You can call someone using the same mobile number (logical identifier) regardless of which city they are in (physical location). The network locates their phone and routes your call.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -453,7 +453,7 @@ Hide the physical whereabouts of resources so clients interact via uniform names
 
 Distribute decision-making among many nodes to avoid single points of failure or bottlenecks.
 
-**Example:** Dynamo partitions data via consistent hashing and uses gossip-based membership, avoiding any central coordinator <a href="#user-content-ref-10">[10]</a>.
+**Illustrative Paper:** Dynamo partitions data via consistent hashing and uses gossip-based membership, avoiding any central coordinator <a href="#user-content-ref-10">[10]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -462,7 +462,7 @@ Distribute decision-making among many nodes to avoid single points of failure or
 
 Place functionality where the necessary context and resources exist to achieve correctness and efficiency, avoiding redundant work elsewhere.
 
-**Example:** The end-to-end argument shows that functions like reliability checks achieve correctness only at the endpoints <a href="#user-content-ref-44">[44]</a>.
+**Illustrative Paper:** The end-to-end argument shows that functions like reliability checks achieve correctness only at the endpoints <a href="#user-content-ref-44">[44]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -471,9 +471,9 @@ Place functionality where the necessary context and resources exist to achieve c
 
 Place related data and operations close together in time and space to preserve access patterns and minimize separation between computation and state.
 
-*Analogy: A chef keeps frequently used ingredients within arm’s reach instead of returning them to the pantry after each use (temporal locality). Ingredients often used together are placed next to one another (spatial locality).*
+**Illustrative Paper:** The working-set model formalises temporal locality to keep hot pages in memory <a href="#user-content-ref-13">[13]</a>.
 
-**Example:** The working-set model formalises temporal locality to keep hot pages in memory <a href="#user-content-ref-13">[13]</a>.
+**Real-World Analogy:** A chef keeps frequently used ingredients within arm’s reach instead of returning them to the pantry after each use (temporal locality). Ingredients often used together are placed next to one another (spatial locality).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -482,7 +482,7 @@ Place related data and operations close together in time and space to preserve a
 
 Design computations and dataflows to reduce the need for distributed coordination by identifying operations that can proceed independently while preserving application-level correctness.
 
-**Example:** CRDTs allow replicas to update independently and merge states deterministically, guaranteeing convergence without runtime coordination <a href="#user-content-ref-49">[49]</a>.
+**Illustrative Paper:** CRDTs allow replicas to update independently and merge states deterministically, guaranteeing convergence without runtime coordination <a href="#user-content-ref-49">[49]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -495,7 +495,7 @@ Design computations and dataflows to reduce the need for distributed coordinatio
 
 Apply algebraic/logic rewrite rules over a common IR that preserve semantic equivalence; defer final choice to later cost/constraint stages.
 
-**Example:** Starburst’s rule-based rewrite system applies relational equivalences (e.g., predicate pushdown) to generate logically equivalent queries <a href="#user-content-ref-41">[41]</a>.
+**Illustrative Paper:** Starburst’s rule-based rewrite system applies relational equivalences (e.g., predicate pushdown) to generate logically equivalent queries <a href="#user-content-ref-41">[41]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -504,7 +504,7 @@ Apply algebraic/logic rewrite rules over a common IR that preserve semantic equi
 
 When a system must choose among alternative designs, configurations, or execution strategies, use a cost model to guide the search toward low-cost solutions (energy, money, etc.) without needing to enumerate the full space.
 
-**Example:** The Selinger query optimizer selects the lowest-cost plan under a cost model <a href="#user-content-ref-46">[46]</a>.
+**Illustrative Paper:** The Selinger query optimizer selects the lowest-cost plan under a cost model <a href="#user-content-ref-46">[46]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -513,7 +513,7 @@ When a system must choose among alternative designs, configurations, or executio
 
 Encode decisions and hard or soft constraints and rely on a solver (ILP/SMT etc.) to find a feasible or optimal assignment.
 
-**Example:** Quincy formulates cluster scheduling as a min-cost flow with locality and fairness constraints and solves it to obtain an assignment <a href="#user-content-ref-23">[23]</a>.
+**Illustrative Paper:** Quincy formulates cluster scheduling as a min-cost flow with locality and fairness constraints and solves it to obtain an assignment <a href="#user-content-ref-23">[23]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -522,7 +522,7 @@ Encode decisions and hard or soft constraints and rely on a solver (ILP/SMT etc.
 
 Accept a declarative description of the desired end-state and automatically synthesise a concrete sequence of operations to reach it, shielding the user from implementation details.
 
-**Example:** The Cascades query optimizer turns an SQL query (the goal) into an executable plan via rule-based transformation and cost-guided search <a href="#user-content-ref-16">[16]</a>.
+**Illustrative Paper:** The Cascades query optimizer turns an SQL query (the goal) into an executable plan via rule-based transformation and cost-guided search <a href="#user-content-ref-16">[16]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -531,7 +531,7 @@ Accept a declarative description of the desired end-state and automatically synt
 
 When analytic cost models are not available, search the plan/configuration space by measuring candidates on the target system, iteratively choosing better ones (e.g., heuristic or Bayesian search), and caching the winner.
 
-**Example:** ATLAS empirically times candidate BLAS kernel configurations on the target CPU and fixes the best-performing parameters, without an analytic cost model <a href="#user-content-ref-49">[49]</a>.
+**Illustrative Paper:** ATLAS empirically times candidate BLAS kernel configurations on the target CPU and fixes the best-performing parameters, without an analytic cost model <a href="#user-content-ref-49">[49]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -540,7 +540,7 @@ When analytic cost models are not available, search the plan/configuration space
 
 Provide non-binding hints that systems may exploit to improve performance, without changing correctness or requiring enforcement.
 
-**Example:** Lampson advocates optional "hints" that help performance but must not affect correctness if ignored <a href="#user-content-ref-31">[31]</a>.
+**Illustrative Paper:** Lampson advocates optional "hints" that help performance but must not affect correctness if ignored <a href="#user-content-ref-31">[31]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -549,7 +549,7 @@ Provide non-binding hints that systems may exploit to improve performance, witho
 
 Preserve alternatives and postpone costly-to-revise choices when later information can improve the decision, balancing that benefit against delay and the cost of keeping options open.
 
-**Example:** Graefe and Ward retain alternative query plans and select among them at execution time, when parameter values unavailable during compilation are known <a href="#user-content-ref-56">[56]</a>.
+**Illustrative Paper:** Graefe and Ward retain alternative query plans and select among them at execution time, when parameter values unavailable during compilation are known <a href="#user-content-ref-56">[56]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -562,9 +562,9 @@ Preserve alternatives and postpone costly-to-revise choices when later informati
 
 Monitor runtime conditions and automatically adjust parameters or strategy.
 
-*Analogy: A car’s cruise control monitors its speed (feedback) and adjusts the throttle as the road slopes uphill or downhill (adaptive decision).*
+**Illustrative Paper:** Eddies continuously reorder query operators at runtime based on feedback, adapting without stopping execution <a href="#user-content-ref-1">[1]</a>.
 
-**Example:** Eddies continuously reorder query operators at runtime based on feedback, adapting without stopping execution <a href="#user-content-ref-1">[1]</a>.
+**Real-World Analogy:** A car’s cruise control monitors its speed (feedback) and adjusts the throttle as the road slopes uphill or downhill (adaptive decision).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -573,7 +573,7 @@ Monitor runtime conditions and automatically adjust parameters or strategy.
 
 Automatically adjust resource allocation in response to shifting demand and cost goals. Examples include predictive autoscaling and load shaping.
 
-**Example:** Chase et al. dynamically provision servers based on load and utility, exemplifying elastic resource management <a href="#user-content-ref-7">[7]</a>.
+**Illustrative Paper:** Chase et al. dynamically provision servers based on load and utility, exemplifying elastic resource management <a href="#user-content-ref-7">[7]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -582,7 +582,7 @@ Automatically adjust resource allocation in response to shifting demand and cost
 
 Continuously observe workload shape (skew, locality, access frequency, etc.), and adapt data layouts, algorithm choices, or resource allocations to match current patterns.
 
-**Example:** Database "cracking" incrementally reorganises column data based on query predicates, adapting the data layout continuously to the observed workload <a href="#user-content-ref-22">[22]</a>.
+**Illustrative Paper:** Database "cracking" incrementally reorganises column data based on query predicates, adapting the data layout continuously to the observed workload <a href="#user-content-ref-22">[22]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -591,7 +591,7 @@ Continuously observe workload shape (skew, locality, access frequency, etc.), an
 
 Let the system perform routine or reactive tasks without human intervention, often by learning from traces or user-provided examples.
 
-**Example:** AutoAdmin automatically recommends indexes/materialized views from workload traces <a href="#user-content-ref-8">[8]</a>. Programming-by-example systems automate tasks by generalizing from a few user-provided examples <a href="#user-content-ref-35">[35]</a>.
+**Illustrative Paper:** AutoAdmin automatically recommends indexes/materialized views from workload traces <a href="#user-content-ref-8">[8]</a>. Programming-by-example systems automate tasks by generalizing from a few user-provided examples <a href="#user-content-ref-35">[35]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -600,7 +600,7 @@ Let the system perform routine or reactive tasks without human intervention, oft
 
 Expose internal state of the system, like metrics, traces, plans, to make the system intentionally transparent; that transparency improves observability, debugging, introspection, and control.
 
-**Example:** Paxson’s end-to-end Internet packet dynamics analysis demonstrates how rich measurement and tracing enable informed debugging and tuning <a href="#user-content-ref-39">[39]</a>.
+**Illustrative Paper:** Paxson’s end-to-end Internet packet dynamics analysis demonstrates how rich measurement and tracing enable informed debugging and tuning <a href="#user-content-ref-39">[39]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -609,7 +609,7 @@ Expose internal state of the system, like metrics, traces, plans, to make the sy
 
 Allow internal changes with minimal downtime or rewriting while preserving external contracts and observable behaviour for existing clients.
 
-**Example:** Parnas presents how a modular design makes system easier to extend without disruptive rewrites <a href="#user-content-ref-38">[38]</a>.
+**Illustrative Paper:** Parnas presents how a modular design makes system easier to extend without disruptive rewrites <a href="#user-content-ref-38">[38]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -622,9 +622,9 @@ Allow internal changes with minimal downtime or rewriting while preserving exter
 
 Design the system to continue operating, perhaps in degraded form, despite component failures.
 
-*Analogy: A hospital’s backup generator takes over when the main power supply fails, keeping essential equipment running.*
+**Illustrative Paper:** Gray’s analysis of why computers stop shows that replication and automatic restart let services keep running through hardware and software faults <a href="#user-content-ref-17">[17]</a>.
 
-**Example:** Gray’s analysis of why computers stop shows that replication and automatic restart let services keep running through hardware and software faults <a href="#user-content-ref-17">[17]</a>.
+**Real-World Analogy:** A hospital’s backup generator takes over when the main power supply fails, keeping essential equipment running.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -633,7 +633,7 @@ Design the system to continue operating, perhaps in degraded form, despite compo
 
 Prevent unintended interference among components so local reasoning remains valid.
 
-**Example:** Two-phase row-level locking stops one transaction from reading or overwriting another’s uncommitted data, preserving isolation guarantees <a href="#user-content-ref-18">[18]</a>.
+**Illustrative Paper:** Two-phase row-level locking stops one transaction from reading or overwriting another’s uncommitted data, preserving isolation guarantees <a href="#user-content-ref-18">[18]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -642,7 +642,7 @@ Prevent unintended interference among components so local reasoning remains vali
 
 Group multiple operations so they appear indivisible, either all take effect or none do.
 
-**Example:** With Transactional Memory, memory operations inside a transaction speculatively execute, then commit atomically; if any conflict or fault occurs, the entire block aborts and leaves no partial state <a href="#user-content-ref-20">[20]</a>.
+**Illustrative Paper:** With Transactional Memory, memory operations inside a transaction speculatively execute, then commit atomically; if any conflict or fault occurs, the entire block aborts and leaves no partial state <a href="#user-content-ref-20">[20]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -651,7 +651,7 @@ Group multiple operations so they appear indivisible, either all take effect or 
 
 Deliberately relax strong consistency or ordering constraints, but only within documented bounds, to improve performance, availability, or concurrency.
 
-**Example:** Bayou lets mobile clients update replicas while disconnected, guaranteeing eventual convergence when replicas reconnect, trading strict consistency for offline availability <a href="#user-content-ref-40">[40]</a>.
+**Illustrative Paper:** Bayou lets mobile clients update replicas while disconnected, guaranteeing eventual convergence when replicas reconnect, trading strict consistency for offline availability <a href="#user-content-ref-40">[40]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -660,7 +660,7 @@ Deliberately relax strong consistency or ordering constraints, but only within d
 
 Allocate shared resources according to explicit service entitlements, ensuring eligible participants make progress under stated operating assumptions.
 
-**Example:** Demers, Keshav, and Shenker use fair queueing to distribute link bandwidth among competing flows and protect their service from excessively aggressive senders <a href="#user-content-ref-55">[55]</a>.
+**Illustrative Paper:** Demers, Keshav, and Shenker use fair queueing to distribute link bandwidth among competing flows and protect their service from excessively aggressive senders <a href="#user-content-ref-55">[55]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -669,9 +669,9 @@ Allocate shared resources according to explicit service entitlements, ensuring e
 
 Leave enough room between normal operation and a limit to absorb plausible variation during the time it takes to detect and respond to a change <a href="#user-content-ref-57">[57]</a>.
 
-*Analogy: A driver leaves extra distance behind the car ahead (safety margin) to allow time to react and brake if it stops suddenly.*
+**Illustrative Paper:** Random Early Detection (RED) signals congestion as the average queue grows, before the buffer fills. Keeping the average queue short leaves space for packets that arrive in bursts while senders adjust their rates <a href="#user-content-ref-14">[14]</a>.
 
-**Example:** Random Early Detection (RED) signals congestion as the average queue grows, before the buffer fills. Keeping the average queue short leaves space for packets that arrive in bursts while senders adjust their rates <a href="#user-content-ref-14">[14]</a>.
+**Real-World Analogy:** A driver leaves extra distance behind the car ahead (safety margin) to allow time to react and brake if it stops suddenly.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -684,7 +684,7 @@ Leave enough room between normal operation and a limit to absorb plausible varia
 
 Enforce strong boundaries so faults or hostile code cannot affect other components.
 
-**Example:** A correct virtual machine monitor presents each guest with a complete, isolated machine and intercepts privileged operations, preventing one guest from compromising others or the host <a href="#user-content-ref-42">[42]</a>.
+**Illustrative Paper:** A correct virtual machine monitor presents each guest with a complete, isolated machine and intercepts privileged operations, preventing one guest from compromising others or the host <a href="#user-content-ref-42">[42]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -693,7 +693,7 @@ Enforce strong boundaries so faults or hostile code cannot affect other componen
 
 Define permissions and log every access for accountability.
 
-**Example:** Lampson’s taxonomy of access-control lists, capabilities, and audit trails underpins modern security mechanisms <a href="#user-content-ref-30">[30]</a>.
+**Illustrative Paper:** Lampson’s taxonomy of access-control lists, capabilities, and audit trails underpins modern security mechanisms <a href="#user-content-ref-30">[30]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -702,9 +702,9 @@ Define permissions and log every access for accountability.
 
 Grant only minimal authority needed for a task, shrinking the blast radius.
 
-*Analogy: A hotel gives each guest a key card that opens their assigned room but not other guests’ rooms or staff offices.*
+**Illustrative Paper:** The post-mortem on the 1988 Internet Worm shows how excess privilege let the worm spread and spurred widespread adoption of least-privilege daemons <a href="#user-content-ref-37">[37]</a>.
 
-**Example:** The post-mortem on the 1988 Internet Worm shows how excess privilege let the worm spread and spurred widespread adoption of least-privilege daemons <a href="#user-content-ref-37">[37]</a>.
+**Real-World Analogy:** A hotel gives each guest a key card that opens their assigned room but not other guests’ rooms or staff offices.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -713,7 +713,7 @@ Grant only minimal authority needed for a task, shrinking the blast radius.
 
 Rely on agreement from multiple, independent participants rather than a single authority.
 
-**Example:** Paxos algorithm replicates state across a majority quorum so the service stays correct even if minority nodes crash or act maliciously <a href="#user-content-ref-28">[28]</a>.
+**Illustrative Paper:** Paxos algorithm replicates state across a majority quorum so the service stays correct even if minority nodes crash or act maliciously <a href="#user-content-ref-28">[28]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -722,7 +722,7 @@ Rely on agreement from multiple, independent participants rather than a single a
 
 Ship with restrictive, safe settings; let experts opt-in to riskier, faster modes.
 
-**Example:** With a "default no-access" policy, every protection mechanism should allow access only when explicitly granted <a href="#user-content-ref-45">[45]</a>.
+**Illustrative Paper:** With a "default no-access" policy, every protection mechanism should allow access only when explicitly granted <a href="#user-content-ref-45">[45]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -731,9 +731,9 @@ Ship with restrictive, safe settings; let experts opt-in to riskier, faster mode
 
 Structure code or data so entire classes of errors become impossible rather than merely detected.
 
-*Analogy: A window envelope displays the recipient’s address printed on the letter itself, making it impossible for the address on the envelope to differ from the one on the letter.*
+**Illustrative Paper:** Rust’s ownership and borrow checker prevent data races and dangling pointers at compile time <a href="#user-content-ref-36">[36]</a>.
 
-**Example:** Rust’s ownership and borrow checker prevent data races and dangling pointers at compile time <a href="#user-content-ref-36">[36]</a>.
+**Real-World Analogy:** A window envelope displays the recipient’s address printed on the letter itself, making it impossible for the address on the envelope to differ from the one on the letter.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -742,7 +742,7 @@ Structure code or data so entire classes of errors become impossible rather than
 
 Make an attacker's model of the system unreliable, so the same exploit cannot be planned or repeated with confidence.
 
-**Example:** Address obfuscation randomises the locations of code and data objects, making memory-error exploits less reliable <a href="#user-content-ref-4">[4]</a>.
+**Illustrative Paper:** Address obfuscation randomises the locations of code and data objects, making memory-error exploits less reliable <a href="#user-content-ref-4">[4]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -751,7 +751,7 @@ Make an attacker's model of the system unreliable, so the same exploit cannot be
 
 Design observable behaviour so it reveals less about sensitive state.
 
-**Example:** Oblivious RAM transforms memory accesses so that, apart from its length, the observed access pattern is independent of the program's secret input <a href="#user-content-ref-15">[15]</a>.
+**Illustrative Paper:** Oblivious RAM transforms memory accesses so that, apart from its length, the observed access pattern is independent of the program's secret input <a href="#user-content-ref-15">[15]</a>.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
