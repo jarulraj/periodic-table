@@ -203,6 +203,8 @@ Partition the system into cohesive units with minimal interfaces, so that each u
 
 **Compare:** **Mo** lets a mechanic replace one part independently. [Co](#user-content-principle-co "Composability") lets a designer combine compatible parts in different ways. [Ex](#user-content-principle-ex "Extensibility") lets an owner add an accessory through an existing port.
 
+**Compare:** A city can replace one section of a water main independently of the others (**Mo**). It can upgrade the network while maintaining service and leaving household plumbing unchanged ([Ev](#user-content-principle-ev "Evolvability")).
+
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
 <a id="principle-co"></a>
@@ -716,6 +718,8 @@ Allow internal changes with minimal downtime or rewriting while preserving exter
 **Illustrative Paper:** Parnas presents how a modular design makes system easier to extend without disruptive rewrites <a href="#user-content-ref-38">[38]</a>.
 
 **Real-World Analogy:** A city replaces aging water mains (internal changes) one street at a time, using temporary pipes to maintain service (minimal downtime). Residents continue using the same taps without modifying their household plumbing (preserving external contracts).
+
+**Compare:** The city can replace each section of a water main independently ([Mo](#user-content-principle-mo "Modularity")). Temporary pipes allow it to upgrade the network without interrupting service or requiring residents to change their plumbing (**Ev**).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
