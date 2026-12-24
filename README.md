@@ -265,7 +265,7 @@ Separate logical resources from their physical backing so that the backing can b
 
 **Illustrative Paper:** A virtual machine presents a machine interface to a guest while its monitor controls the physical resources. Popek and Goldberg formalize conditions for equivalent program behaviour, resource control, and efficient execution <a href="#user-content-ref-42">[42]</a>.
 
-**Real-World Analogy:** With valet parking, you are guaranteed a parking space (logical slot) without being assigned a particular parking spot (physical slot). The valet can move your car between spots without changing your claim ticket.
+**Real-World Analogy:** A hotel guarantees you a parking space throughout your stay (logical resource). When you drive out, the valet can assign your spot to another guest and park your car in a different spot when you return (reassignment of physical resources).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -303,7 +303,7 @@ Reuse computed results, fetched data, or derived state to avoid repeating comput
 
 **Illustrative Paper:** Sprite retains file data in client and server caches, avoiding repeated disk reads and network transfers <a href="#user-content-ref-51">[51]</a>. An index similarly reuses maintained search structure across lookups <a href="#user-content-ref-2">[2]</a>.
 
-**Real-World Analogy:** A librarian organizes books into aisles by subject (prior work). Readers reuse this organization each time they look for a book instead of sorting through the entire collection.
+**Real-World Analogy:** A librarian compiles a reading list on the American Civil War for a student. When another student asks for recommendations on the same topic, the librarian shares the existing list (prior work) instead of repeating the search.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -336,7 +336,7 @@ Detect the execution paths or data items that dominate run-time ("hot spots") an
 
 **Illustrative Paper:** Caching the target method for the receiver class on the first call, so that subsequent calls on that common receiver hit the fast path; uncommon classes fall back to the full method-lookup routine <a href="#user-content-ref-6">[6]</a>.
 
-**Real-World Analogy:** A highway toll plaza provides dedicated electronic toll lanes for frequent commuters (fast path), while conventional toll booths continue to serve drivers without electronic passes (general path).
+**Real-World Analogy:** At a toll plaza where most vehicles have electronic passes (common case), dedicated lanes let them pay without stopping (fast path). Staffed booths serve drivers without a pass or whose pass cannot be read (fallback).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -380,7 +380,7 @@ Proceed as if the common case will succeed, skipping coordination, and rely on a
 
 **Illustrative Paper:** Optimistic Concurrency Control runs transactions lock-free, then validates at commit and rolls back only when a conflict is detected <a href="#user-content-ref-26">[26]</a>.
 
-**Real-World Analogy:** Airlines sell more tickets than available seats, expecting some passengers not to show up. If too many passengers arrive, the airline offers compensation to volunteers willing to take a later flight (recovery).
+**Real-World Analogy:** A bank makes funds from a deposited check available before the check clears, assuming it will be honored (optimistic execution). If the check bounces, the bank reverses the credit (rollback).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -498,7 +498,7 @@ Place functionality where the necessary context and resources exist to achieve c
 
 **Illustrative Paper:** The end-to-end argument shows that functions like reliability checks achieve correctness only at the endpoints <a href="#user-content-ref-44">[44]</a>.
 
-**Real-World Analogy:** Paint manufacturers leave the final mixing to the store, where the customer specifies the desired shade (context) and the base paints and colorants are available (resources). This eliminates the need to stock thousands of premixed colors.
+**Real-World Analogy:** A paint store mixes paint on-site, where the customer’s color sample (context) and tinting equipment (resources) are available. Staff can check the match and adjust the shade without involving the factory.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -546,7 +546,7 @@ When a system must choose among alternative designs, configurations, or executio
 
 **Illustrative Paper:** The Selinger query optimizer selects the lowest-cost plan under a cost model <a href="#user-content-ref-46">[46]</a>.
 
-**Real-World Analogy:** With 20 tennis players and 60 soccer players, the coach starts with the tennis roster and checks each name against the searchable soccer roster, requiring only 20 lookups instead of 60.
+**Real-World Analogy:** A coach wants to identify students who play both tennis and soccer. Since looking up a name takes the same time in either roster, the coach checks the 20 tennis players against the soccer roster, making 20 lookups instead of 60.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -557,7 +557,7 @@ Encode decisions and hard or soft constraints and rely on a solver (ILP/SMT etc.
 
 **Illustrative Paper:** Quincy formulates cluster scheduling as a min-cost flow with locality and fairness constraints and solves it to obtain an assignment <a href="#user-content-ref-23">[23]</a>.
 
-**Real-World Analogy:** Using the same two rosters, the school schedules soccer and tennis practices so that students who play both sports have no scheduling conflicts, subject to field and court availability (constraints).
+**Real-World Analogy:** Using the two team rosters, the school searches for a combination of soccer and tennis practice times that fits the available field and court hours and avoids scheduling conflicts for students who play both sports (constraints).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -638,7 +638,7 @@ Continuously observe workload shape (skew, locality, access frequency, etc.), an
 
 **Illustrative Paper:** Database "cracking" incrementally reorganises column data based on query predicates, adapting the data layout continuously to the observed workload <a href="#user-content-ref-22">[22]</a>.
 
-**Real-World Analogy:** Ahead of the holiday season, airports use historical passenger volumes and upcoming flight schedules (workload patterns) to determine how many security officers to schedule for each shift.
+**Real-World Analogy:** An airline tracks which connections passengers make most frequently (workload patterns). It [assigns nearby gates](https://www.sciencedirect.com/science/article/pii/S0965856498000056) to the corresponding flights to reduce walking distances.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -719,7 +719,7 @@ Deliberately relax strong consistency or ordering constraints, but only within d
 
 **Illustrative Paper:** Bayou lets mobile clients update replicas while disconnected, guaranteeing eventual convergence when replicas reconnect, trading strict consistency for offline availability <a href="#user-content-ref-40">[40]</a>.
 
-**Real-World Analogy:** A traffic website refreshes its copy of the full-resolution camera image every 30 seconds (bounded staleness) to reduce requests to the camera. Drivers see all the details, but traffic conditions may have changed since the last refresh.
+**Real-World Analogy:** A traffic camera continuously captures new images, but the website refreshes its stored copy only every 30 seconds to reduce requests to the camera. Drivers see a full-resolution image that may be up to 30 seconds old (bounded staleness).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -730,7 +730,7 @@ Allocate shared resources according to explicit service entitlements, ensuring e
 
 **Illustrative Paper:** Demers, Keshav, and Shenker use fair queueing to distribute link bandwidth among competing flows and protect their service from excessively aggressive senders <a href="#user-content-ref-55">[55]</a>.
 
-**Real-World Analogy:** A public tennis court limits each group to one hour of play when others are waiting (service entitlement), ensuring that no single group monopolizes the court.
+**Real-World Analogy:** A tennis club assigns courts to groups in the order they joined the waiting list. Each group gets one hour of play (service entitlement) and must rejoin the end of the list for another turn.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
