@@ -201,7 +201,7 @@ Partition the system into cohesive units with minimal interfaces, so that each u
 
 **Real-World Analogy:** A mechanic can replace a taxi’s battery (module) without modifying the rest of its electrical system, provided the new battery has compatible terminals and voltage (interface).
 
-**Compare:** **Mo** lets a mechanic replace one part independently. [Co](#user-content-principle-co "Composability") lets a designer combine compatible parts in different ways. [Ex](#user-content-principle-ex "Extensibility") lets an owner add an accessory through an existing port.
+**Compare:** A mechanic can replace the battery without modifying the rest of the car (**Mo**). Designers can combine compatible parts in different models ([Co](#user-content-principle-co "Composability")) and provide a port for new accessories ([Ex](#user-content-principle-ex "Extensibility")).
 
 **Compare:** A city can replace one section of a water main independently of the others (**Mo**). It can upgrade the network while maintaining service and leaving household plumbing unchanged ([Ev](#user-content-principle-ev "Evolvability")).
 
@@ -216,7 +216,7 @@ Design components that can be safely and flexibly recombined; rely on explicit c
 
 **Real-World Analogy:** LEGO bricks (components) share a standard connector (interface), allowing you to combine the same bricks in different ways to build a house, a bridge, or a car.
 
-**Compare:** [Mo](#user-content-principle-mo "Modularity") lets you replace one brick. **Co** lets you rearrange the same bricks into different models. [Ex](#user-content-principle-ex "Extensibility") lets you add a motor through a standard connector.
+**Compare:** A builder can replace a single brick ([Mo](#user-content-principle-mo "Modularity")), assemble the same bricks into different models (**Co**), or add a motor through a standard connector ([Ex](#user-content-principle-ex "Extensibility")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -242,7 +242,7 @@ Separate what should be done (policy) from how it is carried out (mechanism) by 
 
 **Real-World Analogy:** A taxi’s navigation system can choose the fastest route, the shortest route, or a toll-free route (policies) using the same routing engine (mechanism).
 
-**Compare:** The passenger names a destination ([Al](#user-content-principle-al "Abstraction Lifting")) and may suggest a shortcut ([Ah](#user-content-principle-ah "Advisory Hinting")). **Pm** lets the driver choose the fastest or shortest route using the same routing engine.
+**Compare:** The passenger specifies a destination ([Al](#user-content-principle-al "Abstraction Lifting")) and may suggest a shortcut ([Ah](#user-content-principle-ah "Advisory Hinting")). The driver can switch from minimizing travel time to minimizing distance without changing the routing engine (**Pm**).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -277,7 +277,7 @@ Separate logical resources from their physical backing so that the backing can b
 
 **Real-World Analogy:** A hotel guarantees you a parking space throughout your stay (logical resource). When you drive out, the valet can assign your spot to another guest and park your car in a different spot when you return (reassignment of physical resources).
 
-**Compare:** **Rv** lets the valet reassign your parking spot. [Lt](#user-content-principle-lt "Location Transparency") lets you retrieve your car without knowing which spot it occupies.
+**Compare:** The valet can reassign a guest’s parking spot (**Rv**). The guest can retrieve the car without knowing where it is parked ([Lt](#user-content-principle-lt "Location Transparency")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -317,7 +317,7 @@ Reuse computed results, fetched data, or derived state to avoid repeating comput
 
 **Real-World Analogy:** A librarian compiles a reading list on the American Civil War for a student. When another student asks for recommendations on the same topic, the librarian shares the existing list (prior work) instead of repeating the search.
 
-**Compare:** **Rw** reuses the results of an earlier search. [Wv](#user-content-principle-wv "Result-Preserving Work Avoidance") skips irrelevant aisles during a new search. [Oa](#user-content-principle-oa "Overhead Amortization") spreads the cost of one trip across several returns.
+**Compare:** The librarian reuses a reading list from an earlier search (**Rw**). A reader can skip irrelevant aisles during a new search ([Wv](#user-content-principle-wv "Result-Preserving Work Avoidance")) or return several books in one trip ([Oa](#user-content-principle-oa "Overhead Amortization")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -330,7 +330,7 @@ Skip computation that would not alter externally observable results. Examples in
 
 **Real-World Analogy:** In a library organized by subject, a reader looking for a physics textbook can safely skip the history and literature aisles (avoided work).
 
-**Compare:** With **Wv**, the reader skips irrelevant aisles. With [Rw](#user-content-principle-rw "Reuse of Prior Work"), the librarian shares an existing reading list. With [Oa](#user-content-principle-oa "Overhead Amortization"), the reader returns several books in one trip.
+**Compare:** Skipping irrelevant aisles saves work even on a first search (**Wv**). Reusing a reading list saves work on subsequent searches ([Rw](#user-content-principle-rw "Reuse of Prior Work")), while returning books together saves trips ([Oa](#user-content-principle-oa "Overhead Amortization")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -343,7 +343,7 @@ Organize multiple useful operations to share setup, invocation, or coordination 
 
 **Real-World Analogy:** A reader returns five books in a single trip to the library, spreading the travel time (fixed overhead) across all five returns.
 
-**Compare:** **Oa** shares the cost of a trip across several returns. [Rw](#user-content-principle-rw "Reuse of Prior Work") reuses a reading list. [Wv](#user-content-principle-wv "Result-Preserving Work Avoidance") skips aisles that cannot contain the book.
+**Compare:** Returning five books in one trip reduces the travel time per book (**Oa**). A reader can also reuse a reading list ([Rw](#user-content-principle-rw "Reuse of Prior Work")) or skip irrelevant aisles ([Wv](#user-content-principle-wv "Result-Preserving Work Avoidance")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -426,7 +426,7 @@ Wrap low-level operations behind a higher-level interface or domain-specific lan
 
 **Real-World Analogy:** When you take a taxi, you specify your destination (what you want to accomplish) and leave the choice of route and individual turns (how to accomplish it) to the driver.
 
-**Compare:** **Al** lets you specify the destination. [Ah](#user-content-principle-ah "Advisory Hinting") lets you suggest a shortcut. [Pm](#user-content-principle-pm "Policy/Mechanism Separation") lets the driver change how the route is chosen without changing the routing engine.
+**Compare:** The passenger specifies a destination without prescribing a route (**Al**) and may suggest a shortcut ([Ah](#user-content-principle-ah "Advisory Hinting")). The driver can change the routing policy without replacing the routing engine ([Pm](#user-content-principle-pm "Policy/Mechanism Separation")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -483,7 +483,7 @@ Allow a specified reduction in output accuracy, fidelity, or completeness to red
 
 **Real-World Analogy:** A traffic website displays the latest camera image at a lower resolution (reduced fidelity) to save bandwidth. Drivers see current traffic conditions but lose fine details.
 
-**Compare:** **Qr** lets the website show a *less detailed* image of current traffic. [Cr](#user-content-principle-cr "Consistency Relaxation") lets it show an *older* image at full resolution.
+**Compare:** The website can reduce the *detail* of the latest image (**Qr**) or limit how often it refreshes a full-resolution image ([Cr](#user-content-principle-cr "Consistency Relaxation")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -500,7 +500,7 @@ Hide the physical whereabouts of resources so clients interact via uniform names
 
 **Real-World Analogy:** You can call someone using the same mobile number (logical identifier) regardless of which city they are in (physical location). The network locates their phone and routes your call.
 
-**Compare:** With valet parking, you can retrieve your car without knowing its location (**Lt**). The hotel can also reassign your spot while you are away ([Rv](#user-content-principle-rv "Resource Virtualization")).
+**Compare:** A guest can retrieve a car without knowing where the valet parked it (**Lt**), even if the spot never changes. The hotel can also reassign the spot while the guest is away ([Rv](#user-content-principle-rv "Resource Virtualization")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -537,7 +537,7 @@ Place related data and operations close together in time and space to preserve a
 
 **Real-World Analogy:** A chef keeps frequently used ingredients within arm’s reach instead of returning them to the pantry after each use (temporal locality). Ingredients often used together are placed next to one another (spatial locality).
 
-**Compare:** Keeping frequently used ingredients within reach illustrates **Lo**. Using past orders to decide which ingredients to keep there illustrates [Wa](#user-content-principle-wa "Workload-Aware Optimisation").
+**Compare:** A chef keeps frequently used ingredients within reach (**Lo**) and uses past orders to decide which ingredients to keep there ([Wa](#user-content-principle-wa "Workload-Aware Optimisation")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -550,7 +550,7 @@ Design computations and dataflows to reduce the need for distributed coordinatio
 
 **Real-World Analogy:** A concert organizer assigns each ticket vendor a separate block of seats. Vendors can sell tickets independently without checking with one another or risking double bookings.
 
-**Compare:** **Cz** lets vendors sell separate blocks independently. [Is](#user-content-principle-is "Isolation for Correctness") protects your seats during checkout. [At](#user-content-principle-at "Atomic Execution") ensures you get the entire booking or none of it.
+**Compare:** Vendors with separate blocks of seats can sell tickets independently (**Cz**). Within a block, a vendor can reserve seats during checkout ([Is](#user-content-principle-is "Isolation for Correctness")) and confirm all the requested seats or none ([At](#user-content-principle-at "Atomic Execution")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -567,7 +567,7 @@ Apply algebraic/logic rewrite rules over a common IR that preserve semantic equi
 
 **Real-World Analogy:** To identify students who play both soccer and tennis, a coach can start with either team’s roster and check each name against the other. Both approaches yield the same set of students.
 
-**Compare:** **Ep** explains why either lookup order finds the same students. [Cm](#user-content-principle-cm "Cost-based Planning") helps choose the cheaper order. [Cp](#user-content-principle-cp "Constraint-based Planning") helps find practice times that meet the school’s constraints.
+**Compare:** Either lookup order identifies the same students (**Ep**), but starting with the shorter roster requires fewer lookups ([Cm](#user-content-principle-cm "Cost-based Planning")). The school uses the list of students on both teams to avoid scheduling conflicts ([Cp](#user-content-principle-cp "Constraint-based Planning")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -580,7 +580,7 @@ When a system must choose among alternative designs, configurations, or executio
 
 **Real-World Analogy:** A coach wants to identify students who play both tennis and soccer. Since looking up a name takes the same time in either roster, the coach checks the 20 tennis players against the soccer roster, making 20 lookups instead of 60.
 
-**Compare:** [Ep](#user-content-principle-ep "Equivalence-based Planning") explains why either order works. **Cm** explains why the coach starts with the shorter roster. [Cp](#user-content-principle-cp "Constraint-based Planning") rules out conflicting practice times.
+**Compare:** Either lookup order finds the same students ([Ep](#user-content-principle-ep "Equivalence-based Planning")). Starting with the shorter roster reduces the number of lookups from 60 to 20 (**Cm**). The school uses the result to avoid conflicting practice times ([Cp](#user-content-principle-cp "Constraint-based Planning")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -593,7 +593,7 @@ Encode decisions and hard or soft constraints and rely on a solver (ILP/SMT etc.
 
 **Real-World Analogy:** Using the two team rosters, the school searches for a combination of soccer and tennis practice times that fits the available field and court hours and avoids scheduling conflicts for students who play both sports (constraints).
 
-**Compare:** **Cp** finds a feasible practice schedule. When comparing rosters, [Ep](#user-content-principle-ep "Equivalence-based Planning") identifies equivalent lookup orders and [Cm](#user-content-principle-cm "Cost-based Planning") selects the cheaper one.
+**Compare:** The school rules out practice times that conflict for students on both teams (**Cp**). To identify these students, the coach can start with either roster ([Ep](#user-content-principle-ep "Equivalence-based Planning")) and minimize lookups by choosing the shorter one ([Cm](#user-content-principle-cm "Cost-based Planning")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -641,7 +641,7 @@ Preserve alternatives and postpone costly-to-revise choices when later informati
 
 **Real-World Analogy:** At airport security, passengers wait in a single queue and are assigned a screening lane only when they reach the front. Deferring this decision allows them to use the first available lane instead of guessing which lane will move fastest.
 
-**Compare:** A paint store can wait until a customer places an order to choose the shade (**Df**). It mixes the paint at the store so the customer can check the match ([Fp](#user-content-principle-fp "Function Placement")).
+**Compare:** The store waits for the customer’s order before committing to a shade (**Df**). Mixing the paint on site allows the customer to check the match ([Fp](#user-content-principle-fp "Function Placement")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -747,7 +747,7 @@ Prevent unintended interference among components so local reasoning remains vali
 
 **Real-World Analogy:** A concert ticketing service temporarily reserves your selected seats while you complete payment (isolation). Other customers can purchase different seats but cannot book yours, preventing double bookings.
 
-**Compare:** **Is** protects your seats from competing buyers. [At](#user-content-principle-at "Atomic Execution") ensures your booking succeeds or fails as a whole. [Cz](#user-content-principle-cz "Coordination Avoidance") lets vendors sell separate blocks independently.
+**Compare:** A temporary hold prevents another buyer from booking the same seats (**Is**). The vendor confirms the entire order or none of it ([At](#user-content-principle-at "Atomic Execution")) and can sell from its own block without consulting other vendors ([Cz](#user-content-principle-cz "Coordination Avoidance")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -760,7 +760,7 @@ Group multiple operations so they appear indivisible, either all take effect or 
 
 **Real-World Analogy:** You place a single order for four concert tickets. The ticketing service either books all four seats and charges you accordingly or releases all four seats and charges you nothing (all-or-nothing execution).
 
-**Compare:** **At** makes the booking all or nothing. [Is](#user-content-principle-is "Isolation for Correctness") keeps other buyers from taking your seats. [Cz](#user-content-principle-cz "Coordination Avoidance") lets vendors sell separate blocks without consulting one another.
+**Compare:** A temporary hold during checkout ([Is](#user-content-principle-is "Isolation for Correctness")) prevents another buyer from booking the same seats. The vendor confirms all four tickets or none (**At**). Vendors with separate blocks can sell tickets independently ([Cz](#user-content-principle-cz "Coordination Avoidance")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -773,7 +773,7 @@ Deliberately relax strong consistency or ordering constraints, but only within d
 
 **Real-World Analogy:** A traffic camera continuously captures new images, but the website refreshes its stored copy only every 30 seconds to reduce requests to the camera. Drivers see a full-resolution image that may be up to 30 seconds old (bounded staleness).
 
-**Compare:** **Cr** lets the website serve an *older* image. [Qr](#user-content-principle-qr "Quality Relaxation") lets it serve the latest image with *less detail*.
+**Compare:** The website can serve an older image at full resolution (**Cr**) or the latest image at lower resolution ([Qr](#user-content-principle-qr "Quality Relaxation")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -812,7 +812,7 @@ Enforce strong boundaries so faults or hostile code cannot affect other componen
 
 **Real-World Analogy:** A bank provides each customer with a separately locked safe deposit box. Even if someone breaks into one box, the contents of the other boxes remain protected.
 
-**Compare:** **Sy** limits the damage if one lock fails. [Ac](#user-content-principle-ac "Access Control and Auditing") checks and records who opens a box. [Lp](#user-content-principle-lp "Least Privilege") limits which boxes each person can open.
+**Compare:** Separate locks protect the other boxes if one lock fails (**Sy**). The bank limits each customer’s access to their own box ([Lp](#user-content-principle-lp "Least Privilege")). It checks each visitor’s authorization and records the visit ([Ac](#user-content-principle-ac "Access Control and Auditing")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -825,7 +825,7 @@ Define permissions and log every access for accountability.
 
 **Real-World Analogy:** A bank checks that you’re authorized to open a particular safe deposit box (access control) and records your name, the box number, and the time of each visit (auditing).
 
-**Compare:** **Ac** checks who may open a box and records each visit. [Lp](#user-content-principle-lp "Least Privilege") limits each customer’s access to the boxes they need. [Sy](#user-content-principle-sy "Security via Isolation") protects the other boxes if one lock fails.
+**Compare:** The bank verifies each visitor’s authorization and records the visit (**Ac**). A customer’s key opens only the assigned box ([Lp](#user-content-principle-lp "Least Privilege")). If one lock fails, the other boxes remain secure ([Sy](#user-content-principle-sy "Security via Isolation")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -838,7 +838,7 @@ Grant only minimal authority needed for a task, shrinking the blast radius.
 
 **Real-World Analogy:** A hotel gives each guest a key card that opens their assigned room but not other guests’ rooms or staff offices.
 
-**Compare:** **Lp** limits which doors your key can open. [Ac](#user-content-principle-ac "Access Control and Auditing") checks the key and logs each entry. With [Sy](#user-content-principle-sy "Security via Isolation"), breaking one lock leaves the other rooms secure.
+**Compare:** A guest’s key opens only the assigned room (**Lp**). The lock can check the key and record each entry ([Ac](#user-content-principle-ac "Access Control and Auditing")). Breaking one lock does not give access to other rooms ([Sy](#user-content-principle-sy "Security via Isolation")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
