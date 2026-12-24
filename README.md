@@ -535,7 +535,7 @@ Place related data and operations close together in time and space to preserve a
 
 **Real-World Analogy:** A chef keeps frequently used ingredients within arm’s reach instead of returning them to the pantry after each use (temporal locality). Ingredients often used together are placed next to one another (spatial locality).
 
-**Compare:** **Lo** puts frequently used ingredients within reach. [Wa](#user-content-principle-wa "Workload-Aware Optimisation") uses past orders to decide which ingredients to keep there.
+**Compare:** Keeping frequently used ingredients within reach illustrates **Lo**. Using past orders to decide which ingredients to keep there illustrates [Wa](#user-content-principle-wa "Workload-Aware Optimisation").
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -656,7 +656,7 @@ Monitor runtime conditions and automatically adjust parameters or strategy.
 
 **Real-World Analogy:** As queues grow, airport staff redirect passengers from slower screening lanes to faster ones, adjusting how passengers are routed without opening additional lanes.
 
-**Compare:** **Ad** changes how staff route passengers among open lanes. [Ec](#user-content-principle-ec "Elasticity") changes how many lanes are open. [Wa](#user-content-principle-wa "Workload-Aware Optimisation") uses past travel patterns to plan gate assignments.
+**Compare:** As queues grow, staff can redirect passengers among the open lanes (**Ad**) or open additional lanes ([Ec](#user-content-principle-ec "Elasticity")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -669,7 +669,7 @@ Automatically adjust resource allocation in response to shifting demand and cost
 
 **Real-World Analogy:** Airports open additional screening lanes as passenger queues grow and close them as demand subsides, adjusting the capacity allocated to screening.
 
-**Compare:** **Ec** changes how many lanes are open. [Ad](#user-content-principle-ad "Adaptive Processing") adjusts routing among those lanes. [Wa](#user-content-principle-wa "Workload-Aware Optimisation") uses patterns in passenger connections to assign gates.
+**Compare:** Staff adjust screening capacity by opening or closing lanes (**Ec**). They can also respond to uneven queues by redirecting passengers among existing lanes ([Ad](#user-content-principle-ad "Adaptive Processing")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -680,9 +680,9 @@ Continuously observe workload shape (skew, locality, access frequency, etc.), an
 
 **Illustrative Paper:** Database "cracking" incrementally reorganises column data based on query predicates, adapting the data layout continuously to the observed workload <a href="#user-content-ref-22">[22]</a>.
 
-**Real-World Analogy:** An airline tracks which connections passengers make most frequently (workload patterns). It [assigns nearby gates](https://www.sciencedirect.com/science/article/pii/S0965856498000056) to the corresponding flights to reduce walking distances.
+**Real-World Analogy:** An airline tracks which connections passengers make most frequently (workload patterns). It assigns nearby gates to the corresponding flights to reduce walking distances.
 
-**Compare:** **Wa** identifies frequent connections from booking patterns; [Lo](#user-content-principle-lo "Locality of Reference") puts those gates close together. At security, [Ad](#user-content-principle-ad "Adaptive Processing") adjusts passenger routing and [Ec](#user-content-principle-ec "Elasticity") adjusts the number of open lanes.
+**Compare:** The airline uses booking patterns to decide which flights to group together (**Wa**). Assigning those flights to nearby gates shortens the walk between them ([Lo](#user-content-principle-lo "Locality of Reference")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
