@@ -201,9 +201,7 @@ Partition the system into cohesive units with minimal interfaces, so that each u
 
 **Real-World Analogy:** A mechanic can replace a taxi’s battery (module) without modifying the rest of its electrical system, provided the new battery has compatible terminals and voltage (interface).
 
-**Compare:** A mechanic can replace the battery without modifying the rest of the car (**Mo**). Designers can combine compatible parts in different models ([Co](#user-content-principle-co "Composability")) and provide a port for new accessories ([Ex](#user-content-principle-ex "Extensibility")).
-
-**Compare:** A city can replace one section of a water main independently of the others (**Mo**). It can upgrade the network while maintaining service and leaving household plumbing unchanged ([Ev](#user-content-principle-ev "Evolvability")).
+**Compare:** Designers can make parts independently replaceable (**Mo**), combine them across models ([Co](#user-content-principle-co "Composability")), provide ports for new accessories ([Ex](#user-content-principle-ex "Extensibility")), and preserve compatibility across upgrades ([Ev](#user-content-principle-ev "Evolvability")).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
