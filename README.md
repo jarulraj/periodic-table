@@ -305,7 +305,7 @@ Restrict the operations a system supports so its implementation can rely on prop
 <a id="principle-sc"></a>
 <img src="assets/symbols/sc.svg" width="36" height="22" alt="Sc" align="absmiddle"> **Scalability**
 
-Design the system to handle growth in data, traffic, or nodes with near-linear cost or latency.
+Design the system to handle growth in data volume or request rate with at most a proportional increase in resources while meeting its service-level objectives.
 
 **Illustrative Paper:** MapReduce divides input into independent map tasks. Adding workers lets more tasks run at once <a href="#user-content-ref-12">[12]</a>.
 
@@ -402,7 +402,7 @@ Shape algorithms and data structures to the latency, bandwidth, parallelism, and
 <a id="principle-op"></a>
 <img src="assets/symbols/op.svg" width="36" height="22" alt="Op" align="absmiddle"> **Optimistic Design**
 
-Proceed as if the common case will succeed, skipping coordination, and rely on a (possibly expensive) recovery path only when that assumption proves wrong.
+Proceed as if the common case will succeed, deferring coordination or validation, and rely on a (possibly expensive) recovery path only when that assumption proves wrong.
 
 **Illustrative Paper:** Transactions make tentative changes privately. A conflict check before commit determines whether to publish the changes or restart <a href="#user-content-ref-26">[26]</a>.
 
@@ -649,7 +649,7 @@ Accept a declarative description of the desired end-state and automatically synt
 <a id="principle-bb"></a>
 <img src="assets/symbols/bb.svg" width="36" height="22" alt="Bb" align="absmiddle"> **Black-Box Tuning**
 
-When analytic cost models are not available, search the plan/configuration space by measuring candidates on the target system, iteratively choosing better ones (e.g., heuristic or Bayesian search), and caching the winner.
+When analytic cost models are unavailable or unreliable, measure candidate plans or configurations on the target system. Use the measurements to guide further trials (e.g., via heuristic or Bayesian search) and cache the best candidate found.
 
 **Illustrative Paper:** ATLAS times matrix multiplication using different block sizes on the target computer and chooses the fastest one it tests <a href="#user-content-ref-49">[49]</a>.
 
@@ -874,7 +874,7 @@ Enforce strong boundaries so faults or hostile code cannot affect other componen
 <a id="principle-ac"></a>
 <img src="assets/symbols/ac.svg" width="36" height="22" alt="Ac" align="absmiddle"> **Access Control and Auditing**
 
-Define permissions and log every access for accountability.
+Define and enforce access permissions, and log each access attempt and its outcome for accountability.
 
 **Illustrative Paper:** Akenti checks each access request against policy rules. It logs each step so administrators can review how it reached its decision <a href="#user-content-ref-30">[30]</a>.
 
@@ -900,7 +900,7 @@ Grant only minimal authority needed for a task, shrinking the blast radius.
 <a id="principle-tq"></a>
 <img src="assets/symbols/tq.svg" width="36" height="22" alt="Tq" align="absmiddle"> **Trust via Quorum**
 
-Rely on agreement from multiple, independent participants rather than a single authority.
+Distribute trust among independent participants so that none can decide alone. Specify which subsets constitute a quorum under the assumed failure model, and accept a decision only when a quorum agrees.
 
 **Illustrative Paper:** With five Paxos voters, a proposal is chosen when three accept it. Any two majorities share a voter <a href="#user-content-ref-27">[27]</a>. Voters may crash but must follow the protocol <a href="#user-content-ref-28">[28]</a>.
 
@@ -911,7 +911,7 @@ Rely on agreement from multiple, independent participants rather than a single a
 <a id="principle-cf"></a>
 <img src="assets/symbols/cf.svg" width="36" height="22" alt="Cf" align="absmiddle"> **Conservative Defaults**
 
-Ship with restrictive, safe settings; let experts opt-in to riskier, faster modes.
+Use safe, restrictive defaults and require explicit opt-in to relax these safeguards.
 
 **Illustrative Paper:** With a "default no-access" policy, every protection mechanism should allow access only when explicitly granted <a href="#user-content-ref-45">[45]</a>.
 
