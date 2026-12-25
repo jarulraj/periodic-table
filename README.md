@@ -194,7 +194,7 @@ Choose the simplest system design that meets current needs; resist complexity, s
 
 **Illustrative Paper:** Avoid premature architectural optimisation of the system <a href="#user-content-ref-25">[25]</a>.
 
-**Real-World Analogy:** A small café that serves one customer at a time hands each drink directly to the customer, eliminating the need for an order-tracking system.
+**Real-World Analogy:** A café serves one customer at a time, so it can skip order numbers.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -205,7 +205,7 @@ Partition the system into cohesive units with minimal interfaces, so that each u
 
 **Illustrative Paper:** The OSI model decomposes communication into standardised layers with well-defined boundaries that permit independent development and substitution <a href="#user-content-ref-50">[50]</a>.
 
-**Real-World Analogy:** A mechanic can replace a taxi’s battery (module) without modifying the rest of its electrical system, provided the new battery has compatible terminals and voltage (interface).
+**Real-World Analogy:** A mechanic can swap a taxi’s battery (module) without rewiring the car if the terminals and voltage match (interface).
 
 **Compare:** Designers can make parts independently replaceable (**Mo**), combine them across models ([Co](#user-content-principle-co "Composability")), provide ports for new accessories ([Ex](#user-content-principle-ex "Extensibility")), and preserve compatibility across upgrades ([Ev](#user-content-principle-ev "Evolvability")).
 
@@ -218,7 +218,7 @@ Design components that can be safely and flexibly recombined; rely on explicit c
 
 **Illustrative Paper:** Unix programs (e.g., grep, sort, uniq) read from stdin and write to stdout, letting the user compose complex text processing pipelines <a href="#user-content-ref-43">[43]</a>.
 
-**Real-World Analogy:** LEGO bricks (components) share a standard connector (interface), allowing you to combine the same bricks in different ways to build a house, a bridge, or a car.
+**Real-World Analogy:** LEGO bricks (components) share a standard connector (interface), so you can rebuild a house as a bridge using the same pieces.
 
 **Compare:** A builder can replace a single brick ([Mo](#user-content-principle-mo "Modularity")), assemble the same bricks into different models (**Co**), or add a motor through a standard connector ([Ex](#user-content-principle-ex "Extensibility")).
 
@@ -231,7 +231,7 @@ Design systems to allow safe user-defined extensions, such as plug-ins, without 
 
 **Illustrative Paper:** Unix also illustrates extensibility: new programs can be added by the user without kernel changes <a href="#user-content-ref-43">[43]</a>.
 
-**Real-World Analogy:** A kitchen stand mixer has an attachment port (extension point) that lets you add a pasta roller or meat grinder without modifying the mixer itself.
+**Real-World Analogy:** A stand mixer’s built-in port (extension point) lets you add a pasta roller without modifying the mixer.
 
 **Compare:** A mixer can have a replaceable motor ([Mo](#user-content-principle-mo "Modularity")), accept different combinations of bowls and beaters ([Co](#user-content-principle-co "Composability")), and gain a new function through a pasta attachment (**Ex**).
 
@@ -257,7 +257,7 @@ Design a single core with explicit variation points like types, knobs, or plug-i
 
 **Illustrative Paper:** The C++ Standard Template Library is a collection of containers, iterators, and algorithms parameterized by templates <a href="#user-content-ref-47">[47]</a>. Postgres allows users to add types and operators to the core database system <a href="#user-content-ref-48">[48]</a>.
 
-**Real-World Analogy:** An adjustable wrench uses a single movable jaw (configurable parameter) to fit nuts and bolts of different sizes, replacing an entire set of fixed-size wrenches.
+**Real-World Analogy:** Adjusting a wrench’s jaw opening (configurable parameter) lets one tool fit many sizes of nuts and bolts.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -268,7 +268,7 @@ Introduce controlled randomness to gain efficiency, scalability, or simplicity w
 
 **Illustrative Paper:** Routers treat queue length as a probability signal: as the queue grows, they drop incoming packets with increasing probability, proactively signalling congestion <a href="#user-content-ref-14">[14]</a>.
 
-**Real-World Analogy:** A factory tests 50 randomly selected light bulbs from a batch of 1,000 instead of testing every bulb. If 10% are defective, the probability of missing all defective bulbs is below 0.5% (quantified risk).
+**Real-World Analogy:** A factory tests 50 bulbs chosen at random from 1,000. If 100 are faulty, the chance of missing them all is under 1 in 200 (quantified risk).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -279,7 +279,7 @@ Separate logical resources from their physical backing so that the backing can b
 
 **Illustrative Paper:** A virtual machine presents a machine interface to a guest while its monitor controls the physical resources. Popek and Goldberg formalize conditions for equivalent program behaviour, resource control, and efficient execution <a href="#user-content-ref-42">[42]</a>.
 
-**Real-World Analogy:** A hotel guarantees you a parking space throughout your stay (logical resource). When you drive out, the valet can assign your spot to another guest and park your car in a different spot when you return (reassignment of physical resources).
+**Real-World Analogy:** Your hotel guarantees you a parking space (logical resource). The valet can use a different spot each time you return (reassignment of physical resources).
 
 **Compare:** The valet can reassign a guest’s parking spot (**Rv**). The guest can retrieve the car without knowing where it is parked ([Lt](#user-content-principle-lt "Location Transparency")).
 
@@ -292,7 +292,7 @@ Restrict the operations a system supports so its implementation can rely on prop
 
 **Illustrative Paper:** MapReduce constrains how tasks exchange data. Mappers emit key-value pairs, and the runtime groups values by key for reducers. Because the application follows this data flow, the runtime can partition and schedule the work across machines <a href="#user-content-ref-12">[12]</a>.
 
-**Real-World Analogy:** A business card printing service lets customers edit the text but not move or resize the fields (restricted operations). This allows the printer to use the same layout for every order.
+**Real-World Analogy:** A print shop lets customers edit only the text on a business card (restricted operations), so one layout works for every order.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -319,7 +319,7 @@ Reuse computed results, fetched data, or derived state to avoid repeating comput
 
 **Illustrative Paper:** Sprite retains file data in client and server caches, avoiding repeated disk reads and network transfers <a href="#user-content-ref-51">[51]</a>. An index similarly reuses maintained search structure across lookups <a href="#user-content-ref-2">[2]</a>.
 
-**Real-World Analogy:** A librarian compiles a reading list on the American Civil War for a student. When another student asks for recommendations on the same topic, the librarian shares the existing list (prior work) instead of repeating the search.
+**Real-World Analogy:** A librarian saves a Civil War reading list (prior work) and shares it with the next student researching the same topic.
 
 **Compare:** The librarian reuses a reading list from an earlier search (**Rw**). A reader can skip irrelevant aisles during a new search ([Wv](#user-content-principle-wv "Result-Preserving Work Avoidance")) or return several books in one trip ([Oa](#user-content-principle-oa "Overhead Amortization")).
 
@@ -332,7 +332,7 @@ Skip computation that would not alter externally observable results. Examples in
 
 **Illustrative Paper:** Lazy evaluation defers work until a value is demanded, eliminating useless computation <a href="#user-content-ref-21">[21]</a>.
 
-**Real-World Analogy:** In a library organized by subject, a reader looking for a physics textbook can safely skip the history and literature aisles (avoided work).
+**Real-World Analogy:** In a library organized by subject, a reader looking for a physics textbook can skip the history shelves (avoided work).
 
 **Compare:** Skipping irrelevant aisles saves work even on a first search (**Wv**). Reusing a reading list saves work on subsequent searches ([Rw](#user-content-principle-rw "Reuse of Prior Work")), while returning books together saves trips ([Oa](#user-content-principle-oa "Overhead Amortization")).
 
@@ -358,7 +358,7 @@ Detect the execution paths or data items that dominate run-time ("hot spots") an
 
 **Illustrative Paper:** Caching the target method for the receiver class on the first call, so that subsequent calls on that common receiver hit the fast path; uncommon classes fall back to the full method-lookup routine <a href="#user-content-ref-6">[6]</a>.
 
-**Real-World Analogy:** At a toll plaza where most vehicles have electronic passes (common case), dedicated lanes let them pay without stopping (fast path). Staffed booths serve drivers without a pass or whose pass cannot be read (fallback).
+**Real-World Analogy:** Most drivers have electronic toll passes (common case) and use express lanes without stopping (fast path). Staffed booths handle missing or unreadable passes (fallback).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -380,7 +380,7 @@ Change the representation or execution strategy to spend more of an available re
 
 **Illustrative Paper:** Gray and Putzolu use access frequency and resource costs to determine when extra memory is worth the disk accesses or CPU work it saves <a href="#user-content-ref-53">[53]</a>.
 
-**Real-World Analogy:** Movers disassemble furniture before loading it into a truck and reassemble it at the destination, trading additional labor (available resource) for less cargo space (tighter resource constraint).
+**Real-World Analogy:** Movers spend extra time (available resource) taking furniture apart and reassembling it to save truck space (tighter resource constraint).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -391,7 +391,7 @@ Shape algorithms and data structures to the latency, bandwidth, parallelism, and
 
 **Illustrative Paper:** BLAS defines cache- and vector-tuned kernels so linear-algebra code exploits hardware efficiently <a href="#user-content-ref-33">[33]</a>.
 
-**Real-World Analogy:** A farmer spaces rows of corn to match the spacing of the harvester’s picking units (hardware layout), allowing the machine to harvest several rows in a single pass.
+**Real-World Analogy:** A farmer spaces corn rows to match the harvester’s picking heads (hardware layout) so it can harvest several rows in one pass.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -402,7 +402,7 @@ Proceed as if the common case will succeed, skipping coordination, and rely on a
 
 **Illustrative Paper:** Optimistic Concurrency Control runs transactions lock-free, then validates at commit and rolls back only when a conflict is detected <a href="#user-content-ref-26">[26]</a>.
 
-**Real-World Analogy:** A bank makes funds from a deposited check available before the check clears, assuming it will be honored (optimistic execution). If the check bounces, the bank reverses the credit (rollback).
+**Real-World Analogy:** A bank credits a check before it clears (optimistic execution). If the check bounces, the bank reverses the credit (rollback).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -413,7 +413,7 @@ Replace hand-crafted algorithms with models trained on data, trading bounded ina
 
 **Illustrative Paper:** The perceptron branch predictor learns weights online to forecast branch outcomes, outperforming fixed two-bit counters without enlarging the table <a href="#user-content-ref-24">[24]</a>.
 
-**Real-World Analogy:** A navigation app learns from historical trips to estimate travel time based on the route, day of the week, and departure time, rather than relying on distance and posted speed limits alone.
+**Real-World Analogy:** Using past trips, a navigation app predicts 20 minutes at noon and 40 at rush hour for the same drive.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -424,7 +424,7 @@ Split a task into smaller instances of the same task when doing so saves work, s
 
 **Illustrative Paper:** NOW-Sort assigns each workstation a disjoint range of keys. The workstations sort their records in parallel, and reading the ranges in order yields the complete sorted sequence <a href="#user-content-ref-58">[58]</a>.
 
-**Real-World Analogy:** Two librarians alphabetize a cart of books by the authors’ last names. One sorts A–M while the other sorts N–Z. If a pile is still too large, they split it again. To finish, they simply put the sorted A–M books before the sorted N–Z books.
+**Real-World Analogy:** Two librarians sort books by authors’ last names, one taking A–M and the other N–Z. They can split large piles again, then shelve the sorted piles in order.
 
 **Compare:** Each pile is a smaller version of the same sorting task (**Dv**). Keeping sorting and labeling separate lets the library change how it prints labels without changing how it sorts books ([Mo](#user-content-principle-mo "Modularity")).
 
@@ -441,7 +441,7 @@ Wrap low-level operations behind a higher-level interface or domain-specific lan
 
 **Illustrative Paper:** SQL queries declare the result to retrieve; the DBMS chooses access paths, join orders, and physical operators automatically <a href="#user-content-ref-46">[46]</a>.
 
-**Real-World Analogy:** When you take a taxi, you specify your destination (what you want to accomplish) and leave the choice of route and individual turns (how to accomplish it) to the driver.
+**Real-World Analogy:** You tell the taxi driver your destination (what you want to accomplish). The driver chooses the route (how to accomplish it).
 
 **Compare:** The passenger specifies a destination without prescribing a route (**Al**) and may suggest a shortcut ([Ah](#user-content-principle-ah "Advisory Hinting")). The driver can change the routing policy without replacing the routing engine ([Pm](#user-content-principle-pm "Policy/Mechanism Separation")).
 
@@ -454,7 +454,7 @@ Adopt a single, well-specified intermediate representation (or language) across 
 
 **Illustrative Paper:** LLVM exposes a typed, SSA-based IR that many front ends target and many back ends share, enabling cross-language optimisation and reuse of the same middle-end passes <a href="#user-content-ref-32">[32]</a>.
 
-**Real-World Analogy:** Composers, arrangers, conductors, and musicians use standard musical notation (shared language). Each can read, modify, and build upon another’s work without translating it into a different notation.
+**Real-World Analogy:** A composer writes a score, an arranger revises it, and an orchestra plays it, all using the same musical notation (shared language).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -465,7 +465,7 @@ Specify an interface precisely (covering effect visibility, ordering, durability
 
 **Illustrative Paper:** SQL isolation levels specify precise anomaly semantics and make visibility guarantees explicit <a href="#user-content-ref-3">[3]</a>.
 
-**Real-World Analogy:** A package tracking page (interface) distinguishes between “Shipping label created” and “Package received by carrier,” making it clear whether the carrier has taken possession of the package.
+**Real-World Analogy:** A parcel tracker (interface) distinguishes “Label created” from “Carrier received package.” Only the second confirms the handoff.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -476,7 +476,7 @@ Describe system behaviour using mathematical models or logic to support rigorous
 
 **Illustrative Paper:** TLA+ shows how to specify and check systems using logic and set theory to catch design errors before coding <a href="#user-content-ref-29">[29]</a>.
 
-**Real-World Analogy:** Traffic engineers specify the allowed combinations of red, yellow, and green lights and the transitions between them. They can verify that conflicting traffic movements never receive a green light simultaneously.
+**Real-World Analogy:** Engineers diagram the allowed traffic signal changes and check that northbound and eastbound traffic can never both get a green light.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -487,7 +487,7 @@ Use formally stated invariants to drive safe refactoring, optimisation, or recon
 
 **Illustrative Paper:** In compilers, SSA treats "one definition per name" as an IR invariant; passes rewrite code while preserving semantics and then re-establish SSA <a href="#user-content-ref-9">[9]</a>. In query optimisers, relational-algebra equivalences (e.g., selection/projection pushdown) preserve result semantics <a href="#user-content-ref-46">[46]</a>.
 
-**Real-World Analogy:** A bank teller can exchange a $100 bill for smaller denominations in many different combinations, provided the total value remains $100 (invariant).
+**Real-World Analogy:** A teller can exchange a $100 bill for any mix of smaller bills as long as the total stays $100 (invariant).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -498,7 +498,7 @@ Give recipients evidence they can use to check a specific claim against inputs o
 
 **Illustrative Paper:** In Necula and Lee’s system, a packet filter comes with a proof that it obeys the kernel’s safety policy. The kernel checks the proof before running the filter <a href="#user-content-ref-59">[59]</a>.
 
-**Real-World Analogy:** A friend says there’s a way through a maze and draws the route on a copy. You can follow the same turns on your own copy and check that you reach the exit without crossing a wall. You never have to explore the dead ends.
+**Real-World Analogy:** Trace a friend’s route on your own copy of a maze. Check that it connects the entrance to the exit without crossing a wall.
 
 **Compare:** A rule that permits a move only between adjacent squares with an open passage defines a legal step ([Fs](#user-content-principle-fs "Formal Specification")). The marked route lets you verify that the exit is reachable (**Iv**). A shorter route might still exist.
 
@@ -511,7 +511,7 @@ Allow a specified reduction in output accuracy, fidelity, or completeness to red
 
 **Illustrative Paper:** Funkhouser and Séquin select geometric detail and rendering methods for visible objects to fit a target frame time, accepting lower visual fidelity when full-detail rendering would be too expensive <a href="#user-content-ref-52">[52]</a>.
 
-**Real-World Analogy:** A traffic website displays the latest camera image at a lower resolution (reduced fidelity) to save bandwidth. Drivers see current traffic conditions but lose fine details.
+**Real-World Analogy:** A traffic site saves bandwidth by showing the latest image at lower resolution (reduced fidelity). Drivers see congestion but lose fine detail.
 
 **Compare:** The website can reduce the *detail* of the latest image (**Qr**) or limit how often it refreshes a full-resolution image ([Cr](#user-content-principle-cr "Consistency Relaxation")).
 
@@ -528,7 +528,7 @@ Hide the physical whereabouts of resources so clients interact via uniform names
 
 **Illustrative Paper:** Programs can call remote procedures as if they were local, masking host location <a href="#user-content-ref-5">[5]</a>.
 
-**Real-World Analogy:** You can call someone using the same mobile number (logical identifier) regardless of which city they are in (physical location). The network locates their phone and routes your call.
+**Real-World Analogy:** You hand the valet your ticket (logical identifier) and get your car back without knowing its parking spot (physical location).
 
 **Compare:** A guest can retrieve a car without knowing where the valet parked it (**Lt**), even if the spot never changes. The hotel can also reassign the spot while the guest is away ([Rv](#user-content-principle-rv "Resource Virtualization")).
 
@@ -552,7 +552,7 @@ Place functionality where the necessary context and resources exist to achieve c
 
 **Illustrative Paper:** The end-to-end argument shows that functions like reliability checks achieve correctness only at the endpoints <a href="#user-content-ref-44">[44]</a>.
 
-**Real-World Analogy:** A paint store mixes paint on-site, where the customer’s color sample (context) and tinting equipment (resources) are available. Staff can check the match and adjust the shade without involving the factory.
+**Real-World Analogy:** The paint shop has your color sample (context) and a tinting machine (resources), so staff can mix and check the shade on the spot.
 
 **Compare:** **Fp** explains *where* to mix the paint. [Df](#user-content-principle-df "Deferred Commitment") explains *when* to commit to a particular shade.
 
@@ -565,7 +565,7 @@ Place related data and operations close together in time and space to preserve a
 
 **Illustrative Paper:** The working-set model formalises temporal locality to keep hot pages in memory <a href="#user-content-ref-13">[13]</a>.
 
-**Real-World Analogy:** A chef keeps frequently used ingredients within arm’s reach instead of returning them to the pantry after each use (temporal locality). Ingredients often used together are placed next to one another (spatial locality).
+**Real-World Analogy:** A chef keeps salt within reach for repeated use (temporal locality) and puts pepper beside it because they often go together (spatial locality).
 
 **Compare:** A chef keeps frequently used ingredients within reach (**Lo**) and uses past orders to decide which ingredients to keep there ([Wa](#user-content-principle-wa "Workload-Aware Optimisation")).
 
@@ -595,7 +595,7 @@ Apply algebraic/logic rewrite rules over a common IR that preserve semantic equi
 
 **Illustrative Paper:** Starburst’s rule-based rewrite system applies relational equivalences (e.g., predicate pushdown) to generate logically equivalent queries <a href="#user-content-ref-41">[41]</a>.
 
-**Real-World Analogy:** To identify students who play both soccer and tennis, a coach can start with either team’s roster and check each name against the other. Both approaches yield the same set of students.
+**Real-World Analogy:** A coach finds the same two-sport players by checking the soccer roster against the tennis roster or the other way around.
 
 **Compare:** Either lookup order identifies the same students (**Ep**), but starting with the shorter roster requires fewer lookups ([Cm](#user-content-principle-cm "Cost-based Planning")). The school uses the list of students on both teams to avoid scheduling conflicts ([Cp](#user-content-principle-cp "Constraint-based Planning")).
 
@@ -608,7 +608,7 @@ When a system must choose among alternative designs, configurations, or executio
 
 **Illustrative Paper:** The Selinger query optimizer selects the lowest-cost plan under a cost model <a href="#user-content-ref-46">[46]</a>.
 
-**Real-World Analogy:** A coach wants to identify students who play both tennis and soccer. Since looking up a name takes the same time in either roster, the coach checks the 20 tennis players against the soccer roster, making 20 lookups instead of 60.
+**Real-World Analogy:** To find who plays both sports, a coach checks 20 tennis players against a list of 60 soccer players. At equal cost per lookup, starting with tennis saves 40 lookups.
 
 **Compare:** Either lookup order finds the same students ([Ep](#user-content-principle-ep "Equivalence-based Planning")). Starting with the shorter roster reduces the number of lookups from 60 to 20 (**Cm**). The school uses the result to avoid conflicting practice times ([Cp](#user-content-principle-cp "Constraint-based Planning")).
 
@@ -621,7 +621,7 @@ Encode decisions and hard or soft constraints and rely on a solver (ILP/SMT etc.
 
 **Illustrative Paper:** Quincy formulates cluster scheduling as a min-cost flow with locality and fairness constraints and solves it to obtain an assignment <a href="#user-content-ref-23">[23]</a>.
 
-**Real-World Analogy:** Using the two team rosters, the school searches for a combination of soccer and tennis practice times that fits the available field and court hours and avoids scheduling conflicts for students who play both sports (constraints).
+**Real-World Analogy:** A scheduling app uses the soccer and tennis rosters to find practice times. It must respect field and court availability and avoid double-booking players (constraints).
 
 **Compare:** The school rules out practice times that conflict for students on both teams (**Cp**). To identify these students, the coach can start with either roster ([Ep](#user-content-principle-ep "Equivalence-based Planning")) and minimize lookups by choosing the shorter one ([Cm](#user-content-principle-cm "Cost-based Planning")).
 
@@ -634,7 +634,7 @@ Accept a declarative description of the desired end-state and automatically synt
 
 **Illustrative Paper:** The Cascades query optimizer turns an SQL query (the goal) into an executable plan via rule-based transformation and cost-guided search <a href="#user-content-ref-16">[16]</a>.
 
-**Real-World Analogy:** To serve dinner at 7 p.m. (goal), a chef works backward from serving time to determine when to preheat the oven, start the roast, and prepare the vegetables so that everything is ready together.
+**Real-World Analogy:** Dinner is at 7 p.m. (goal). The roast needs an hour to cook and 15 minutes to rest, so the chef puts it in at 5:45.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -645,7 +645,7 @@ When analytic cost models are not available, search the plan/configuration space
 
 **Illustrative Paper:** ATLAS empirically times candidate BLAS kernel configurations on the target CPU and fixes the best-performing parameters, without an analytic cost model <a href="#user-content-ref-49">[49]</a>.
 
-**Real-World Analogy:** Without a model to predict signal strength, you try different TV antenna angles (candidate configurations), measure the signal at each angle, and iteratively refine the position before securing the antenna at the best angle found.
+**Real-World Analogy:** Try your Wi-Fi router in several spots (candidate configurations). Test the speed at your desk each time and keep the fastest setup.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -656,7 +656,7 @@ Provide non-binding hints that systems may exploit to improve performance, witho
 
 **Illustrative Paper:** Lampson advocates optional "hints" that help performance but must not affect correctness if ignored <a href="#user-content-ref-31">[31]</a>.
 
-**Real-World Analogy:** A taxi passenger suggests a shortcut (non-binding hint) that may reduce travel time. The driver is free to ignore it without affecting the destination.
+**Real-World Analogy:** A passenger suggests a shortcut (non-binding hint). The taxi driver can ignore it and still reach the requested destination.
 
 **Compare:** The passenger specifies the destination ([Al](#user-content-principle-al "Abstraction Lifting")) and can suggest a shortcut (**Ah**). The driver can change the routing policy without replacing the routing engine ([Pm](#user-content-principle-pm "Policy/Mechanism Separation")).
 
@@ -669,7 +669,7 @@ Preserve alternatives and postpone costly-to-revise choices when later informati
 
 **Illustrative Paper:** Graefe and Ward retain alternative query plans and select among them at execution time, when parameter values unavailable during compilation are known <a href="#user-content-ref-56">[56]</a>.
 
-**Real-World Analogy:** At airport security, passengers wait in a single queue and are assigned a screening lane only when they reach the front. Deferring this decision allows them to use the first available lane instead of guessing which lane will move fastest.
+**Real-World Analogy:** A paint shop can mix dozens of shades from the same base, so it waits for your order before adding the tint.
 
 **Compare:** The store waits for the customer’s order before committing to a shade (**Df**). Mixing the paint on site allows the customer to check the match ([Fp](#user-content-principle-fp "Function Placement")).
 
@@ -699,7 +699,7 @@ Monitor runtime conditions and automatically adjust parameters or strategy.
 
 **Illustrative Paper:** Eddies continuously reorder query operators at runtime based on feedback, adapting without stopping execution <a href="#user-content-ref-1">[1]</a>.
 
-**Real-World Analogy:** As queues grow, airport staff redirect passengers from slower screening lanes to faster ones, adjusting how passengers are routed without opening additional lanes.
+**Real-World Analogy:** At airport security, signs automatically steer passengers to shorter lines as queues change. The same lanes stay open.
 
 **Compare:** As queues grow, staff can redirect passengers among the open lanes (**Ad**) or open additional lanes ([Ec](#user-content-principle-ec "Elasticity")).
 
@@ -712,7 +712,7 @@ Automatically adjust resource allocation in response to shifting demand and cost
 
 **Illustrative Paper:** Chase et al. dynamically provision servers based on load and utility, exemplifying elastic resource management <a href="#user-content-ref-7">[7]</a>.
 
-**Real-World Analogy:** Airports open additional screening lanes as passenger queues grow and close them as demand subsides, adjusting the capacity allocated to screening.
+**Real-World Analogy:** An airport opens more screening lanes when lines grow and closes the extra lanes when demand falls.
 
 **Compare:** Staff adjust screening capacity by opening or closing lanes (**Ec**). They can also respond to uneven queues by redirecting passengers among existing lanes ([Ad](#user-content-principle-ad "Adaptive Processing")).
 
@@ -725,7 +725,7 @@ Continuously observe workload shape (skew, locality, access frequency, etc.), an
 
 **Illustrative Paper:** Database "cracking" incrementally reorganises column data based on query predicates, adapting the data layout continuously to the observed workload <a href="#user-content-ref-22">[22]</a>.
 
-**Real-World Analogy:** An airline tracks which connections passengers make most frequently (workload patterns). It assigns nearby gates to the corresponding flights to reduce walking distances.
+**Real-World Analogy:** An airline reviews weekly transfer counts (workload patterns) and assigns nearby gates to flights that share many passengers.
 
 **Compare:** The airline uses booking patterns to decide which flights to group together (**Wa**). Assigning those flights to nearby gates shortens the walk between them ([Lo](#user-content-principle-lo "Locality of Reference")).
 
@@ -749,7 +749,7 @@ Expose internal state of the system, like metrics, traces, plans, to make the sy
 
 **Illustrative Paper:** Paxson’s end-to-end Internet packet dynamics analysis demonstrates how rich measurement and tracing enable informed debugging and tuning <a href="#user-content-ref-39">[39]</a>.
 
-**Real-World Analogy:** A car’s dashboard displays the air pressure in each tire (internal state), allowing the driver to identify which tire is losing air without inspecting all four manually.
+**Real-World Analogy:** A dashboard shows the pressure in each tire (internal state), so the driver knows which one needs air.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -760,7 +760,7 @@ Allow internal changes with minimal downtime or rewriting while preserving exter
 
 **Illustrative Paper:** Parnas presents how a modular design makes system easier to extend without disruptive rewrites <a href="#user-content-ref-38">[38]</a>.
 
-**Real-World Analogy:** A city replaces aging water mains (internal changes) one street at a time, using temporary pipes to maintain service (minimal downtime). Residents continue using the same taps without modifying their household plumbing (preserving external contracts).
+**Real-World Analogy:** Crews replace a water main in sections (internal changes). Temporary pipes keep water flowing (minimal downtime), and residents use the same taps (preserving external contracts).
 
 **Compare:** The city can replace each section of a water main independently ([Mo](#user-content-principle-mo "Modularity")). Temporary pipes allow it to upgrade the network without interrupting service or requiring residents to change their plumbing (**Ev**).
 
@@ -788,7 +788,7 @@ Prevent unintended interference among components so local reasoning remains vali
 
 **Illustrative Paper:** Two-phase row-level locking stops one transaction from reading or overwriting another’s uncommitted data, preserving isolation guarantees <a href="#user-content-ref-18">[18]</a>.
 
-**Real-World Analogy:** A concert ticketing service temporarily reserves your selected seats while you complete payment (isolation). Other customers can purchase different seats but cannot book yours, preventing double bookings.
+**Real-World Analogy:** While you pay for concert tickets, the site holds your seats so nobody else can buy them (isolation). Other seats remain available.
 
 **Compare:** A temporary hold prevents another buyer from booking the same seats (**Is**). The vendor confirms the entire order or none of it ([At](#user-content-principle-at "Atomic Execution")) and can sell from its own block without consulting other vendors ([Cz](#user-content-principle-cz "Coordination Avoidance")).
 
@@ -801,7 +801,7 @@ Group multiple operations so they appear indivisible, either all take effect or 
 
 **Illustrative Paper:** With Transactional Memory, memory operations inside a transaction speculatively execute, then commit atomically; if any conflict or fault occurs, the entire block aborts and leaves no partial state <a href="#user-content-ref-20">[20]</a>.
 
-**Real-World Analogy:** You place a single order for four concert tickets. The ticketing service either books all four seats and charges you accordingly or releases all four seats and charges you nothing (all-or-nothing execution).
+**Real-World Analogy:** You order four concert tickets. Either you get all four and pay for them, or you get none and pay nothing (all-or-nothing execution).
 
 **Compare:** A temporary hold during checkout ([Is](#user-content-principle-is "Isolation for Correctness")) prevents another buyer from booking the same seats. The vendor confirms all four tickets or none (**At**). Vendors with separate blocks can sell tickets independently ([Cz](#user-content-principle-cz "Coordination Avoidance")).
 
@@ -814,7 +814,7 @@ Deliberately relax strong consistency or ordering constraints, but only within d
 
 **Illustrative Paper:** Bayou lets mobile clients update replicas while disconnected, guaranteeing eventual convergence when replicas reconnect, trading strict consistency for offline availability <a href="#user-content-ref-40">[40]</a>.
 
-**Real-World Analogy:** A traffic camera continuously captures new images, but the website refreshes its stored copy only every 30 seconds to reduce requests to the camera. Drivers see a full-resolution image that may be up to 30 seconds old (bounded staleness).
+**Real-World Analogy:** To reduce requests to the camera, a traffic site reuses each full-resolution photo for up to 30 seconds after capture (bounded staleness).
 
 **Compare:** The website can serve an older image at full resolution (**Cr**) or the latest image at lower resolution ([Qr](#user-content-principle-qr "Quality Relaxation")).
 
@@ -827,7 +827,7 @@ Allocate shared resources according to explicit service entitlements, ensuring e
 
 **Illustrative Paper:** Demers, Keshav, and Shenker use fair queueing to distribute link bandwidth among competing flows and protect their service from excessively aggressive senders <a href="#user-content-ref-55">[55]</a>.
 
-**Real-World Analogy:** A tennis club assigns courts to groups in the order they joined the waiting list. Each group gets one hour of play (service entitlement) and must rejoin the end of the list for another turn.
+**Real-World Analogy:** Each group at a tennis club gets an hour on court (service entitlement). To play again, it joins the back of the line.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -838,7 +838,7 @@ Leave enough room between normal operation and a limit to absorb plausible varia
 
 **Illustrative Paper:** Random Early Detection (RED) signals congestion as the average queue grows, before the buffer fills. Keeping the average queue short leaves space for packets that arrive in bursts while senders adjust their rates <a href="#user-content-ref-14">[14]</a>.
 
-**Real-World Analogy:** A driver leaves extra distance behind the car ahead (safety margin) to allow time to react and brake if it stops suddenly.
+**Real-World Analogy:** A driver leaves enough space (safety margin) to react and brake if the car ahead stops suddenly.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -866,7 +866,7 @@ Define permissions and log every access for accountability.
 
 **Illustrative Paper:** Lampson’s taxonomy of access-control lists, capabilities, and audit trails underpins modern security mechanisms <a href="#user-content-ref-30">[30]</a>.
 
-**Real-World Analogy:** A bank checks that you’re authorized to open a particular safe deposit box (access control) and records your name, the box number, and the time of each visit (auditing).
+**Real-World Analogy:** A bank checks your permission to open a safe deposit box (access control) and logs your name, the box number, and the time of each visit (auditing).
 
 **Compare:** The bank verifies each visitor’s authorization and records the visit (**Ac**). A customer’s key opens only the assigned box ([Lp](#user-content-principle-lp "Least Privilege")). If one lock fails, the other boxes remain secure ([Sy](#user-content-principle-sy "Security via Isolation")).
 
@@ -892,7 +892,7 @@ Rely on agreement from multiple, independent participants rather than a single a
 
 **Illustrative Paper:** Paxos algorithm replicates state across a majority quorum so the service stays correct even if minority nodes crash or act maliciously <a href="#user-content-ref-28">[28]</a>.
 
-**Real-World Analogy:** A nonprofit requires any two of its three authorized officers to approve a large payment (quorum). No single officer can authorize the payment, and operations can continue if one officer is unavailable.
+**Real-World Analogy:** Any two of three officers (quorum) can approve a payment. One officer can’t act alone, and one absence won’t block payment.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -903,7 +903,7 @@ Ship with restrictive, safe settings; let experts opt-in to riskier, faster mode
 
 **Illustrative Paper:** With a "default no-access" policy, every protection mechanism should allow access only when explicitly granted <a href="#user-content-ref-45">[45]</a>.
 
-**Real-World Analogy:** A shower’s temperature dial stops at 38°C by default (safe setting). To select a higher temperature, you must deliberately press a safety button while turning the dial (explicit opt-in).
+**Real-World Analogy:** A shower dial stops at 38°C (safe setting) unless you press a button to turn it higher (explicit opt-in).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -914,7 +914,7 @@ Structure code or data so entire classes of errors become impossible rather than
 
 **Illustrative Paper:** Rust’s ownership and borrow checker prevent data races and dangling pointers at compile time <a href="#user-content-ref-36">[36]</a>.
 
-**Real-World Analogy:** A window envelope displays the recipient’s address printed on the letter itself, making it impossible for the address on the envelope to differ from the one on the letter.
+**Real-World Analogy:** A window envelope shows the address printed on the letter itself. There’s no second address to get wrong.
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
@@ -936,7 +936,7 @@ Design observable behaviour so it reveals less about sensitive state.
 
 **Illustrative Paper:** Oblivious RAM transforms memory accesses so that, apart from its length, the observed access pattern is independent of the program's secret input <a href="#user-content-ref-15">[15]</a>.
 
-**Real-World Analogy:** A university sends all applicants an email with the same subject line and message (observable behavior), directing them to a private admissions portal. Someone who sees the email cannot infer whether the applicant was admitted (sensitive state).
+**Real-World Analogy:** Every applicant gets the same “Your decision is ready” email (observable behavior). The email alone gives no clue who got in (sensitive state).
 
 <sub><a href="#user-content-principle-table">back to table</a></sub>
 
