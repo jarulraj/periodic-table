@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="221" height="22" viewBox="0 0 221 22" role="img" aria-labelledby="title desc">
+  <title id="title">12. Dv - Divide and Conquer</title>
+  <desc id="desc">Periodic-table tile for Divide and Conquer</desc>
+  <style>@media (prefers-color-scheme: dark) { .label { fill: #f0f3f6; } .number { fill: #b9c1cc; } }</style>
+  <text x="15" y="15" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#525252" class="number">12</text>
+  <rect x="20.6" y="0.6" width="34.8" height="20.8" rx="3" fill="#EBF4EA" stroke="#43793B" stroke-width="1.2"/>
+  <text x="38" y="16.3" text-anchor="middle" font-family="Linux Libertine O, Libertinus Serif, Times New Roman, Liberation Serif, serif" font-size="17.4" font-weight="700" fill="#000000">Dv</text>
+  <text x="62" y="16" class="label" fill="#151515" font-family="Linux Libertine O, Libertinus Serif, Times New Roman, Liberation Serif, serif" font-size="15">Divide and Conquer</text>
+</svg>

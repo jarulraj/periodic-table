@@ -64,6 +64,9 @@ test('README tiles, definitions, and explorer registry agree', () => {
         ['Fa', 'Fair Resource Allocation', 'Reliability'],
         ['Sr', 'Scope Restriction', 'Structure'],
         ['Sm', 'Safety Margin', 'Reliability'],
+        ['Dv', 'Divide and Conquer', 'Efficiency'],
+        ['Iv', 'Independent Verifiability', 'Semantics'],
+        ['Rd', 'Reduction', 'Planning'],
         ['Df', 'Deferred Commitment', 'Planning']
     ]) {
         assert.equal(principles[symbol].name, name);
@@ -78,6 +81,26 @@ test('README tiles, definitions, and explorer registry agree', () => {
     assert.equal(read('assets/tiles/rc.svg'), read('assets/tiles/rw.svg'));
     for (const match of readme.matchAll(/href="#user-content-((?:principle|ref)-[a-z0-9-]+)"/g)) {
         assert.ok(readme.includes('<a id="' + match[1] + '"></a>'), match[1]);
+    }
+});
+
+test('table numbers, names, symbols and exported definitions agree', () => {
+    const readme = read('README.md');
+    const definitions = JSON.parse(read('assets/principle-definitions.json'));
+    const tiles = [...readme.matchAll(/<img src="assets\/tiles\/([a-z]+)\.svg" width="\d+" alt="(\d+)\. ([A-Z][a-z]) - ([^"]+)"/g)];
+    assert.deepEqual(Object.keys(definitions).sort(), Object.keys(principles).sort());
+    assert.deepEqual(tiles.map(m => Number(m[2])).sort((a, b) => a - b),
+        Object.keys(principles).map((_, i) => i + 1));
+    assert.ok(readme.includes('The&nbsp;' + tiles.length + '&nbsp;design&nbsp;principles'));
+    for (const [, file, number, symbol, name] of tiles) {
+        assert.equal(file, symbol.toLowerCase());
+        assert.equal(principles[symbol].name, name);
+        assert.ok(definitions[symbol].includes('**' + name + '**'), symbol);
+        const tile = read('assets/tiles/' + file + '.svg');
+        const icon = read('assets/symbols/' + file + '.svg');
+        assert.ok(tile.includes('>' + number + '. ' + symbol + ' - ' + name + '</title>'), symbol);
+        assert.ok(tile.includes('class="number">' + number + '</text>'), symbol);
+        assert.ok(icon.includes('>' + symbol + ' - ' + name + '</title>'), symbol);
     }
 });
 

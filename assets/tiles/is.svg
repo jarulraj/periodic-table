@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="216" height="34" viewBox="0 0 216 34" role="img" aria-labelledby="title desc">
-  <title id="title">48. Is - Isolation for Correctness</title>
+  <title id="title">51. Is - Isolation for Correctness</title>
   <desc id="desc">Periodic-table tile for Isolation for Correctness</desc>
   <style>@media (prefers-color-scheme: dark) { .label { fill: #f0f3f6; } .number { fill: #b9c1cc; } }</style>
   <g transform="translate(0 6)">
-    <text x="15" y="15" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#525252" class="number">48</text>
+    <text x="15" y="15" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#525252" class="number">51</text>
     <rect x="20.6" y="0.6" width="34.8" height="20.8" rx="3" fill="#FBEBEB" stroke="#A94143" stroke-width="1.2"/>
     <text x="38" y="16.3" text-anchor="middle" font-family="Linux Libertine O, Libertinus Serif, Times New Roman, Liberation Serif, serif" font-size="17.4" font-weight="700" fill="#000000">Is</text>
   </g>
