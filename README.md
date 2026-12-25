@@ -422,7 +422,7 @@ Replace hand-crafted algorithms with models trained on data, trading bounded ina
 
 Split a task into smaller instances of the same task when doing so saves work, shortens the critical path, or keeps each instance within a resource limit. Decide how to combine the answers correctly and when further splitting would cost more than it saves.
 
-**Illustrative Paper:** NOW-Sort assigns each workstation a disjoint range of keys. The workstations sort their records in parallel, and reading the ranges in order yields the complete sorted sequence <a href="#user-content-ref-58">[58]</a>. Lea’s Java fork/join framework lets a task split work recursively, solve small subtasks sequentially, and combine their results <a href="#user-content-ref-61">[61]</a>.
+**Illustrative Paper:** NOW-Sort assigns each workstation a disjoint range of keys. The workstations sort their records in parallel, and reading the ranges in order yields the complete sorted sequence <a href="#user-content-ref-58">[58]</a>.
 
 **Real-World Analogy:** Two librarians alphabetize a cart of books by the authors’ last names. One sorts A–M while the other sorts N–Z. If a pile is still too large, they split it again. To finish, they simply put the sorted A–M books before the sorted N–Z books.
 
@@ -496,7 +496,7 @@ Use formally stated invariants to drive safe refactoring, optimisation, or recon
 
 Give recipients evidence they can use to check a specific claim against inputs or rules they trust, without relying on the producer’s judgment. Weigh the cost of creating, transmitting, and checking the evidence against the cost of repeating the work.
 
-**Illustrative Paper:** In Necula and Lee’s system, a packet filter comes with a proof that it obeys the kernel’s safety policy. The kernel checks the proof before running the filter <a href="#user-content-ref-59">[59]</a>. SFS clients verify blocks from untrusted replicas against the publisher’s signed file system root <a href="#user-content-ref-62">[62]</a>.
+**Illustrative Paper:** In Necula and Lee’s system, a packet filter comes with a proof that it obeys the kernel’s safety policy. The kernel checks the proof before running the filter <a href="#user-content-ref-59">[59]</a>.
 
 **Real-World Analogy:** A friend says there’s a way through a maze and draws the route on a copy. You can follow the same turns on your own copy and check that you reach the exit without crossing a wall. You never have to explore the dead ends.
 
@@ -682,7 +682,7 @@ Translate a task into a different problem with an effective solver. Show how the
 
 **Illustrative Paper:** Chaitin et al. reduce register allocation to graph coloring. Each color represents a register, and edges connect values that need different registers <a href="#user-content-ref-60">[60]</a>. Quincy reduces cluster scheduling to minimum-cost flow and reads the task assignments from the resulting flow <a href="#user-content-ref-23">[23]</a>.
 
-**Real-World Analogy:** A hardware store clerk needs to count a box of identical bolts. Each bolt weighs exactly 5 grams. The clerk puts an empty tray on a scale, zeros it, and pours in the bolts. The scale reads 600 grams, so the clerk knows there are 600 ÷ 5 = 120 bolts.
+**Real-World Analogy:** A hardware store clerk counts bolts by weight. At 5 grams per bolt, a 600-gram batch contains 600 ÷ 5 = 120 bolts.
 
 **Compare:** Two clerks can count separate piles of bolts and add their totals ([Dv](#user-content-principle-dv "Divide and Conquer")). Using a scale turns counting into weighing (**Rd**). In Quincy, machine capacities constrain the schedule ([Cp](#user-content-principle-cp "Constraint-based Planning")). Encoding those limits as edge capacities lets a flow solver enforce them (**Rd**).
 
@@ -1349,18 +1349,6 @@ Systems papers are often organized by research area. However, many of the design
 [60] Gregory J. Chaitin et al. *[Register Allocation via Coloring](https://research.ibm.com/publications/register-allocation-via-coloring)*. Computer Languages 6(1), 1981.
 
 <sub>back to: <a href="#user-content-principle-rd">Rd</a></sub>
-
-<a id="ref-61"></a>
-
-[61] Doug Lea. *[A Java Fork/Join Framework](https://gee.cs.oswego.edu/dl/papers/fj.pdf)*. In Java Grande, pp. 36–43, 2000.
-
-<sub>back to: <a href="#user-content-principle-dv">Dv</a></sub>
-
-<a id="ref-62"></a>
-
-[62] Kevin Fu, M. Frans Kaashoek, and David Mazières. *[Fast and Secure Distributed Read-Only File System](https://www.usenix.org/legacy/events/osdi2000/full_papers/fu/fu_html/)*. In OSDI, pp. 181–196, 2000.
-
-<sub>back to: <a href="#user-content-principle-iv">Iv</a></sub>
 
 ## HOW TO CITE
 
